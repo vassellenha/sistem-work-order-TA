@@ -1,0 +1,141 @@
+issue_category,layanan,subcategory,subject,requires_approval
+Incident,SAP,LOGIN SAP,Password Expired,0
+Incident,SAP,LOGIN SAP,User Locked,0
+Incident,SAP,LOGIN SAP,SAP GUI Error,0
+Incident,SAP,AUTHORIZATION,Akses Ditolak pada Transaksi,0
+Incident,SAP,AUTHORIZATION,Authorization Error,0
+Incident,SAP,MASTER DATA,Data Tidak Ditemukan/ Tidak Muncul,0
+Incident,SAP,MASTER DATA,Data Tidak Sesuai,0
+Incident,SAP,REPORT,Report Tidak Muncul,0
+Incident,SAP,REPORT,Data Report Tidak Sesuai,0
+Incident,SAP,REPORT,Report Lambat,0
+Incident,SAP,INTEGRATION,Data Tidak Terkirim,0
+Incident,SAP,INTEGRATION,Data Tidak Sinkron,0
+Incident,SAP,INTEGRATION,Interface Error,0
+Incident,SAP,PRINTING,Gagal Print,0
+Incident,SAP,PRINTING,Output Tidak Muncul,0
+Incident,SAP,PRINTING,Format Output Salah,0
+Incident,SAP,PERFORMANCE,SAP Lambat,0
+Incident,SAP,PERFORMANCE,Timeout,0
+Incident,SAP,PERFORMANCE,Not Responding,0
+Incident,SAP,DATA,Data Duplikat,0
+Incident,SAP,DATA,Data Hilang,0
+Incident,SAP,DATA,Data Tidak Sinkron,0
+Incident,SAP,TRANSAKSI MM,Faulty PO Header Data,0
+Incident,SAP,TRANSAKSI MM,Quantity & Value Exceeded,0
+Incident,SAP,TRANSAKSI MM,Kode Material tidak sesuai kewenangan,0
+Incident,SAP,TRANSAKSI MM,Release Strategy tidak sesuai,0
+Incident,SAP,TRANSAKSI MM,Transaksi PR/ PO tidak terbaca saat penarikan / tidak bisa adopt transaksi,0
+Incident,SAP,TRANSAKSI MM,Posting period is not open for variant,0
+Incident,SAP,TRANSAKSI MM,Purchase Requisition Can't Be Released,0
+Incident,SAP,TRANSAKSI MM,GI - Defisit Stock,0
+Incident,SAP,TRANSAKSI PS,Budget Update (Revisi Budget berbeda dengan proses sebelumnya),0
+Incident,SAP,TRANSAKSI PS,Budget Update (Budget Exceeded),0
+Incident,SAP,TRANSAKSI PS,Report PS (Error Dump),0
+Incident,SAP,TRANSAKSI PS,Error Approval Budget Original & Update,0
+Incident,SAP,TRANSAKSI FICO,Maintain New GL Account to Financial Statement,0
+Incident,SAP,TRANSAKSI FICO,Maintain Reconcilliation Account for Vendor,0
+Incident,SAP,TRANSAKSI FICO,Maintain Reconcilliation Account for Customer,0
+Incident,SAP,TRANSAKSI FICO,"Balancing field ""Profit Center"" in line item 001 not filled",0
+Incident,SAP,TRANSAKSI FICO,Direct Fico saldo Asset,0
+Incident,SAP,TRANSAKSI FICO,Year end Closing preparation,0
+Incident,SAP,TRANSAKSI FICO,Maintain Account for Upload Jurnal,0
+Incident,SAP,TRANSAKSI FICO,Maintain Account for Reclass Utang,0
+Incident,SAP,TRANSAKSI FICO,Maintain Account for Report Budget Access,0
+Incident,E-PROCUREMENT,VENDOR MANAGEMENT,Tidak bisa release vendor,0
+Incident,E-PROCUREMENT,VENDOR MANAGEMENT,Tidak bisa verifikasi vendor,0
+Incident,E-PROCUREMENT,VENDOR MANAGEMENT,Business Field tidak sesuai dengan SAP (rilis vendor),0
+Incident,E-PROCUREMENT,EPROCUREMENT,Reschedule jadwal tender,0
+Incident,E-PROCUREMENT,CONTRACT MANAGEMENT,Tidak bisa submit kontrak,0
+Incident,APLIKASI DOKUMEN,Account & Profile Issues,User Session Belum Logout,0
+Incident,APLIKASI DOKUMEN,Account & Profile Issues,Username tidak ditemukan,0
+Incident,APLIKASI DOKUMEN,Account & Profile Issues,Unit Kerja Belum Update,0
+Incident,HRIS ESS,Employee Self-Service (ESS) Features,Tidak bisa presensi,0
+Incident,HRIS ESS,Employee Self-Service (ESS) Features,Tidak bisa update CV,0
+Incident,MANAJEMEN RISIKO,Risk Data & Reporting,Gagal Submit Data Risiko / Upload Eviden,0
+Incident,MANAJEMEN RISIKO,Risk Data & Reporting,Dashboard Risiko Tidak Sesuai,0
+Incident,MANAJEMEN RISIKO,Risk Data & Reporting,Gagal Export Risk Register,0
+Incident,EMAIL KANTOR,Email Service & Operations,Tidak Bisa Login Email,0
+Incident,EMAIL KANTOR,Email Service & Operations,Tidak Bisa Kirim Email,0
+Incident,EMAIL KANTOR,Email Service & Operations,Tidak Bisa Terima Email,0
+Incident,EMAIL KANTOR,Email Service & Operations,Email / Outlook Bermasalah,0
+Incident,EMAIL KANTOR,Email Service & Operations,Attachment Bermasalah,0
+Incident,EMAIL KANTOR,Email Service & Operations,Mailbox Penuh,0
+Incident,EMAIL KANTOR,Email Service & Operations,Email Terblokir / Spam,0
+Incident,PORTAL SSO,Akses & Data Karyawan,Data profil tidak sesuai,0
+Incident,PORTAL SSO,Akses & Data Karyawan,Slip gaji tidak bisa didownload,0
+Incident,PORTAL SSO,Akses & Data Karyawan,Tidak bisa akses ke Aplikasi Internal,0
+Incident,PENYIMPANAN CLOUD,Pengelolaan File & Sinkronisasi,Menu / tombol hilang,0
+Incident,PENYIMPANAN CLOUD,Pengelolaan File & Sinkronisasi,Share link expired,0
+Incident,PENYIMPANAN CLOUD,Pengelolaan File & Sinkronisasi,Kuota habis,0
+Incident,PENYIMPANAN CLOUD,Pengelolaan File & Sinkronisasi,Gagal sinkronisasi pada desktop,0
+Incident,NETWORK,INTERNET,Tidak bisa akses internet,0
+Incident,NETWORK,INTERNET,Internet lambat,0
+Incident,NETWORK,INTERNET,Koneksi internet putus-putus,0
+Incident,NETWORK,WiFi,Tidak bisa terhubung WiFi,0
+Incident,NETWORK,WiFi,Sinyal WiFi lemah,0
+Incident,NETWORK,WiFi,WiFi lambat,0
+Incident,NETWORK,VPN,Tidak bisa login VPN,0
+Incident,NETWORK,VPN,VPN terputus,0
+Incident,NETWORK,VPN,VPN lambat,0
+Incident,NETWORK,LAINNYA,…........................................,0
+Incident,PERANGKAT,PRINTER JARINGAN,Tidak bisa cetak ke printer jaringan,0
+Incident,PERANGKAT,PRINTER JARINGAN,Printer tidak ditemukan,0
+Incident,PERANGKAT,PRINTER JARINGAN,Printer offline,0
+Service Request,SAP,MASTER DATA,Pembuatan Data Master (Vendor / Customer / Material),1
+Service Request,SAP,MASTER DATA,Perubahan Data Master,1
+Service Request,SAP,MASTER DATA,Koreksi Data Master,1
+Service Request,SAP,MASTER DATA,Aktivasi / Penonaktifan Data Master,1
+Service Request,SAP,TRANSACTION SUPPORT,Bantuan Input Transaksi (PR / PO / GR / GI / MIRO),1
+Service Request,SAP,TRANSACTION SUPPORT,Koreksi Transaksi SAP,1
+Service Request,SAP,TRANSACTION SUPPORT,Reversal / Pembatalan Dokumen,1
+Service Request,SAP,TRANSACTION SUPPORT,Reposting Dokumen,1
+Service Request,SAP,TRANSACTION SUPPORT,Penyesuaian Data Transaksi,1
+Service Request,SAP,WORKFLOW SERVICE,Perubahan Alur Approval,1
+Service Request,SAP,WORKFLOW SERVICE,Penambahan Tahap Approval,1
+Service Request,SAP,WORKFLOW SERVICE,Penyesuaian Rule Approval,1
+Service Request,SAP,WORKFLOW SERVICE,Setup Workflow Baru,1
+Service Request,SAP,LAYANAN KONSULTASI,Konsultasi Proses Bisnis SAP,1
+Service Request,SAP,LAYANAN KONSULTASI,Konsultasi Penggunaan Transaksi SAP,1
+Service Request,SAP,LAYANAN KONSULTASI,Konsultasi Data & Laporan SAP,1
+Service Request,SAP,LAYANAN KONSULTASI,Konsultasi Alur Approval / Workflow,1
+Service Request,SAP,LAYANAN KONSULTASI,Konsultasi Integrasi SAP dengan Sistem Lain,1
+Service Request,SAP,LAYANAN KONSULTASI,Konsultasi Requirement / Kebutuhan User,1
+Service Request,SAP,LAYANAN KONSULTASI,Konsultasi Perbaikan Proses SAP,1
+Service Request,LAYANAN TI UMUM,APLIKASI & SOFTWARE,Instalasi / reinstall aplikasi,1
+Service Request,LAYANAN TI UMUM,APLIKASI & SOFTWARE,Update / upgrade aplikasi,1
+Service Request,LAYANAN TI UMUM,APLIKASI & SOFTWARE,Perubahan setting aplikasi,1
+Service Request,LAYANAN TI UMUM,DATA & DOKUMEN,Permintaan laporan / rekap data,1
+Service Request,LAYANAN TI UMUM,DATA & DOKUMEN,Permintaan analisis data,1
+Service Request,LAYANAN TI UMUM,DATA & DOKUMEN,Koreksi data / file,1
+Service Request,LAYANAN TI UMUM,DATA & DOKUMEN,"Pengolahan data (Excel, dll)",1
+Service Request,LAYANAN TI UMUM,EMAIL & KOMUNIKASI,Setup email di perangkat,1
+Service Request,LAYANAN TI UMUM,EMAIL & KOMUNIKASI,Backup / restore email,1
+Service Request,LAYANAN TI UMUM,EMAIL & KOMUNIKASI,Pengaturan email,1
+Service Request,LAYANAN TI UMUM,JARINGAN & KONEKSI,Permintaan koneksi internet tambahan,1
+Service Request,LAYANAN TI UMUM,JARINGAN & KONEKSI,Setup WiFi / LAN,1
+Service Request,LAYANAN TI UMUM,JARINGAN & KONEKSI,Perubahan jaringan kerja,1
+Service Request,LAYANAN TI UMUM,JARINGAN & KONEKSI,Permintaan pengecekan koneksi,1
+Service Request,LAYANAN TI UMUM,VPN & REMOTE ACCESS,Instalasi VPN,1
+Service Request,LAYANAN TI UMUM,VPN & REMOTE ACCESS,Instalasi FortiClient,1
+Service Request,LAYANAN TI UMUM,VPN & REMOTE ACCESS,Setup VPN di laptop / PC,1
+Service Request,LAYANAN TI UMUM,KONSULTASI & BANTUAN,Cara penggunaan aplikasi,1
+Service Request,LAYANAN TI UMUM,KONSULTASI & BANTUAN,Konsultasi proses kerja,1
+Service Request,LAYANAN TI UMUM,KONSULTASI & BANTUAN,Penjelasan fitur sistem,1
+Service Request,LAYANAN TI UMUM,KONSULTASI & BANTUAN,Diskusi kebutuhan kerja,1
+Access Request,AKUN APLIKASI,SAP,Pembuatan akun baru,1
+Access Request,AKUN APLIKASI,SAP,Aktivasi/ Unlock akun,0
+Access Request,AKUN APLIKASI,SAP,Penonaktifan akun,1
+Access Request,AKUN APLIKASI,SAP,Perubahan data akun,1
+Access Request,AKUN APLIKASI,SAP,Reset Password,0
+Access Request,AKUN APLIKASI,APLIKASI LAINNYA,Pembuatan akun baru,1
+Access Request,AKUN APLIKASI,APLIKASI LAINNYA,Penonaktifan akun,1
+Access Request,AKUN APLIKASI,APLIKASI LAINNYA,Perubahan data akun,1
+Access Request,AKUN APLIKASI,APLIKASI LAINNYA,Reset Password,0
+Access Request,PERUBAHAN AKSES APLIKASI,SAP,Penambahan akses aplikasi,1
+Access Request,PERUBAHAN AKSES APLIKASI,SAP,Penghapusan akses aplikasi,1
+Access Request,PERUBAHAN AKSES APLIKASI,SAP,Perubahan akses aplikasi,1
+Access Request,PERUBAHAN AKSES APLIKASI,APLIKASI LAINNYA,Penambahan akses aplikasi,1
+Access Request,PERUBAHAN AKSES APLIKASI,APLIKASI LAINNYA,Penghapusan akses aplikasi,1
+Access Request,PERUBAHAN AKSES APLIKASI,APLIKASI LAINNYA,Perubahan akses aplikasi,1
+Access Request,VPN,Akses & Aktivasi VPN,Aktivasi VPN Forticlient,1

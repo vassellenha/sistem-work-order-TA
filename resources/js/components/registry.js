@@ -1,0 +1,63 @@
+import RoleSwitcher from './RoleSwitcher';
+import NotificationBell from './NotificationBell';
+import NotificationHistoryPage from './NotificationHistoryPage';
+import ThemeToggle from './ThemeToggle';
+import UserMenu from './UserMenu';
+import TicketCategoryDonut from './charts/TicketCategoryDonut';
+import SlaTrendChart from './charts/SlaTrendChart';
+import TicketTrendChart from './charts/TicketTrendChart';
+import AvgResolutionBar from './charts/AvgResolutionBar';
+import TopServiceBarChart from './charts/TopServiceBarChart';
+import UserManagementConsole from './admin/UserManagementConsole';
+import SlaPolicyConsole from './admin/SlaPolicyConsole';
+import NewTicketModal from './NewTicketModal';
+import ServiceCatalogConsole from './admin/ServiceCatalogConsole';
+import AuditTrailConsole from './admin/AuditTrailConsole';
+import TicketManagementConsole from './admin/TicketManagementConsole';
+import IntegrationConsole from './admin/IntegrationConsole';
+import RequesterTopNav from './requester/RequesterTopNav';
+import RequesterDashboard from './requester/RequesterDashboard';
+import MyTicketsPage from './requester/MyTicketsPage';
+import TicketDetail from './requester/TicketDetail';
+import ApproverTopNav from './approver/ApproverTopNav';
+import ApprovalInbox from './approver/ApprovalInbox';
+import ApprovalTicketDetail from './approver/ApprovalTicketDetail';
+import ApprovalHistoryPage from './approver/ApprovalHistoryPage';
+import SupportDashboard from './support/SupportDashboard';
+import SupportHistoryPage from './support/SupportHistoryPage';
+import SupportTicketDetail from './support/SupportTicketDetail';
+import SlaComplianceDonut from './charts/SlaComplianceDonut';
+
+// Central map from `data-react="Name"` (set in Blade) to the component
+// that should be mounted on that node. Add new islands here only.
+export const registry = {
+    RoleSwitcher,
+    NotificationBell,
+    NotificationHistoryPage,
+    ThemeToggle,
+    UserMenu,
+    TicketCategoryDonut,
+    SlaTrendChart,
+    TicketTrendChart,
+    AvgResolutionBar,
+    TopServiceBarChart,
+    UserManagementConsole,
+    SlaPolicyConsole,
+    NewTicketModal,
+    ServiceCatalogConsole,
+    AuditTrailConsole,
+    TicketManagementConsole,
+    IntegrationConsole,
+    RequesterTopNav,
+    RequesterDashboard,
+    MyTicketsPage,
+    TicketDetail,
+    ApproverTopNav,
+    ApprovalInbox,
+    ApprovalTicketDetail,
+    ApprovalHistoryPage,
+    SupportDashboard,
+    SupportHistoryPage,
+    SupportTicketDetail,
+    SlaComplianceDonut,
+};
