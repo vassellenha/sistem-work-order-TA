@@ -1,4 +1,4 @@
-# Sistem Work Order
+﻿# Sistem Work Order
 
 Aplikasi web untuk mengelola permintaan layanan TI (work order) dengan alur persetujuan dua tahap. Dibangun sebagai artefak Tugas Akhir, dengan Laravel 13 di sisi server dan React 19 (islands) di sisi tampilan.
 
@@ -56,7 +56,7 @@ Untuk SQLite, set `DB_CONNECTION=sqlite` di `.env`.
 
 ## Akun demo
 
-Semua akun memakai kata sandi `password` dan domain `example.com`. Dev login aktif selama `APP_ENV` bukan production.
+Semua akun memakai domain `example.com`. Dev login hanya meminta email, tanpa kata sandi, dan aktif selama `APP_ENV` bukan production.
 
 | Peran | Email |
 |---|---|
