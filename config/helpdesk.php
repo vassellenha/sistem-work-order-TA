@@ -6,26 +6,18 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Login pengembangan — TANPA PASSWORD. Wajib mati di produksi.
+    | Login email + password demo
     |--------------------------------------------------------------------------
+    | Satu-satunya jalur masuk. Akun dikenali lewat email, lalu dijaga satu
+    | password demo bersama (DEMO_PASSWORD). Di production password ini wajib
+    | diisi — kosong berarti login ditolak. Cukup untuk demo TA dengan data
+    | karangan; bukan pengganti autentikasi per-pengguna.
     |
-    | Masuk cukup dengan email ATAU nomor telepon. Tidak ada password sama
-    | sekali: gunanya berpindah-pindah identitas dengan cepat untuk menguji hak
-    | akses tiap role, dan meminta password hanya menambah langkah tanpa
-    | menambah kepastian apa pun di mesin sendiri.
-    |
-    | KONSEKUENSINYA HARUS DIBACA UTUH: siapa pun yang tahu email seseorang bisa
-    | MENJADI orang itu. Tidak ada lapisan kedua. Karena itu saklar ini bukan
-    | sekadar pengatur kenyamanan — ia SATU-SATUNYA hal yang memisahkan alat uji
-    | ini dari pembajakan akun. Produksi masuk lewat Portal SSO, titik.
-    |
-    | Dibaca dari APP_ENV lewat env(), BUKAN app()->isProduction(): berkas config
-    | ikut ter-cache oleh `config:cache`, dan memanggil container saat cache
-    | dibuat akan membekukan nilai lingkungan tempat cache itu dibuat.
-    |
-    | Jangan pernah menyetel HELPDESK_DEV_LOGIN=true di .env produksi.
+    | HELPDESK_DEV_LOGIN=false mematikan seluruh halaman masuk (404).
     */
-    'dev_login' => env('HELPDESK_DEV_LOGIN', env('APP_ENV', 'production') !== 'production'),
+    'dev_login' => (bool) env('HELPDESK_DEV_LOGIN', true),
+
+    'demo_password' => env('DEMO_PASSWORD'),
 
     /*
     |--------------------------------------------------------------------------
@@ -162,7 +154,6 @@ return [
     'admin_nav' => [
         ['key' => 'dashboard', 'route' => 'admin.dashboard'],
         ['key' => 'users', 'route' => 'admin.users'],
-        ['key' => 'integrations', 'route' => 'admin.integrations'],
         ['key' => 'sla', 'route' => 'admin.sla'],
         ['key' => 'audit', 'route' => 'admin.audit-trail'],
         ['key' => 'catalog', 'route' => 'admin.service-catalog'],

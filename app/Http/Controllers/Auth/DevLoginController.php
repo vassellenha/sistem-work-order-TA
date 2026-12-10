@@ -8,7 +8,6 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Support\Auth\RefusedLoginAudit;
 use App\Support\RoleRegistry;
-use App\Support\Sso\SsoAuthenticator;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -26,17 +25,15 @@ use Illuminate\Validation\ValidationException;
  * pertanyaan itu punya jawaban, dan tanpa password berpindah identitas untuk
  * menguji role berikutnya cuma perlu satu kolom isian.
  *
- * TIDAK ADA LAPISAN KEDUA, dan itu disengaja: siapa pun yang tahu email
- * seseorang bisa MENJADI orang itu. Yang menahannya bukan kredensial melainkan
- * LINGKUNGAN — seluruh rute di sini tidak terdaftar saat helpdesk.dev_login
- * bernilai false, dan defaultnya mati begitu APP_ENV=production. Produksi masuk
- * lewat Portal SSO. Jangan pernah menyalakan saklar itu di sana.
+ * Satu password demo bersama (DEMO_PASSWORD) menjaga pintunya: siapa pun yang
+ * tahu password itu dan email seseorang bisa menjadi orang itu. Cukup untuk
+ * demo TA dengan data karangan, tidak untuk data nyata.
  *
  * Nama rute `login` tetap terdaftar di SEMUA lingkungan meski isinya dimatikan:
  * middleware `auth` bawaan Laravel mengalihkan tamu ke `route('login')`, dan
  * nama yang tidak terdaftar melempar RouteNotFoundException — error 500 di
  * tempat yang seharusnya menampilkan halaman masuk. Saat dimatikan, halaman itu
- * mengalihkan ke SSO dan jalur POST-nya menolak 404.
+ * dan jalur POST-nya menolak 404.
  *
  * DUA PINTU, SATU TABEL. /login untuk semua pegawai, /admin/login khusus
  * pemegang role Administrator. Yang berbeda hanya gerbang role setelah orangnya
@@ -72,27 +69,16 @@ class DevLoginController extends Controller
     {
         Auth::logout();
 
-        // Sesi SSO hidup di kunci sesinya sendiri, bukan di guard Laravel.
-        // Tanpa baris ini "keluar" hanya melepas separuh identitas: guard-nya
-        // kosong tapi CurrentActor masih menemukan orang yang sama lewat
-        // SsoAuthenticator, dan layar role tetap terbuka setelah logout.
-        $request->session()->forget([
-            SsoAuthenticator::SESSION_KEY,
-            SsoAuthenticator::SESSION_NAME,
-        ]);
-
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
         return redirect()->route('login');
     }
 
-    /** Halaman masuk — atau pengalihan ke SSO bila login pengembangan dimatikan. */
+    /** Halaman masuk — 404 bila dimatikan lewat HELPDESK_DEV_LOGIN=false. */
     private function renderForm(bool $isAdminPortal)
     {
-        if (! self::enabled()) {
-            return redirect()->route('sso.login');
-        }
+        abort_unless(self::enabled(), 404);
 
         if (Auth::check()) {
             return redirect()->route(
@@ -101,8 +87,7 @@ class DevLoginController extends Controller
         }
 
         // Halaman ini tidak menautkan ke pintu lain: /admin/login dicapai dengan
-        // mengetiknya langsung, dan Portal SSO tidak ditawarkan dari sini karena
-        // di lingkungan tempat halaman ini hidup, SSO-nya memang belum nyata.
+        // mengetiknya langsung.
         return view('auth.dev-login', [
             'isAdminPortal' => $isAdminPortal,
             'action' => $isAdminPortal ? route('admin.login.attempt') : route('login.attempt'),
@@ -119,7 +104,24 @@ class DevLoginController extends Controller
             // alih-alih diteruskan ke basis data lalu kembali sebagai "akun
             // tidak ditemukan" yang menyesatkan.
             'email' => ['required', 'string', 'email', 'max:255'],
+            'password' => ['nullable', 'string', 'max:255'],
         ]);
+
+        // Password demo bersama diperiksa SEBELUM pencarian akun, supaya orang
+        // tanpa password tidak bisa memetakan email mana yang punya akun.
+        $expected = (string) config('helpdesk.demo_password');
+
+        if ($expected === '' && app()->environment('production')) {
+            throw ValidationException::withMessages([
+                'password' => 'Password demo belum dikonfigurasi (DEMO_PASSWORD).',
+            ]);
+        }
+
+        if ($expected !== '' && ! hash_equals($expected, (string) ($data['password'] ?? ''))) {
+            throw ValidationException::withMessages([
+                'password' => 'Email atau password salah.',
+            ]);
+        }
 
         $user = $this->findByEmail(trim($data['email']));
 

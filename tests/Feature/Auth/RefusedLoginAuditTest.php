@@ -30,17 +30,10 @@ final class RefusedLoginAuditTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const SECRET = 'rahasia-uji-tolak-login';
-
     protected function setUp(): void
     {
         parent::setUp();
         Cache::flush();
-        config([
-            'integrations.sso.entry.driver' => 'hmac',
-            'integrations.sso.entry.secret' => self::SECRET,
-            'integrations.sso.entry.ttl' => 120,
-        ]);
     }
 
     private function user(array $attrs): User
@@ -59,17 +52,6 @@ final class RefusedLoginAuditTest extends TestCase
     }
 
     /** @param array<string,string|int> $params */
-    private function sign(array $params): array
-    {
-        $params += ['email' => '', 'ts' => time(), 'nonce' => bin2hex(random_bytes(8))];
-
-        $canonical = collect(['email', 'ts', 'nonce'])
-            ->map(fn ($k) => $k.'='.$params[$k])
-            ->implode('&');
-
-        return $params + ['sig' => hash_hmac('sha256', $canonical, self::SECRET)];
-    }
-
     private function refusedEntries()
     {
         return AuditTrail::where('module', 'auth')->where('action', 'login_failed')->get();
@@ -95,26 +77,6 @@ final class RefusedLoginAuditTest extends TestCase
         $this->assertSame($user->name, $entries[0]->target_name);
         $this->assertNotNull($entries[0]->ip_address);
         $this->assertStringContainsString('login', (string) $entries[0]->url);
-    }
-
-    public function test_akun_nonaktif_tercatat_saat_ditolak_di_pintu_sso(): void
-    {
-        $user = $this->user([
-            'email' => 'resign@adhi.co.id',
-            'username' => 'resign@adhi.co.id',
-            'status' => 'inactive',
-        ]);
-
-        $this->get(route('sso.entry', $this->sign(['email' => $user->email])))
-            ->assertRedirect(route('sso.login'));
-
-        $this->assertGuest();
-
-        $entries = $this->refusedEntries();
-
-        $this->assertCount(1, $entries);
-        $this->assertSame($user->id, $entries[0]->actor_id);
-        $this->assertStringContainsString('sso/entry', (string) $entries[0]->url);
     }
 
     /**

@@ -202,12 +202,12 @@ final class DevLoginTest extends TestCase
     |---------------------------------------------------------------------------
     */
 
-    public function test_di_produksi_form_login_dialihkan_ke_sso(): void
+    public function test_saat_dimatikan_form_login_404(): void
     {
         config(['helpdesk.dev_login' => false]);
 
-        $this->get(route('login'))->assertRedirect(route('sso.login'));
-        $this->get(route('admin.login'))->assertRedirect(route('sso.login'));
+        $this->get(route('login'))->assertNotFound();
+        $this->get(route('admin.login'))->assertNotFound();
     }
 
     public function test_di_produksi_pengiriman_identitas_ditolak_mentah(): void
@@ -232,5 +232,25 @@ final class DevLoginTest extends TestCase
         config(['helpdesk.dev_login' => false]);
 
         $this->get(route('dashboard.requester'))->assertRedirect(route('login'));
+    }
+
+    public function test_password_demo_salah_ditolak_dan_benar_diterima(): void
+    {
+        config(['helpdesk.demo_password' => 'rahasia-demo']);
+
+        $user = \App\Models\User::factory()->create(['status' => 'active', 'helpdesk_access' => 'enabled']);
+        $user->roles()->attach(\App\Models\Role::firstOrCreate(
+            ['name' => \App\Support\RoleRegistry::roleNameFor('requester')],
+            ['type' => 'system', 'status' => 'active'],
+        )->id);
+
+        $this->post(route('login.attempt'), ['email' => $user->email])
+            ->assertSessionHasErrors('password');
+        $this->post(route('login.attempt'), ['email' => $user->email, 'password' => 'salah'])
+            ->assertSessionHasErrors('password');
+        $this->assertGuest();
+
+        $this->post(route('login.attempt'), ['email' => $user->email, 'password' => 'rahasia-demo']);
+        $this->assertAuthenticatedAs($user);
     }
 }

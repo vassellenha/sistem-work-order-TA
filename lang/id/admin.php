@@ -18,7 +18,6 @@ return [
     'nav' => [
         'dashboard' => 'Dashboard',
         'users' => 'User & Role Management',
-        'integrations' => 'Integrasi',
         'sla' => 'Konfigurasi SLA',
         'audit' => 'Audit Trail Viewer',
         'catalog' => 'Service Catalog & Kategori Tiket',
@@ -128,7 +127,7 @@ return [
         'full_name' => 'Nama Lengkap',
         'full_name_hint' => 'Nama lengkap pengguna',
         'email' => 'Email Korporat',
-        'email_hint' => 'nama@adhi.co.id',
+        'email_hint' => 'nama@example.com',
         'username' => 'Username',
         'username_hint' => 'Otomatis mengikuti email',
         'username_note' => 'Dikosongkan berarti memakai email korporat.',
@@ -172,7 +171,7 @@ return [
         'Verificator' => 'Manajer divisi dan departemen. Memverifikasi tiket pada tahap pertama persetujuan.',
         'Approver' => 'Manajer TI. Memberi persetujuan tahap kedua sebelum tiket diteruskan ke Support IT.',
         'Support IT' => 'Menangani tiket sesuai PIC pada Service Catalog sampai selesai.',
-        'Administrator' => 'Konfigurasi penuh: user dan role, kebijakan SLA, Service Catalog beserta kewajiban approval, audit trail, dan integrasi.',
+        'Administrator' => 'Konfigurasi penuh: user dan role, kebijakan SLA, Service Catalog beserta kewajiban approval, dan audit trail.',
     ],
 
     'roles' => [

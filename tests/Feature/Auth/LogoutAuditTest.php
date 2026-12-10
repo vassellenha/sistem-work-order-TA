@@ -67,19 +67,6 @@ final class LogoutAuditTest extends TestCase
         $this->assertSame('Andika Saputra', $baris->first()->target_name);
     }
 
-    public function test_logout_lewat_pintu_sso_tercatat(): void
-    {
-        $user = $this->pegawai();
-
-        $this->post(route('login.attempt'), ['email' => $user->email]);
-        $this->post(route('sso.logout'));
-
-        $baris = $this->barisLogout();
-
-        $this->assertCount(1, $baris);
-        $this->assertSame($user->id, $baris->first()->actor_id);
-    }
-
     /**
      * Auth::logout() melempar event Logout walau tidak ada siapa-siapa di guard
      * (SessionGuard mengirimkannya dengan user null). Tanpa penjagaan, menekan

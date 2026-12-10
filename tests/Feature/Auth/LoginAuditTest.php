@@ -8,7 +8,6 @@ use App\Models\AuditTrail;
 use App\Models\Role;
 use App\Models\User;
 use App\Support\RoleRegistry;
-use App\Support\Sso\SsoAuthenticator;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -75,18 +74,6 @@ final class LoginAuditTest extends TestCase
         $this->post(route('admin.login.attempt'), ['email' => 'marcell@adhi.co.id'])
             ->assertRedirect(route('admin.dashboard'));
 
-        $this->assertCount(1, $this->barisLogin());
-    }
-
-    public function test_login_sso_tetap_tercatat_dan_hanya_sekali(): void
-    {
-        $user = $this->pegawai();
-
-        SsoAuthenticator::login($user);
-
-        // Dulu SsoAuthenticator menulis barisnya sendiri. Sejak pencatatan
-        // pindah ke listener, menyisakan tulisan lama di sana akan menghasilkan
-        // DUA baris untuk satu login.
         $this->assertCount(1, $this->barisLogin());
     }
 

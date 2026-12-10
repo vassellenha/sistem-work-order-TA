@@ -13,7 +13,6 @@ use App\Http\Controllers\PortalController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ServiceCatalogController;
 use App\Http\Controllers\SlaPolicyController;
-use App\Http\Controllers\SsoController;
 use App\Http\Controllers\SupportController;
 use App\Http\Controllers\TicketAttachmentController;
 use App\Http\Controllers\TicketController;
@@ -47,8 +46,8 @@ Route::middleware('auth')->group(function () {
 | dimatikan. Middleware `auth` bawaan Laravel mengantar tamu ke `route('login')`;
 | nama yang tidak terdaftar melempar RouteNotFoundException, jadi mematikan
 | fitur ini dengan cara menghapus nama rutenya akan menukar halaman masuk dengan
-| error 500. Yang dimatikan adalah ISINYA — controller mengalihkan ke SSO saat
-| helpdesk.dev_login bernilai false, dan rute POST di bawah menolak dengan 404.
+| error 500. Yang dimatikan adalah ISINYA — saat helpdesk.dev_login bernilai
+| false, halaman masuk dan rute POST di bawah menolak dengan 404.
 |
 | throttle:20,1 di jalur POST. Tanpa password tidak ada yang bisa ditebak, jadi
 | pembatas ini bukan lagi penahan serangan tebak kredensial melainkan penahan
@@ -65,23 +64,6 @@ Route::post('/admin/login', [DevLoginController::class, 'adminLogin'])
     ->middleware('throttle:20,1')
     ->name('admin.login.attempt');
 Route::post('/logout', [DevLoginController::class, 'logout'])->name('logout');
-
-// Portal SSO portal SSO — jalur masuk yang berlaku di produksi.
-Route::prefix('auth/sso')->name('sso.')->group(function () {
-    // GET dan POST di satu alamat. Portal SSO mendaftarkan alamat ini sebagai
-    // "Login URL" dengan Auth Type REMOTE_LOGIN, yang berarti portal
-    // mengirimkan identitas pegawai lewat form POST. Orang yang membukanya
-    // langsung dari browser tetap datang lewat GET, dan begitu pula setiap
-    // redirect kegagalan di controller — jadi keduanya harus diterima, kalau
-    // tidak salah satunya selalu berakhir 405.
-    Route::match(['get', 'post'], '/login', [SsoController::class, 'login'])->name('login');
-    Route::get('/redirect', [SsoController::class, 'redirect'])->name('redirect');
-    Route::get('/callback', [SsoController::class, 'callback'])->name('callback');
-    // Portal-initiated: Portal SSO sends the employee straight here with a signed
-    // identity. Off (404) unless SSO_ENTRY_DRIVER is configured.
-    Route::get('/entry', [SsoController::class, 'entry'])->name('entry');
-    Route::post('/logout', [SsoController::class, 'logout'])->name('logout');
-});
 
 // Satu dashboard per role, masing-masing dijaga role-nya sendiri — grup ini
 // dikelompokkan menurut prefix URL, bukan menurut siapa yang boleh membukanya.

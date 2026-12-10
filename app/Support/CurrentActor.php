@@ -4,7 +4,6 @@ namespace App\Support;
 
 use App\Exceptions\AccountInactive;
 use App\Models\User;
-use App\Support\Sso\SsoAuthenticator;
 use Illuminate\Support\Facades\Auth;
 
 /**
@@ -65,7 +64,7 @@ class CurrentActor
         // guard itu sejak login SSO disambungkan. Kunci sesi SSO tetap dibaca
         // sebagai cadangan supaya sesi yang sudah berjalan sebelum penyambungan
         // itu tidak ikut terputus di tengah jalan.
-        return Auth::user() ?? SsoAuthenticator::user();
+        return Auth::user();
     }
 
     /**

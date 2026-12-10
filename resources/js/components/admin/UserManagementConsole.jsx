@@ -350,7 +350,6 @@ export default function UserManagementConsole({ users: initialUsers, usersMeta, 
                             </p>
                         </div>
                     )}
-                    <p className="mt-2 text-xs opacity-80">Tercatat di Audit Trail — modul “Integrasi”.</p>
                 </div>
             )}
 

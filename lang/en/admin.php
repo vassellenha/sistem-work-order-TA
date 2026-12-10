@@ -14,7 +14,6 @@ return [
     'nav' => [
         'dashboard' => 'Dashboard',
         'users' => 'User & Role Management',
-        'integrations' => 'Integrations',
         'sla' => 'SLA Configuration',
         'audit' => 'Audit Trail Viewer',
         'catalog' => 'Service Catalog & Ticket Categories',
@@ -124,7 +123,7 @@ return [
         'full_name' => 'Full Name',
         'full_name_hint' => 'The user\'s full name',
         'email' => 'Corporate Email',
-        'email_hint' => 'nama@adhi.co.id',
+        'email_hint' => 'nama@example.com',
         'username' => 'Username',
         'username_hint' => 'Follows the email automatically',
         'username_note' => 'Leaving this empty means the corporate email is used.',
@@ -168,7 +167,7 @@ return [
         'Verificator' => 'Division and department managers. Verify tickets at the first approval stage.',
         'Approver' => 'IT manager. Gives second-stage approval before a ticket reaches Support IT.',
         'Support IT' => 'Handle tickets assigned through the Service Catalog until they are resolved.',
-        'Administrator' => 'Full configuration: users and roles, SLA policies, Service Catalog including approval requirements, audit trail, and integrations.',
+        'Administrator' => 'Full configuration: users and roles, SLA policies, Service Catalog including approval requirements, and audit trail.',
     ],
 
     'roles' => [

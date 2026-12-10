@@ -47,6 +47,8 @@ class UserRoleSeeder extends Seeder
         // Administrator
         ['name' => 'Hana Pertiwi', 'nip' => '90040001', 'email' => 'hana.pertiwi@example.com', 'phone' => '+6281200040001', 'address' => 'Jl. Contoh Raya No. 9, Jakarta Selatan', 'unit' => 'Biro Teknologi Informasi', 'jabatan' => 'Administrator Sistem', 'kode_departemen' => 'DEPT-TI', 'kode_divisi' => 'DIV-TI', 'roles' => ['Administrator', 'Requester'], 'status' => 'active'],
 
+        ['name' => 'Vassell Enha Atthayya', 'nip' => '90040002', 'email' => 'vassellenhaatthayya@gmail.com', 'phone' => '+6281200040002', 'address' => 'Jl. Contoh Raya No. 15, Bandung', 'unit' => 'Biro Teknologi Informasi', 'jabatan' => 'Administrator Sistem', 'kode_departemen' => 'DEPT-TI', 'kode_divisi' => 'DIV-TI', 'roles' => ['Administrator', 'Requester'], 'status' => 'active'],
+
         // Support IT: akun login untuk PIC di ServiceCatalogSeeder::IT_AGENTS
         ['name' => 'Indra Wijaya', 'nip' => '90050001', 'email' => 'indra.wijaya@example.com', 'phone' => '+6281200050001', 'address' => 'Jl. Contoh Raya No. 10, Jakarta Selatan', 'unit' => 'Biro Teknologi Informasi', 'jabatan' => 'Staf Support IT', 'kode_departemen' => 'DEPT-TI', 'kode_divisi' => 'DIV-TI', 'roles' => ['Support IT', 'Requester'], 'status' => 'active'],
         ['name' => 'Joko Susilo', 'nip' => '90050002', 'email' => 'joko.susilo@example.com', 'phone' => '+6281200050002', 'address' => 'Jl. Contoh Raya No. 11, Tangerang', 'unit' => 'Biro Teknologi Informasi', 'jabatan' => 'Staf Support IT', 'kode_departemen' => 'DEPT-TI', 'kode_divisi' => 'DIV-TI', 'roles' => ['Support IT', 'Requester'], 'status' => 'active'],

@@ -14,7 +14,7 @@
     <p class="mt-2 text-sm leading-relaxed text-gray-500 dark:text-ink-3">
         {{ $isAdminPortal
             ? 'Pintu khusus konsol admin. Hanya akun yang memegang role Administrator yang diterima di sini.'
-            : 'Masuk dengan email kantor Anda. Layar yang terbuka mengikuti role yang Anda pegang.' }}
+            : 'Masuk dengan email akun demo dan password demo. Layar yang terbuka mengikuti role yang Anda pegang.' }}
     </p>
 
     {{-- Semua penolakan dikirim lewat bag `email` — email tidak ketemu, akun
@@ -41,7 +41,21 @@
                 required
                 autofocus
                 autocomplete="username"
-                placeholder="nama@adhi.co.id"
+                placeholder="nama@example.com"
+                class="mt-1.5 w-full rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 px-3.5 py-2.5 text-sm text-gray-900 dark:text-ink-1 outline-none focus:border-blue-400"
+            >
+        </div>
+
+        <div>
+            <label for="password" class="block text-[13px] font-semibold text-gray-700 dark:text-ink-2">
+                Password
+            </label>
+            <input
+                id="password"
+                type="password"
+                name="password"
+                autocomplete="current-password"
+                @if (config('helpdesk.demo_password')) required @endif
                 class="mt-1.5 w-full rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 px-3.5 py-2.5 text-sm text-gray-900 dark:text-ink-1 outline-none focus:border-blue-400"
             >
         </div>
@@ -65,14 +79,10 @@
          pintu yang akan menolak mereka. Tautan balik "masuk sebagai pegawai
          biasa" ikut hilang karena pasangannya sudah tidak ada. --}}
 
-    {{-- Peringatan lingkungan, bukan hiasan. Halaman ini tidak meminta password
-         sama sekali, jadi orang yang melihatnya perlu tahu persis apa yang
-         sedang mereka pakai — dan bahwa ini tidak pernah ada di produksi. --}}
     <div class="mt-6 rounded-xl border border-amber-200 bg-amber-50 dark:border-amber-500/30 dark:bg-amber-500/10 p-3.5">
         <p class="text-[11px] leading-relaxed text-amber-800 dark:text-amber-300">
-            <strong>Mode pengembangan.</strong> Masuk di sini tidak memakai password,
-            jadi identitas apa pun bisa dipakai siapa saja. Hanya aktif di lingkungan
-            pengembangan — di produksi, helpdesk masuk lewat Portal SSO.
+            <strong>Versi demo.</strong> Aplikasi ini dibuat untuk Tugas Akhir dan
+            seluruh datanya karangan. Masuk dengan email akun demo dan password demo.
         </p>
     </div>
 </div>
