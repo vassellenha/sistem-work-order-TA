@@ -33,6 +33,13 @@ return new class extends Migration
 
     public function up(): void
     {
+        // Postgres: Blueprint::enum()->change() menghasilkan SQL tidak valid.
+        // Di pgsql kolom enum = varchar + CHECK; CHECK di-drop oleh migrasi
+        // 2026_12_10_120000_drop_audit_trails_check_constraints_on_pgsql.
+        if (Schema::getConnection()->getDriverName() === 'pgsql') {
+            return;
+        }
+
         $this->ubah([...self::ACTION_LAMA, ...self::ACTION_TAMBAHAN]);
     }
 
