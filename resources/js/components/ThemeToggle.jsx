@@ -86,7 +86,7 @@ export default function ThemeToggle() {
             {/* SIANG — matahari. Cakram pejal + delapan sinar. */}
             <svg
                 width="18" height="18" viewBox="0 0 24 24"
-                className={`absolute transition-all duration-200 ${dark ? 'scale-0 -rotate-90 opacity-0' : 'scale-100 rotate-0 opacity-100'}`}
+                className={`absolute transition-[opacity,transform] duration-200 ease-out ${dark ? 'scale-90 -rotate-90 opacity-0' : 'scale-100 rotate-0 opacity-100'}`}
             >
                 <circle cx="12" cy="12" r="5" fill="currentColor" />
                 {/* Sinarnya bergaris, bukan pejal: pada 18px, sinar pejal
@@ -101,7 +101,7 @@ export default function ThemeToggle() {
             {/* MALAM — sabit Moon Knight. Simetris, kedua tanduk meruncing. */}
             <svg
                 width="18" height="18" viewBox="0 0 24 24" fill="currentColor"
-                className={`absolute transition-all duration-200 ${dark ? 'scale-100 rotate-0 opacity-100' : 'scale-0 rotate-90 opacity-0'}`}
+                className={`absolute transition-[opacity,transform] duration-200 ease-out ${dark ? 'scale-100 rotate-0 opacity-100' : 'scale-90 rotate-90 opacity-0'}`}
             >
                 {/*
                   Dua busur lingkaran: luar r9.5 berpusat (12,10.5), dalam r8.5

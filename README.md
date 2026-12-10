@@ -37,6 +37,15 @@ Requester -> Verificator -> Approver -> Support IT -> Selesai
 - Audit trail untuk aksi penting.
 - Dashboard per peran.
 
+## Sistem desain
+
+Palet mengikuti warna Adhi Karya: merah `#EB212A` sebagai aksen, charcoal `#1E1E22` untuk teks dan mode gelap, abu-abu netral untuk permukaan. Token ada di `resources/css/app.css`.
+
+- Skala `blue-*` Tailwind dipetakan ulang ke merah merek, sehingga tombol utama, status terpilih, dan tautan berubah di semua layar sekaligus. Merah bahaya memakai `red-*` yang lebih gelap.
+- Radius dan bayangan dirapatkan: bayangan berupa garis tipis berlapis, tidak lagi kabut abu-abu lebar.
+- Gerak memakai kurva `--ease-out` dan `--ease-in-out` buatan sendiri. Setiap tombol mengecil ke 0,97 saat ditekan, modal masuk dari skala 0,96 dengan fade, dan tidak ada `transition: all`.
+- Pengguna dengan `prefers-reduced-motion` tidak mendapat animasi gerak.
+
 ## Menjalankan secara lokal
 
 Kebutuhan: PHP 8.3, Composer, Node 20 atau lebih baru.

@@ -78,7 +78,7 @@ export default function RoleSwitcher({ roles = [], current = null, portalUrl = '
                     belakangnya dan kacanya hilang sama sekali — yang tersisa
                     cuma tombol biru biasa dengan bayangan mahal.
                 */
-                className={`flex items-center rounded-full border border-white/20 dark:border-white/10 bg-blue-600/70 dark:bg-blue-500/25 py-2.5 pl-3.5 pr-3.5 text-sm font-semibold text-white dark:text-ink-1 shadow-[0_8px_32px_-8px_rgba(0,0,0,0.18)] dark:shadow-[0_8px_32px_-8px_rgba(0,0,0,0.6)] backdrop-blur-lg backdrop-saturate-150 transition-all duration-200 ease-out hover:bg-blue-600/85 dark:hover:bg-blue-500/40 ${
+                className={`flex items-center rounded-full border border-white/20 dark:border-white/10 bg-blue-600/70 dark:bg-blue-500/25 py-2.5 pl-3.5 pr-3.5 text-sm font-semibold text-white dark:text-ink-1 shadow-[0_8px_32px_-8px_rgba(0,0,0,0.18)] dark:shadow-[0_8px_32px_-8px_rgba(0,0,0,0.6)] backdrop-blur-lg backdrop-saturate-150 transition-[background-color,border-color,color] duration-200 ease-out hover:bg-blue-600/85 dark:hover:bg-blue-500/40 ${
                     // Saat panelnya terbuka tombolnya WAJIB tetap penuh: ia jadi
                     // sandaran panel di atasnya, dan menciut di tengah interaksi
                     // membuat panel tampak menggantung tanpa asal.
@@ -100,7 +100,7 @@ export default function RoleSwitcher({ roles = [], current = null, portalUrl = '
                     jadi tidak ada celah menganga di sebelah ikon.
                 */}
                 <span
-                    className={`overflow-hidden whitespace-nowrap transition-all duration-200 ease-out ${
+                    className={`overflow-hidden whitespace-nowrap transition-[max-width,opacity] duration-200 ease-out ${
                         open
                             ? 'max-w-[8rem] pl-2'
                             : 'max-w-0 pl-0 group-hover:max-w-[8rem] group-hover:pl-2 group-focus-within:max-w-[8rem] group-focus-within:pl-2'

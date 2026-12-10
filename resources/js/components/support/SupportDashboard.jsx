@@ -84,7 +84,7 @@ function PriorityBarChart({ rows = [] }) {
                         <span className="text-sm font-extrabold text-gray-900 dark:text-ink-1">{r.count}</span>
                         <div className="flex h-24 w-full items-end justify-center">
                             <div
-                                className="w-8 rounded-t-md transition-all"
+                                className="w-8 rounded-t-md transition-[height,opacity]"
                                 style={{ height: `${Math.max(6, (r.count / max) * 100)}%`, backgroundColor: r.color }}
                             />
                         </div>
