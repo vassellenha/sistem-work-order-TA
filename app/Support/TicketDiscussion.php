@@ -110,7 +110,7 @@ class TicketDiscussion
         // A message-less, attachment-only reply still needs a non-empty
         // preview for the notification text.
         $plain = RichText::toPlainText($data['message'] ?? null);
-        $preview = $plain !== '' ? $plain : '📎 '.($attributes['attachment_name'] ?? 'Lampiran');
+        $preview = $plain !== '' ? $plain : 'Lampiran: '.($attributes['attachment_name'] ?? 'Lampiran');
         NotificationService::notifyDiscussionParticipants($ticket, $author, $notifyRoleLabel, $preview);
 
         /*

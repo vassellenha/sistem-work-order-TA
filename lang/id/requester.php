@@ -77,7 +77,7 @@ return [
         'hint_last_6_months' => '6 bulan terakhir',
         'hint_waiting_response' => 'Menunggu respons Anda',
         'hint_all_caught_up' => 'Semua sudah ditangani',
-        'greeting' => 'Selamat datang, :name 👋',
+        'greeting' => 'Selamat datang, :name',
         'subtitle' => 'Ringkasan tiket dan status SLA Anda per hari ini, :date.',
     ],
 

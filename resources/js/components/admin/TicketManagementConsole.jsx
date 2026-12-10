@@ -427,7 +427,7 @@ function TicketDetailModal({ ticket: t, onClose, busy, onToggle }) {
                             <div className="flex flex-col gap-2">
                                 {t.attachments.map((a) => (a.missing ? (
                                     <p key={a.id} className="rounded-lg border border-gray-200 dark:border-edge-strong p-3 text-sm text-gray-400 dark:text-ink-3">
-                                        📎 {a.name} · <span className="italic">{trans('admin.tickets.file_missing')}</span>
+                                        {a.name} · <span className="italic">{trans('admin.tickets.file_missing')}</span>
                                     </p>
                                 ) : (
                                     <a
@@ -437,7 +437,7 @@ function TicketDetailModal({ ticket: t, onClose, busy, onToggle }) {
                                         rel="noreferrer"
                                         className="flex items-center gap-2 rounded-lg border border-gray-200 dark:border-edge-strong p-3 text-sm text-blue-700 dark:text-accent-text hover:bg-gray-50 dark:hover:bg-panel-hover"
                                     >
-                                        📎 {a.name}
+                                        {a.name}
                                     </a>
                                 )))}
                             </div>

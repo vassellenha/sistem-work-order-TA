@@ -51,7 +51,7 @@ class PriorityRegistry
     ];
 
     /** Lencana sejajar tangga warna, dari paling mendesak ke paling longgar. */
-    private const GLYPH_SCALE = ['⚠', '!', '=', '≡'];
+    private const GLYPH_SCALE = ['!!', '!', '=', '≡'];
 
     /** Dipakai kalau prioritasnya tidak dikenal sama sekali (mis. tiket lama). */
     private const DEFAULT_COLOR = '#64748b';

@@ -18,7 +18,7 @@
  */
 
 const FALLBACK = [
-    { name: 'Critical', color: '#dc2626', glyph: '⚠' },
+    { name: 'Critical', color: '#dc2626', glyph: '!!' },
     { name: 'High', color: '#d97706', glyph: '!' },
     { name: 'Medium', color: '#2563eb', glyph: '=' },
     { name: 'Low', color: '#9ca3af', glyph: '≡' },
