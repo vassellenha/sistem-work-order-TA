@@ -46,7 +46,6 @@ export default function UserManagementConsole({ users: initialUsers, usersMeta, 
     const [modal, setModal] = useState(null); // 'role' | 'addRole' | 'addUser' | { type: 'manageUser', user }
     const [error, setError] = useState('');
     const [notice, setNotice] = useState('');
-    const [syncing, setSyncing] = useState(false);
     const [syncResult, setSyncResult] = useState(null);
     // 'api' | 'csv' — which action produced syncResult, so the banner can
     // say "Sinkronisasi" or "Impor CSV" instead of always claiming the API.
@@ -157,25 +156,6 @@ export default function UserManagementConsole({ users: initialUsers, usersMeta, 
         }
     }
 
-    async function syncEmployees() {
-        setError('');
-        setSyncResult(null);
-        setSyncing(true);
-        try {
-            const { summary, users: fresh, meta: freshMeta, stats: freshStats, lastSyncAt: freshSyncAt } = await apiFetch('/admin/users/sync', { method: 'POST' });
-            setUsers(fresh);
-            setMeta(freshMeta);
-            setStats(freshStats);
-            setSyncKind('api');
-            setSyncResult(summary);
-            setLastSyncAt(freshSyncAt);
-        } catch (e) {
-            setError(e.message || trans('admin.users.sync_failed'));
-        } finally {
-            setSyncing(false);
-        }
-    }
-
     function pickImportFile() {
         importInputRef.current?.click();
     }
@@ -251,21 +231,6 @@ export default function UserManagementConsole({ users: initialUsers, usersMeta, 
                     bungkus tombol lain. */}
                 <div className="flex flex-col gap-1.5 xl:items-end">
                     <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap xl:justify-end">
-                        <ToolbarButton onClick={syncEmployees} disabled={syncing} title={trans('admin.users.sync_title')}>
-                            <svg
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="2"
-                                strokeLinecap="round"
-                                className={`h-4 w-4 ${syncing ? 'animate-spin' : ''}`}
-                                aria-hidden="true"
-                            >
-                                <path d="M21 12a9 9 0 1 1-2.64-6.36" />
-                                <path d="M21 3v6h-6" />
-                            </svg>
-                            {syncing ? trans('admin.users.syncing') : trans('admin.users.sync')}
-                        </ToolbarButton>
                         <ToolbarButton onClick={() => setModal('role')}>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
                                 <path d={ICON_ROLES} />

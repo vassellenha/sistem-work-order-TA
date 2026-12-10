@@ -7,28 +7,14 @@ return [
     | ADHI Employee Directory
     |--------------------------------------------------------------------------
     |
-    | The users table is fed from the company employee API rather than typed in
-    | by hand. Same shape as the WhatsApp gateway in config/notifications.php:
-    | the default "mock" driver reads a local fixture so the whole sync runs
-    | offline with zero credentials, and switching to "http" plus filling the
-    | .env values is the only change needed once the real endpoint exists.
+    | Hanya driver "mock" yang tersedia: membaca fixture lokal (data karangan)
+    | sehingga tidak ada koneksi ke API perusahaan mana pun.
     |
     */
 
     'employee_directory' => [
 
         'driver' => env('EMPLOYEE_DIRECTORY_DRIVER', 'mock'),
-
-        'http' => [
-            'base_url' => env('EMPLOYEE_DIRECTORY_URL'),
-            'token' => env('EMPLOYEE_DIRECTORY_TOKEN'),
-            'endpoint' => env('EMPLOYEE_DIRECTORY_ENDPOINT', '/api/v1/employees'),
-            'timeout' => (int) env('EMPLOYEE_DIRECTORY_TIMEOUT', 30),
-
-            // Where the employee array sits inside the response body. Empty
-            // string means the body itself is already the array.
-            'collection_key' => env('EMPLOYEE_DIRECTORY_COLLECTION_KEY', 'data'),
-        ],
 
         /*
         | Fixture bawaan berisi 25 pegawai contoh dan IKUT ter-commit — itu
@@ -54,30 +40,7 @@ return [
         ],
 
         /*
-        | Sinkronisasi otomatis, sekali sehari.
-        |
-        | MATI secara bawaan, dan itu disengaja. Sinkronisasi MENIMPA data user
-        | — termasuk kolom `status` yang mengunci akses. Menyalakannya di
-        | lingkungan yang sumbernya masih driver "mock" berarti setiap malam
-        | data orang sungguhan ditimpa fixture contoh, dan siapa pun yang tidak
-        | ada di fixture itu ikut dinonaktifkan. Tidak ada layar merah yang
-        | memberi tahu; yang ada cuma orang yang tiba-tiba tidak bisa masuk.
-        |
-        | Nyalakan setelah driver-nya "http" dan uji koneksinya hijau di layar
-        | Admin → Integrations.
-        |
-        | Jam bawaannya 03:00 — di luar jam kerja, dan setelah penyapu notifikasi
-        | (02:00) selesai supaya keduanya tidak berebut database.
-        */
-        'auto_sync' => [
-            'enabled' => (bool) env('EMPLOYEE_SYNC_AUTO', false),
-            'at' => env('EMPLOYEE_SYNC_AT', '03:00'),
-        ],
-
-        /*
-        | Dipetakan terhadap payload SUNGGUHAN dari
-        | https://mobile.adhi.co.id/api/index.php/v2/kms2/karyawan/all
-        | (diperiksa 2026-08-10: 3.847 pegawai, dibungkus {status,message,data}).
+        | Pemetaan nama field fixture/CSV (kiri) ke kolom users (kanan).
         | Kiri = nama field API, kanan = kolom users.
         |
         | Field API yang sengaja TIDAK dipetakan karena tidak ada kolom

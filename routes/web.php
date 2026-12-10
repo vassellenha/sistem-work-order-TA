@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Controllers\Admin\IntegrationController;
 use App\Http\Controllers\Admin\TicketManagementController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ApprovalController;
@@ -157,11 +156,6 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
     Route::get('/audit-trail', [AuditTrailController::class, 'index'])->name('audit-trail');
     Route::get('/audit-trail/list', [AuditTrailController::class, 'list'])->name('audit-trail.list');
 
-    Route::prefix('integrations')->name('integrations.')->group(function () {
-        Route::post('/test', [IntegrationController::class, 'test'])->name('test');
-        Route::post('/sync', [IntegrationController::class, 'sync'])->name('sync');
-    });
-    Route::get('/integrations', [IntegrationController::class, 'index'])->name('integrations');
     Route::get('/service-catalog', [ServiceCatalogController::class, 'index'])->name('service-catalog');
     Route::get('/ticket-management', [TicketManagementController::class, 'index'])->name('ticket-management');
     Route::get('/ticket-management/export', [TicketManagementController::class, 'export'])->name('ticket-management.export');
@@ -184,8 +178,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
     });
 
     Route::prefix('users')->name('users.')->group(function () {
-        // Declared before the /{user} routes so "sync"/"list"/"export" is never read as an id.
-        Route::post('/sync', [UserRoleController::class, 'syncEmployees'])->name('sync');
+        // Declared before the /{user} routes so "list"/"export" is never read as an id.
         Route::post('/import', [UserRoleController::class, 'importCsv'])->name('import');
         Route::get('/list', [UserRoleController::class, 'list'])->name('list');
         Route::get('/export', [UserRoleController::class, 'export'])->name('export');

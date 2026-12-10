@@ -74,8 +74,7 @@ class UserRoleController extends Controller
             'filterOptionsUrl' => route('admin.users.filter-options'),
             'lastSyncAt' => $this->lastSyncAt(),
             // Import User (CSV) exists to patch a *local dev* gap — real
-            // environments already stay fresh via employees:sync against the
-            // live API, and a raw "upload a CSV, bulk-edit thousands of
+            // environments already stay fresh from the company directory, and a raw "upload a CSV, bulk-edit thousands of
             // accounts" button has no legitimate use there. Hidden outside
             // local; importCsv() below refuses the request either way, so
             // this is convenience, not the actual guard.
@@ -316,39 +315,8 @@ class UserRoleController extends Controller
     }
 
     /**
-     * Pull the latest employee master data from the company directory. Returns
-     * the refreshed first page alongside the run summary so the console can
-     * repaint without a page reload. EmployeeSync writes its own audit row.
-     *
-     * Satu halaman, bukan seluruh daftar. Justru inilah permintaan yang paling
-     * berbahaya kalau tidak dibatasi: sinkronisasi yang baru saja membuat 3.846
-     * akun akan langsung mengirim balik ketiga-ribu-delapan-ratusan itu dalam
-     * responsnya sendiri — tepat pada saat tabelnya paling besar.
-     */
-    public function syncEmployees(Request $request): JsonResponse
-    {
-        $summary = EmployeeSync::run();
-
-        if ($summary['fetched'] === 0) {
-            return response()->json([
-                'message' => 'Tidak ada data pegawai yang diterima dari sumber. Cek konfigurasi integrasi atau log aplikasi.',
-            ], 422);
-        }
-
-        $page = $this->paginateUsers($request);
-
-        return response()->json([
-            'summary' => $summary,
-            'users' => collect($page->items())->map($this->presentUser(...)),
-            'meta' => $this->pageMeta($page),
-            'stats' => $this->userStats(),
-            'lastSyncAt' => $this->lastSyncAt(),
-        ]);
-    }
-
-    /**
      * When employee data was last actually synced — manual button, CSV
-     * import, or the nightly `employees:sync` schedule all write the same
+     * import all write the same
      * audit row (see EmployeeSync::recordAudit(), skipped only for dry
      * runs), so this one query answers "is my data current?" regardless of
      * which one ran it.
@@ -368,7 +336,7 @@ class UserRoleController extends Controller
      * environment, a spreadsheet reconciliation — through the exact same
      * pipeline as "Sinkronkan Data Pegawai": mapping, matching by NIP,
      * admin-override protection, its own audit row. Same response shape as
-     * syncEmployees() so the console repaints with one shared summary panel.
+     * the console repaint with one shared summary panel.
      *
      * The uploaded file must be the CSV this same screen's own Export button
      * produces (see export() below) — that symmetry is what lets

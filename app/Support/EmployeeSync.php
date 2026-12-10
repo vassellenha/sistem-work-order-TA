@@ -6,7 +6,6 @@ use App\Models\AuditTrail;
 use App\Models\Role;
 use App\Models\User;
 use App\Support\EmployeeDirectory\EmployeeDirectory;
-use App\Support\EmployeeDirectory\HttpEmployeeDirectory;
 use App\Support\EmployeeDirectory\MockEmployeeDirectory;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -488,22 +487,12 @@ class EmployeeSync
     }
 
     /**
-     * Resolves the active directory from config — swap the driver in
-     * config/integrations.php (or .env EMPLOYEE_DIRECTORY_DRIVER).
+     * Resolves the directory: only the offline mock fixture is supported.
      */
     private static function directory(): EmployeeDirectory
     {
         $config = config('integrations.employee_directory');
 
-        return match ($config['driver'] ?? 'mock') {
-            'http' => new HttpEmployeeDirectory(
-                $config['http']['base_url'] ?? null,
-                $config['http']['token'] ?? null,
-                $config['http']['endpoint'] ?? '/api/v1/employees',
-                (int) ($config['http']['timeout'] ?? 30),
-                (string) ($config['http']['collection_key'] ?? 'data'),
-            ),
-            default => new MockEmployeeDirectory($config['mock']['fixture'] ?? ''),
-        };
+        return new MockEmployeeDirectory($config['mock']['fixture'] ?? '');
     }
 }
