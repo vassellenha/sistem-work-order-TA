@@ -83,7 +83,7 @@
     --color-panel-2: #171b1e;
     --color-panel-3: #1d2226;
     --color-panel-hover: #262c31;
-    --color-panel-selected: #2b2420;
+    --color-panel-selected: #272d33;
 
     --color-edge: rgb(148 163 184 / 0.12);
     --color-edge-strong: rgb(148 163 184 / 0.2);
@@ -143,6 +143,20 @@
  */
 :root.dark {
     color-scheme: dark;
+}
+
+/*
+ * Di mode gelap, skala blue-* dibelokkan ke oranye K3. Komponen memakai
+ * `dark:bg-blue-500` untuk aksi utama (tombol, tab terpilih, penanda), jadi
+ * satu penimpaan di sini membuat seluruh aksi utama mode gelap berwarna
+ * oranye tanpa menyentuh komponen satu per satu. Oranye dipilih sedikit lebih
+ * gelap dari warna titik logo (#f26b21) supaya teks putih di atasnya tetap
+ * terbaca. Mode terang tidak berubah: aksi utamanya tetap grafit.
+ */
+:root.dark {
+    --color-blue-400: #e8691f;
+    --color-blue-500: #d4540f;
+    --color-blue-600: #d4540f;
 }
 
 /*
@@ -223,57 +237,63 @@
  * Titik oranye K3 di ujung kanan = tenggat, dan sama di kedua mode.
  */
 :root {
-    --brand-tile: #20262c;
-    --brand-line: #f3f4f2;
     --brand-dot: #f26b21;
     --brand-word: #20262c;
+    --brand-node: #ffffff;
 }
 :root.dark {
-    --brand-tile: #f3f4f2;
-    --brand-line: #20262c;
     --brand-dot: #f26b21;
     --brand-word: #f3f4f2;
+    --brand-node: #131719;
 }
 
-.brand-mark__tile { fill: var(--brand-tile); }
+.brand-lockup__w {
+    display: block;
+    flex: none;
+    width: 1.24em;
+    height: 0.952em;
+    margin-right: -0.14em;
+    color: var(--brand-word);
+}
 .brand-mark__chord {
     fill: none;
-    stroke: var(--brand-line);
+    stroke: currentColor;
     stroke-opacity: 0.28;
     stroke-width: 3;
     stroke-linecap: round;
 }
 .brand-mark__web {
     fill: none;
-    stroke: var(--brand-line);
+    stroke: currentColor;
     stroke-width: 6;
     stroke-linecap: round;
     stroke-linejoin: round;
 }
 .brand-mark__node {
-    fill: var(--brand-tile);
-    stroke: var(--brand-line);
+    fill: var(--brand-node);
+    stroke: currentColor;
     stroke-width: 3.5;
 }
 .brand-mark__dot { fill: var(--brand-dot); }
 
+/*
+ * Wordmark: huruf W pertama diganti tanda rangka batang, sisanya teks biasa.
+ * Ukuran semuanya mengikuti font-size .brand-lockup (em), jadi cukup satu
+ * angka untuk menskalakan.
+ */
 .brand-lockup {
     display: inline-flex;
-    align-items: center;
-    gap: 0.625rem;
+    align-items: baseline;
     flex: none;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: var(--brand-word);
 }
-
-/*
- * 36px, naik dari 34px: ikon sekarang bujur sangkar, bukan kartu melebar, jadi
- * pada tinggi yang sama ia terlihat lebih kecil di samping wordmark.
- */
-.brand-lockup__icon {
-    display: block;
-    height: 28px;
-    width: 28px;
-    flex: none;
-}
+.brand-lockup--lg { font-size: 26px; }
+.brand-lockup__word { color: inherit; }
 
 /*
  * Plus Jakarta Sans — di-SELF-HOST, bukan diandalkan dari font yang terpasang
@@ -332,19 +352,6 @@
     font-weight: 800;
     font-style: normal;
     font-display: swap;
-}
-
-.brand-lockup--lg { gap: 0.875rem; }
-.brand-lockup--lg .brand-lockup__icon { height: 52px; width: 52px; }
-.brand-lockup--lg .brand-lockup__word { font-size: 28px; letter-spacing: -0.03em; }
-
-.brand-lockup__word {
-    font-size: 17px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 1;
-    white-space: nowrap;
-    color: var(--brand-word);
 }
 
 /*

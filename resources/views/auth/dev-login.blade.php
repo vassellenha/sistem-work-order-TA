@@ -3,17 +3,17 @@
 @section('title', $isAdminPortal ? 'Masuk Administrator' : 'Masuk')
 
 @section('content')
-<main class="flex min-h-screen flex-col items-center justify-center px-5 py-12">
-    <div class="w-full max-w-[380px]">
-        <div class="mb-9 flex flex-col items-center gap-3 text-center">
-            @include('partials.brand-lockup', ['size' => 'lg'])
-            <p class="text-sm text-gray-500 dark:text-ink-2">Rangka kerja layanan TI yang tepat waktu.</p>
+<main class="grid min-h-screen lg:grid-cols-2">
+    <div class="flex flex-col px-6 py-8 sm:px-12 lg:px-16">
+        <div>
+            @include('partials.brand-lockup')
         </div>
 
-        <div class="rounded-lg border border-gray-200 bg-white p-7 dark:border-edge dark:bg-panel-1">
-            <h1 class="text-lg font-semibold text-gray-900 dark:text-ink-1">
+        <div class="my-auto w-full max-w-[340px] py-12">
+            <h1 class="text-3xl font-medium tracking-tight text-gray-900 dark:text-ink-1">
                 {{ $isAdminPortal ? 'Masuk sebagai Administrator' : 'Masuk' }}
             </h1>
+            <p class="mt-1.5 text-sm text-gray-500 dark:text-ink-2">Gunakan email korporat Anda.</p>
 
             @if ($errors->any())
                 <p role="alert" class="mt-4 text-sm text-red-700 dark:text-bad-text">
@@ -21,7 +21,7 @@
                 </p>
             @endif
 
-            <form method="POST" action="{{ $action }}" class="mt-5 space-y-4">
+            <form method="POST" action="{{ $action }}" class="mt-6 space-y-4">
                 @csrf
 
                 <div>
@@ -63,6 +63,19 @@
                 </button>
             </form>
         </div>
+
+        <p class="text-xs text-gray-400 dark:text-ink-3">Rangka kerja layanan TI yang tepat waktu.</p>
+    </div>
+
+    <div class="relative hidden overflow-hidden bg-[#20262c] lg:block" aria-hidden="true">
+        <svg class="absolute inset-0 size-full" viewBox="0 0 340 420" preserveAspectRatio="xMidYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <g stroke-width="3">
+                <path d="M-70 150 L0 220 L70 150 L140 220 L210 150 L280 220 L350 150 L420 220" stroke="#f3f4f2" transform="translate(0 20)"/>
+                <path d="M-70 150 L0 220 L70 150 L140 220 L210 150 L280 220 L350 150 L420 220" stroke="#38424b" transform="translate(0 90)"/>
+                <path d="M-70 150 L0 220 L70 150 L140 220 L210 150 L280 220 L350 150 L420 220" stroke="#38424b" transform="translate(0 160)"/>
+            </g>
+            <circle cx="210" cy="170" r="6" fill="#f26b21" stroke="none"/>
+        </svg>
     </div>
 </main>
 @endsection
