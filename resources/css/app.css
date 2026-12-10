@@ -27,92 +27,90 @@
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 
-    /* Radius lebih rapat: kartu dan modal tidak lagi membulat seperti gelembung. */
-    --radius-lg: 0.5rem;
-    --radius-xl: 0.625rem;
-    --radius-2xl: 0.75rem;
-    --radius-3xl: 1rem;
+    /* Sudut rapat: kartu dan modal 8px, kontrol 6px. Tidak ada gelembung. */
+    --radius-lg: 0.375rem;
+    --radius-xl: 0.5rem;
+    --radius-2xl: 0.5rem;
+    --radius-3xl: 0.75rem;
 
-    /* Bayangan tipis berlapis, bukan kabut abu-abu lebar. */
-    --shadow-sm: 0 1px 0 rgb(30 30 34 / 0.04), 0 0 0 1px rgb(30 30 34 / 0.05);
-    --shadow-md: 0 2px 6px -2px rgb(30 30 34 / 0.12), 0 0 0 1px rgb(30 30 34 / 0.05);
-    --shadow-lg: 0 8px 20px -8px rgb(30 30 34 / 0.2), 0 0 0 1px rgb(30 30 34 / 0.06);
-    --shadow-xl: 0 16px 36px -14px rgb(30 30 34 / 0.28), 0 0 0 1px rgb(30 30 34 / 0.06);
-    --shadow-2xl: 0 28px 60px -20px rgb(30 30 34 / 0.38), 0 0 0 1px rgb(30 30 34 / 0.07);
-
-    /*
-     * Skala "blue" dipetakan ulang ke palet Adhi Karya (merah #EB212A).
-     * Seluruh aplikasi memakai blue-* untuk aksi utama, status terpilih dan
-     * tautan; memetakan ulang skalanya mengganti identitas visual di semua layar
-     * sekaligus, tanpa menyentuh tiap komponen. Merah bahaya tetap memakai red-*,
-     * yang sengaja lebih gelap dan lebih dingin daripada merah merek.
-     */
-    --color-blue-50: #fdf1f1;
-    --color-blue-100: #fbe3e4;
-    --color-blue-200: #f7c6c8;
-    --color-blue-300: #f09a9e;
-    --color-blue-400: #f0595f;
-    --color-blue-500: #eb212a;
-    --color-blue-600: #d11a23;
-    --color-blue-700: #b0151d;
-    --color-blue-800: #8a1118;
-    --color-blue-900: #6a0d12;
-    --color-red-600: #be123c;
-    --color-red-700: #9f1239;
-
-    /* Abu-abu hangat netral, mengikuti charcoal Adhi Karya. */
-    --color-gray-50: #f7f7f8;
-    --color-gray-100: #f0f0f2;
-    --color-gray-200: #e2e3e6;
-    --color-gray-300: #d0d1d5;
-    --color-gray-400: #9b9da4;
-    --color-gray-500: #6b6f76;
-    --color-gray-600: #55585f;
-    --color-gray-700: #3d3f45;
-    --color-gray-800: #2a2b30;
-    --color-gray-900: #1e1e22;
+    /* Bayangan nyaris tidak ada. Pemisah utama adalah garis 1px; bayangan
+       hanya dipakai untuk hal yang benar-benar melayang (menu, modal). */
+    --shadow-sm: 0 1px 2px rgb(16 24 40 / 0.05);
+    --shadow-md: 0 2px 8px -2px rgb(16 24 40 / 0.08), 0 0 0 1px rgb(16 24 40 / 0.04);
+    --shadow-lg: 0 8px 24px -8px rgb(16 24 40 / 0.14), 0 0 0 1px rgb(16 24 40 / 0.05);
+    --shadow-xl: 0 16px 40px -12px rgb(16 24 40 / 0.18), 0 0 0 1px rgb(16 24 40 / 0.05);
+    --shadow-2xl: 0 24px 56px -16px rgb(16 24 40 / 0.24), 0 0 0 1px rgb(16 24 40 / 0.06);
 
     /*
-     * Dark-mode palette — surfaces (panel-0 darkest → panel-3 lightest),
-     * borders, text hierarchy, and status accents. Referenced only via
-     * `dark:` utilities (e.g. `dark:bg-panel-2`); light mode is untouched.
+     * Skala "blue" = satu-satunya aksen: biru baja. Seluruh aplikasi memakai
+     * blue-* untuk aksi utama, status terpilih, dan tautan, jadi mengganti
+     * skalanya mengganti identitas di semua layar sekaligus.
      */
-    --color-panel-0: #0e0e11;
-    --color-panel-1: #121215;
-    --color-panel-2: #1a1a1e;
-    --color-panel-3: #212126;
-    --color-panel-hover: #28282e;
-    --color-panel-selected: #32252a;
+    --color-blue-50: #eff4fd;
+    --color-blue-100: #dce7fa;
+    --color-blue-200: #bcd0f4;
+    --color-blue-300: #8fb0ea;
+    --color-blue-400: #5f8bdb;
+    --color-blue-500: #3b6ed0;
+    --color-blue-600: #2457c5;
+    --color-blue-700: #1c46a0;
+    --color-blue-800: #17387f;
+    --color-blue-900: #112a60;
+    --color-red-600: #c4332b;
+    --color-red-700: #a32a24;
 
-    --color-edge: rgb(148 163 184 / 0.1);
-    --color-edge-strong: rgb(148 163 184 / 0.18);
+    /* Abu-abu dingin netral. gray-50 = kanvas halaman. */
+    --color-gray-50: #f6f7f9;
+    --color-gray-100: #eef0f3;
+    --color-gray-200: #e3e6eb;
+    --color-gray-300: #cfd4dc;
+    --color-gray-400: #98a1ae;
+    --color-gray-500: #697384;
+    --color-gray-600: #525b6a;
+    --color-gray-700: #3a4250;
+    --color-gray-800: #252b36;
+    --color-gray-900: #14171c;
 
-    /* Signature brand gradient (magenta → blue) — dark-mode-only accent for
-       primary CTAs and chart rings, echoing the Dashdark X reference. */
-    --color-brand-from: #f0595f;
-    --color-brand-via: #eb212a;
-    --color-brand-to: #b0151d;
+    /*
+     * Dark mode — permukaan (panel-0 terdalam → panel-3 tertinggi), garis,
+     * hierarki teks, dan warna status. Dipakai lewat utilitas `dark:`.
+     * Elevasi ditunjukkan lewat warna permukaan, bukan bayangan.
+     */
+    --color-panel-0: #0f1115;
+    --color-panel-1: #13161b;
+    --color-panel-2: #161a20;
+    --color-panel-3: #1c2128;
+    --color-panel-hover: #232a33;
+    --color-panel-selected: #1e2a40;
 
-    --color-ink-1: #f1f1f3;
-    --color-ink-2: #a3a5ac;
-    --color-ink-3: #70737a;
+    --color-edge: rgb(148 163 184 / 0.12);
+    --color-edge-strong: rgb(148 163 184 / 0.2);
 
-    --color-accent: #f0454c;
-    --color-accent-soft: rgb(240 69 76 / 0.16);
-    --color-accent-icon: #f4777c;
-    --color-accent-text: #f7a2a5;
+    /* Warisan nama dari tema lama; kini warna padat, bukan gradien. */
+    --color-brand-from: #2457c5;
+    --color-brand-via: #2457c5;
+    --color-brand-to: #1c46a0;
 
-    --color-ok: #34d399;
-    --color-ok-soft: rgb(52 211 153 / 0.15);
-    --color-ok-text: #6ee7b7;
+    --color-ink-1: #e6e9ee;
+    --color-ink-2: #9aa4b2;
+    --color-ink-3: #6b7686;
 
-    --color-warn: #f59e0b;
-    --color-warn-soft: rgb(245 158 11 / 0.15);
-    --color-warn-text: #fbbf24;
+    --color-accent: #6ea2ff;
+    --color-accent-soft: rgb(110 162 255 / 0.14);
+    --color-accent-icon: #8db5ff;
+    --color-accent-text: #a9c8ff;
 
-    --color-bad: #ef4444;
-    --color-bad-soft: rgb(239 68 68 / 0.15);
-    --color-bad-text: #fca5a5;
+    --color-ok: #3fbf8a;
+    --color-ok-soft: rgb(63 191 138 / 0.14);
+    --color-ok-text: #7fdcb2;
+
+    --color-warn: #e5a23a;
+    --color-warn-soft: rgb(229 162 58 / 0.14);
+    --color-warn-text: #f0bf6a;
+
+    --color-bad: #ef6b61;
+    --color-bad-soft: rgb(239 107 97 / 0.14);
+    --color-bad-text: #f4a39c;
 
     --color-violet: #a78bfa;
     --color-violet-soft: rgb(167 139 250 / 0.15);
@@ -153,30 +151,30 @@
  * without any JS. Light-mode values are the originals, byte for byte.
  */
 :root {
-    --chart-grid: #ececee;
-    --chart-axis: #9ca3af;
-    --chart-label: #374151;
+    --chart-grid: #e8ebef;
+    --chart-axis: #8b94a3;
+    --chart-label: #3a4250;
     --chart-tooltip-bg: #ffffff;
-    --chart-tooltip-border: #e5e7eb;
-    --chart-tooltip-text: #111827;
-    --chart-blue: #eb212a;
-    --chart-green: #10b981;
-    --chart-amber: #f59e0b;
-    --chart-red: #ef4444;
-    --chart-empty: #e5e7eb;
+    --chart-tooltip-border: #e3e6eb;
+    --chart-tooltip-text: #14171c;
+    --chart-blue: #2457c5;
+    --chart-green: #1f9d6a;
+    --chart-amber: #d98a0b;
+    --chart-red: #d1453b;
+    --chart-empty: #e3e6eb;
 }
 :root.dark {
-    --chart-grid: rgb(148 163 184 / 0.18);
-    --chart-axis: #a3a5ac;
-    --chart-label: #f1f1f3;
-    --chart-tooltip-bg: #212126;
-    --chart-tooltip-border: rgb(148 163 184 / 0.18);
-    --chart-tooltip-text: #f1f1f3;
-    --chart-blue: #f0454c;
-    --chart-green: #34d399;
-    --chart-amber: #f59e0b;
-    --chart-red: #ef4444;
-    --chart-empty: #32323a;
+    --chart-grid: rgb(148 163 184 / 0.16);
+    --chart-axis: #9aa4b2;
+    --chart-label: #e6e9ee;
+    --chart-tooltip-bg: #1c2128;
+    --chart-tooltip-border: rgb(148 163 184 / 0.2);
+    --chart-tooltip-text: #e6e9ee;
+    --chart-blue: #6ea2ff;
+    --chart-green: #3fbf8a;
+    --chart-amber: #e5a23a;
+    --chart-red: #ef6b61;
+    --chart-empty: #2a313b;
 }
 
 /*
@@ -191,9 +189,6 @@
  * pusat masing-masing potongan — jadi segmen tumbuh keluar mengikuti jari-jari,
  * bukan mengembang di tempat lalu tumpang tindih dengan tetangganya.
  */
-.donut-chart .recharts-surface {
-    filter: drop-shadow(0 4px 6px rgb(15 23 42 / 0.14));
-}
 .donut-chart .recharts-pie-sector {
     transform-box: view-box;
     transform-origin: center;
@@ -233,18 +228,12 @@
  * perlu dibedakan cuma wordmark-nya.
  */
 :root {
-    --brand-word: #1e1e22;
-    /*
-     * Gradien wordmark sengaja TIPIS — dua warna yang berdekatan, bukan lompatan
-     * jauh. Wordmark dibaca sebagai kata, bukan sebagai gambar; kalau gradiennya
-     * kontras, mata melihat huruf pertama dan terakhir berbeda warna dan itu
-     * mengganggu keterbacaan. Yang dicari cuma kesan bahan, bukan pelangi.
-     */
-    --brand-word-gradient: linear-gradient(135deg, #eb212a 0%, #8a1118 62%);
+    --brand-word: #14171c;
+    --brand-mark: #2457c5;
 }
 :root.dark {
-    --brand-word: rgb(255 255 255 / 0.96);
-    --brand-word-gradient: linear-gradient(135deg, #ffffff 0%, #f7c6c8 100%);
+    --brand-word: #e6e9ee;
+    --brand-mark: #6ea2ff;
 }
 
 .brand-lockup {
@@ -260,9 +249,10 @@
  */
 .brand-lockup__icon {
     display: block;
-    height: 36px;
-    width: auto;
+    height: 26px;
+    width: 26px;
     flex: none;
+    color: var(--brand-mark);
 }
 
 /*
@@ -325,106 +315,40 @@
 }
 
 .brand-lockup__word {
-    font-family: 'Plus Jakarta Sans', 'SF Pro Rounded', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-    font-size: 20px;
-    font-weight: 800;
-    /* Makin tebal huruf, makin sempit ruang antar-huruf yang terasa pas. */
-    letter-spacing: -0.025em;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
     line-height: 1;
     white-space: nowrap;
-
-    /*
-     * `color` tetap ditulis sebagai jaring pengaman: kalau background-clip:text
-     * tidak didukung, teksnya jatuh ke warna pekat, bukan jadi tak terlihat.
-     */
     color: var(--brand-word);
-    background-image: var(--brand-word-gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
 }
 
 /*
- * "Liquid Glass" — kaca berlapis ala iOS 26, dipakai KHUSUS untuk popup Ekspor
- * Pengguna (ExportUsersModal.jsx), bukan treatment umum. Modal lain di app ini
- * sengaja tetap solid (`bg-white dark:bg-panel-2` lewat Modal.jsx) — isinya
- * formulir/tabel padat yang butuh kontras stabil, dan latar tembus pandang
- * yang bergerak di baliknya justru mengganggu keterbacaan. Popup ekspor cocok
- * untuk gaya ini karena isinya cuma beberapa pilihan singkat.
- *
- * Dua lapis yang membentuk kesan "kaca": (1) blur+saturate pada apa pun di
- * belakangnya, meniru refraksi, (2) garis highlight setipis rambut di tepi
- * atas lewat inset box-shadow, meniru pantulan spekular pada lengkungan kaca.
- * Sengaja TANPA pseudo-element/blend-mode tambahan — kombinasi itu dengan
- * backdrop-filter tidak konsisten lintas browser dan berisiko menutupi
- * elemen interaktif di dalamnya.
+ * Permukaan melayang (modal, drawer, popup). Nama kelas lama dipertahankan
+ * supaya komponen tidak perlu diubah, tapi isinya kini permukaan solid dengan
+ * garis 1px — tanpa blur, gradien, atau highlight spekular.
  */
-.liquid-glass {
-    /* 0.5/0.32 sebelumnya kebablasan: terlalu bening, panelnya jadi kusam
-       dan sulit dibaca di mode terang. Dinaikkan lagi ke rentang yang lebih
-       putih/terang, tapi tetap di bawah 0.75/0.55 lama supaya blur di
-       baliknya masih samar kelihatan alih-alih kartu solid. */
-    background: linear-gradient(180deg, rgb(255 255 255 / 0.82) 0%, rgb(255 255 255 / 0.68) 100%);
-    backdrop-filter: blur(32px) saturate(200%);
-    -webkit-backdrop-filter: blur(32px) saturate(200%);
-    border: 1px solid rgb(255 255 255 / 0.8);
-    box-shadow:
-        0 20px 60px -12px rgb(15 23 42 / 0.3),
-        inset 0 1px 0 rgb(255 255 255 / 0.9);
+.liquid-glass,
+.liquid-glass-dense {
+    background: #ffffff;
+    border: 1px solid var(--color-gray-200);
+    box-shadow: var(--shadow-xl);
 }
-:root.dark .liquid-glass {
-    background: linear-gradient(180deg, rgb(255 255 255 / 0.1) 0%, rgb(255 255 255 / 0.03) 100%);
-    border-color: rgb(255 255 255 / 0.14);
-    box-shadow:
-        0 24px 70px -14px rgb(0 0 0 / 0.65),
-        inset 0 1px 0 rgb(255 255 255 / 0.16);
+:root.dark .liquid-glass,
+:root.dark .liquid-glass-dense {
+    background: var(--color-panel-2);
+    border-color: var(--color-edge-strong);
+    box-shadow: 0 24px 56px -16px rgb(0 0 0 / 0.6);
 }
 
-/* Varian lebih terang untuk elemen di ATAS panel kaca (pill format, input) —
-   panel utamanya sudah blur, jadi lapisan kedua ini hanya perlu beda opasitas
-   untuk tetap terlihat sebagai "kaca di atas kaca", tanpa blur berlapis yang
-   mahal untuk GPU render berulang. */
+/* Isian di atas permukaan di atas: sedikit lebih redup, tetap datar. */
 .liquid-glass-well {
-    background: rgb(255 255 255 / 0.6);
-    border: 1px solid rgb(255 255 255 / 0.75);
+    background: var(--color-gray-50);
+    border: 1px solid var(--color-gray-200);
 }
 :root.dark .liquid-glass-well {
-    background: rgb(255 255 255 / 0.05);
-    border-color: rgb(255 255 255 / 0.1);
-}
-
-/*
- * Kaca "padat" — dipakai di form panjang (Tambah User, wizard Tambah Role,
- * Form Tiket Baru, dst) dan drawer kanan yang isinya detail operasional
- * lengkap. `.liquid-glass` di atas sengaja sangat tembus pandang; itu bagus
- * untuk popup singkat (konfirmasi, pemilihan) tapi berbahaya begitu isinya
- * belasan input atau tabel padat — latar yang bergerak/tembus pandang
- * mengganggu mata saat membaca/mengisi form panjang.
- *
- * Tetap satu keluarga (blur + saturate + border halus + speculer di tepi
- * atas), hanya opacity latarnya dinaikkan jauh — hampir solid, tapi baur
- * kaca di TEPI panel (di atas apa pun yang ada di baliknya) tetap terlihat,
- * jadi popup singkat dan form panjang masih terasa satu bahasa visual.
- *
- * Warna dasarnya ditarik dari token panel yang SUDAH ada (bukan putih polos)
- * supaya di dark mode terasa seperti "panel gelap biasa yang tepinya
- * berkaca", bukan kartu terang yang tiba-tiba nyasar ke tengah tema gelap.
- */
-.liquid-glass-dense {
-    background: linear-gradient(180deg, rgb(255 255 255 / 0.96) 0%, rgb(255 255 255 / 0.9) 100%);
-    backdrop-filter: blur(28px) saturate(180%);
-    -webkit-backdrop-filter: blur(28px) saturate(180%);
-    border: 1px solid rgb(255 255 255 / 0.7);
-    box-shadow:
-        0 20px 60px -12px rgb(15 23 42 / 0.25),
-        inset 0 1px 0 rgb(255 255 255 / 0.9);
-}
-:root.dark .liquid-glass-dense {
-    background: linear-gradient(180deg, rgb(26 26 30 / 0.95) 0%, rgb(26 26 30 / 0.92) 100%);
-    border-color: rgb(255 255 255 / 0.1);
-    box-shadow:
-        0 24px 70px -14px rgb(0 0 0 / 0.65),
-        inset 0 1px 0 rgb(255 255 255 / 0.08);
+    background: var(--color-panel-3);
+    border-color: var(--color-edge);
 }
 
 /*

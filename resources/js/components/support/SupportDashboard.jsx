@@ -238,7 +238,7 @@ export default function SupportDashboard({ stats = {}, periods = {}, queue = [],
                     <div className="flex flex-wrap items-end gap-3">
                         <label className="flex flex-col gap-1">
                             <span className="text-[11px] font-semibold uppercase tracking-wide text-gray-400 dark:text-ink-3">{trans('support.dashboard.search')}</span>
-                            <div className="flex items-center gap-2 rounded-[10px] border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 px-3 py-2.5">
+                            <div className="flex items-center gap-2 rounded-md border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 px-3 py-2.5">
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="text-gray-400 dark:text-ink-3"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
                                 <input
                                     value={search}

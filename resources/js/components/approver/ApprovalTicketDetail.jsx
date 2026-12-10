@@ -47,7 +47,7 @@ function ConfirmModal({ decision, ticketId, note, submitting, error, onCancel, o
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4 backdrop-blur-sm" onClick={onCancel}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4" onClick={onCancel}>
             <div className="liquid-glass-dense w-full max-w-md overflow-hidden rounded-2xl p-6 shadow-xl" onClick={(e) => e.stopPropagation()}>
                 <div className="flex items-start gap-3">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-50 dark:bg-accent-soft text-blue-600 dark:text-accent-text">

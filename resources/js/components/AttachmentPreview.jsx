@@ -164,7 +164,7 @@ export function useAttachmentPreview() {
     const overlay = (
         <>
             {memuat && (
-                <div className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
+                <div className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/60 p-4">
                     <div className="rounded-xl bg-white/90 dark:bg-panel-2 px-5 py-4 text-[13px] font-semibold text-gray-700 dark:text-ink-1">
                         Membuka lampiran…
                     </div>
@@ -172,7 +172,7 @@ export function useAttachmentPreview() {
             )}
 
             {preview && (
-                <div className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm" onClick={tutup}>
+                <div className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/60 p-4" onClick={tutup}>
                     <div className="liquid-glass-dense flex max-h-[85vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl shadow-2xl" onClick={(e) => e.stopPropagation()}>
                         <div className="flex items-center justify-between gap-3 border-b border-gray-100 dark:border-edge px-4 py-3">
                             <button onClick={tutup} className="flex items-center gap-1.5 rounded-lg px-2 py-1 text-[13px] font-bold text-gray-600 dark:text-ink-2 hover:bg-gray-100 dark:hover:bg-panel-hover hover:text-gray-900 dark:hover:text-ink-1">

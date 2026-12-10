@@ -65,7 +65,7 @@ function sortValue(row, key) {
 
 function DeleteConfirmModal({ count, label, deleting, onCancel, onConfirm }) {
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4 backdrop-blur-sm" onClick={() => !deleting && onCancel()}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4" onClick={() => !deleting && onCancel()}>
             <div className="liquid-glass-dense w-full max-w-md overflow-hidden rounded-2xl p-6 shadow-xl" onClick={(e) => e.stopPropagation()}>
                 <div className="flex items-start gap-3">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-50 dark:bg-bad-soft text-red-600 dark:text-bad-text">
@@ -310,7 +310,7 @@ export default function MyTicketsPage({ tickets: initialTickets = [], catalogUrl
                 </div>
             )}
 
-            <div className="flex items-center gap-2 rounded-[10px] border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 px-4 py-3 shadow-sm">
+            <div className="flex items-center gap-2 rounded-md border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 px-4 py-3 shadow-sm">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="text-gray-400 dark:text-ink-3"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
                 <input
                     value={search}

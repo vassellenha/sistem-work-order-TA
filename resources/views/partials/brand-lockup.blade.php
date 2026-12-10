@@ -1,5 +1,5 @@
 {{--
-    Lockup brand Sistem Work Order: logo Adhi Karya + wordmark, untuk kiri atas tiap
+    Lockup brand Sistem Work Order: tanda + wordmark, untuk kiri atas tiap
     header role.
 
     Logonya file statis di public/images/adhi-karya-logo.svg — sudah berwarna
@@ -12,6 +12,6 @@
     keduanya kalau salah satu berubah.
 --}}
 <span class="brand-lockup">
-    <img class="brand-lockup__icon" src="{{ asset('images/adhi-karya-logo.svg') }}" alt="Adhi Karya">
+    <svg class="brand-lockup__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect width="24" height="24" rx="6" fill="currentColor"/><path d="M7 8.5h10M7 12h10M7 15.5h6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
     <span class="brand-lockup__word">Work Order</span>
 </span>

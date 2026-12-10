@@ -4,11 +4,9 @@
 
 @section('content')
 <div class="mx-auto flex min-h-screen max-w-md flex-col justify-center px-6 py-16">
-    <p class="text-sm font-semibold tracking-wide text-blue-700 dark:text-accent-text">
-        {{ strtoupper(config('helpdesk.company')) }} · {{ strtoupper(config('helpdesk.product')) }}
-    </p>
 
-    <h1 class="mt-4 text-2xl font-extrabold text-gray-900 dark:text-ink-1">
+
+    <h1 class="text-2xl font-semibold text-gray-900 dark:text-ink-1">
         {{ $isAdminPortal ? 'Masuk sebagai Administrator' : 'Masuk ke Sistem Work Order' }}
     </h1>
     <p class="mt-2 text-sm leading-relaxed text-gray-500 dark:text-ink-3">

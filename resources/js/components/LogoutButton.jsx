@@ -19,7 +19,7 @@ export default function LogoutButton({ className = '', label = 'Log out' }) {
                 type="submit"
                 className={
                     className ||
-                    'flex w-full items-center gap-2.5 rounded-[9px] px-3 py-2.5 text-left text-[13px] font-semibold text-red-600 dark:text-bad-text hover:bg-red-50 dark:hover:bg-bad-soft'
+                    'flex w-full items-center gap-2.5 rounded-md px-3 py-2.5 text-left text-[13px] font-semibold text-red-600 dark:text-bad-text hover:bg-red-50 dark:hover:bg-bad-soft'
                 }
             >
                 {label}

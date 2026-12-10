@@ -23,7 +23,7 @@ export default function MyProfileModal({ profileUrl, onClose }) {
 
     return (
         <Portal>
-            <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4 backdrop-blur-sm" onClick={onClose}>
+            <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4" onClick={onClose}>
                 <div
                     className="liquid-glass-dense flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl shadow-xl"
                     onClick={(e) => e.stopPropagation()}

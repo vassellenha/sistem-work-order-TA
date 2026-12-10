@@ -1,4 +1,3 @@
-import { resolveUrl } from '../lib/api';
 
 /**
  * Lockup brand Sistem Work Order: logo Adhi Karya + wordmark.
@@ -24,7 +23,7 @@ import { resolveUrl } from '../lib/api';
 export default function BrandLockup() {
     return (
         <span className="brand-lockup">
-            <img className="brand-lockup__icon" src={resolveUrl('/images/adhi-karya-logo.svg')} alt="Adhi Karya" />
+            <svg className="brand-lockup__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect width="24" height="24" rx="6" fill="currentColor"/><path d="M7 8.5h10M7 12h10M7 15.5h6" stroke="#fff" strokeWidth="1.8" strokeLinecap="round"/></svg>
             <span className="brand-lockup__word">Work Order</span>
         </span>
     );
