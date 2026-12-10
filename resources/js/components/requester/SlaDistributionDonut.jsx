@@ -21,7 +21,7 @@ export default function SlaDistributionDonut({ donut = { total: 0, onTrack: 0, w
     return (
         <div className="flex h-full flex-col gap-4">
             <div>
-                <h2 className="text-[15px] font-bold text-gray-900 dark:text-ink-1">{trans('requester.charts.sla_distribution')}</h2>
+                <h2 className="text-[15px] font-semibold text-gray-900 dark:text-ink-1">{trans('requester.charts.sla_distribution')}</h2>
                 <p className="text-xs text-gray-400 dark:text-ink-3">{trans('requester.charts.sla_subtitle')}</p>
             </div>
             <div className="flex flex-1 items-center gap-5">
@@ -31,7 +31,7 @@ export default function SlaDistributionDonut({ donut = { total: 0, onTrack: 0, w
                     emptyLabel={trans('requester.charts.sla_empty')}
                     center={
                         <>
-                            <span className="text-2xl font-extrabold leading-none text-gray-900 dark:text-ink-1">{donut.total}</span>
+                            <span className="text-2xl font-semibold leading-none text-gray-900 dark:text-ink-1">{donut.total}</span>
                             <span className="text-[10px] text-gray-400 dark:text-ink-3">{trans('requester.charts.sla_active')}</span>
                         </>
                     }
@@ -46,7 +46,7 @@ export default function SlaDistributionDonut({ donut = { total: 0, onTrack: 0, w
                             <span className="flex-1 text-xs text-gray-700 underline decoration-dotted decoration-gray-300 underline-offset-4 dark:text-ink-2">
                                 {trans(s.labelKey)}
                             </span>
-                            <span className="text-[13px] font-bold text-gray-900 dark:text-ink-1">{donut[s.key] ?? 0}</span>
+                            <span className="text-[13px] font-semibold text-gray-900 dark:text-ink-1">{donut[s.key] ?? 0}</span>
                             <Tip align="right">{trans(s.helpKey)}</Tip>
                         </div>
                     ))}

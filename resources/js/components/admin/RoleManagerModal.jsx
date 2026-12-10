@@ -71,7 +71,7 @@ export default function RoleManagerModal({ roles, onClose, onAddRole, onRoleSave
 
                 <div className="w-full overflow-x-auto"><table className="min-w-full divide-y divide-gray-100 dark:divide-transparent text-sm">
                     <thead>
-                        <tr className="bg-gray-50 dark:bg-panel-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-ink-3">
+                        <tr className="bg-gray-50 dark:bg-panel-3 text-left text-xs font-medium text-gray-400 dark:text-ink-3">
                             <th className="px-3 py-2">{trans('admin.roles.col_name')}</th>
                             <th className="px-3 py-2">{trans('admin.roles.col_users')}</th>
                             <th className="px-3 py-2">{trans('admin.common.status')}</th>
@@ -154,9 +154,9 @@ function EditRoleModal({ role, onClose, onSaved }) {
 
     return (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/40 p-4" onClick={onClose}>
-            <div className="liquid-glass-dense w-full max-w-sm rounded-2xl shadow-xl" onClick={(e) => e.stopPropagation()}>
+            <div className="liquid-glass-dense w-full max-w-sm rounded-lg shadow-md" onClick={(e) => e.stopPropagation()}>
                 <div className="border-b border-gray-100 dark:border-edge px-5 py-4">
-                    <h3 className="text-base font-bold text-gray-900 dark:text-ink-1">{trans('admin.roles.edit')}</h3>
+                    <h3 className="text-base font-semibold text-gray-900 dark:text-ink-1">{trans('admin.roles.edit')}</h3>
                 </div>
                 <div className="space-y-4 px-5 py-4">
                     {error && <p className="rounded-lg bg-red-50 dark:bg-bad-soft p-3 text-sm text-red-700 dark:text-bad-text">{error}</p>}

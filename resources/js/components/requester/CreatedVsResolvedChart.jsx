@@ -12,7 +12,7 @@ export default function CreatedVsResolvedChart({ data = [], granularity = 'month
         <div className="flex h-full flex-col gap-4">
             <div className="flex items-start justify-between">
                 <div>
-                    <h2 className="text-[15px] font-bold text-gray-900 dark:text-ink-1">{trans('requester.charts.created_vs_resolved')}</h2>
+                    <h2 className="text-[15px] font-semibold text-gray-900 dark:text-ink-1">{trans('requester.charts.created_vs_resolved')}</h2>
                     <p className="text-xs text-gray-400 dark:text-ink-3">{granularityLabel} · {data[0]?.month} – {data[data.length - 1]?.month} {new Date().getFullYear()}</p>
                 </div>
                 <div className="flex gap-3.5 text-[11px] font-medium text-gray-400 dark:text-ink-3">

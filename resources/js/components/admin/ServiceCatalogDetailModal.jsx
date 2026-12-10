@@ -26,7 +26,7 @@ export default function ServiceCatalogDetailModal({ subject, onClose }) {
 function Detail({ label, value }) {
     return (
         <div className="rounded-lg bg-gray-50 dark:bg-panel-3 p-3">
-            <p className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-ink-3">{label}</p>
+            <p className="text-xs font-medium text-gray-400 dark:text-ink-3">{label}</p>
             <p className="mt-1 text-sm font-medium text-gray-900 dark:text-ink-1">{value}</p>
         </div>
     );

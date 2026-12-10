@@ -45,7 +45,7 @@ function StatCard({ label, value, icon, iconBg, iconColor, href }) {
     return (
         <Tag
             {...(href ? { href } : {})}
-            className={`flex flex-col gap-2.5 rounded-2xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-4 shadow-sm ${href ? 'transition-shadow hover:shadow-md hover:border-blue-200 dark:hover:border-accent-text' : ''}`}
+            className={`flex flex-col gap-2.5 rounded-lg border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-4 shadow-sm ${href ? 'transition-shadow hover:shadow-md hover:border-blue-200 dark:hover:border-accent-text' : ''}`}
         >
             <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold text-gray-400 dark:text-ink-3">{label}</span>
@@ -53,7 +53,7 @@ function StatCard({ label, value, icon, iconBg, iconColor, href }) {
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={icon} /></svg>
                 </span>
             </div>
-            <div className="text-[28px] font-extrabold leading-none text-gray-900 dark:text-ink-1">{value}</div>
+            <div className="text-[28px] font-semibold leading-none text-gray-900 dark:text-ink-1">{value}</div>
         </Tag>
     );
 }
@@ -75,13 +75,13 @@ function PriorityBarChart({ rows = [] }) {
     return (
         <div className="flex h-full flex-col gap-4">
             <div className="flex items-start justify-between">
-                <h2 className="text-[15px] font-bold text-gray-900 dark:text-ink-1">{trans('support.dashboard.by_priority')}</h2>
+                <h2 className="text-[15px] font-semibold text-gray-900 dark:text-ink-1">{trans('support.dashboard.by_priority')}</h2>
                 <span className="text-xs text-gray-400 dark:text-ink-3">{trans('support.dashboard.total', { count: rows.reduce((s, r) => s + r.count, 0) })}</span>
             </div>
             <div className="flex flex-1 items-end justify-around gap-3 pt-2">
                 {rows.map((r) => (
                     <div key={r.priority} className="flex flex-1 flex-col items-center gap-2">
-                        <span className="text-sm font-extrabold text-gray-900 dark:text-ink-1">{r.count}</span>
+                        <span className="text-sm font-semibold text-gray-900 dark:text-ink-1">{r.count}</span>
                         <div className="flex h-24 w-full items-end justify-center">
                             <div
                                 className="w-8 rounded-t-md transition-[height,opacity]"
@@ -115,7 +115,7 @@ function MyRatingBadge({ rating = {} }) {
     return (
         <div className="flex items-center gap-2.5 rounded-full border border-amber-200 bg-amber-50 dark:bg-warn-soft px-4 py-2 shadow-sm">
             <StarRating rating={average} size={16} />
-            <span className="text-sm font-extrabold text-gray-900 dark:text-ink-1">{average.toFixed(1)}</span>
+            <span className="text-sm font-semibold text-gray-900 dark:text-ink-1">{average.toFixed(1)}</span>
             <span className="text-xs font-semibold text-gray-500 dark:text-ink-2">({trans('support.dashboard.reviews', { count })})</span>
         </div>
     );
@@ -169,7 +169,7 @@ export default function SupportDashboard({ stats = {}, periods = {}, queue = [],
     return (
         <div className="flex flex-col gap-7">
             <div className="flex flex-wrap items-center justify-between gap-3">
-                <h1 className="text-2xl font-extrabold tracking-tight text-gray-900 dark:text-ink-1">{trans('support.dashboard.title')}</h1>
+                <h1 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-ink-1">{trans('support.dashboard.title')}</h1>
                 <MyRatingBadge rating={myRating} />
             </div>
 
@@ -205,7 +205,7 @@ export default function SupportDashboard({ stats = {}, periods = {}, queue = [],
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3">
-                <h2 className="text-[15px] font-bold text-gray-900 dark:text-ink-1">{trans('support.dashboard.summary', { period: trans(`support.periods.${period}`) })}</h2>
+                <h2 className="text-[15px] font-semibold text-gray-900 dark:text-ink-1">{trans('support.dashboard.summary', { period: trans(`support.periods.${period}`) })}</h2>
                 <div className="flex gap-1.5 rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-1.5 shadow-sm">
                     {PERIOD_TABS.map((p) => (
                         <button
@@ -220,24 +220,24 @@ export default function SupportDashboard({ stats = {}, periods = {}, queue = [],
             </div>
 
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-                <div className="rounded-2xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
+                <div className="rounded-lg border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
                     <PriorityBarChart rows={current.priority} />
                 </div>
-                <div className="rounded-2xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
-                    <h2 className="mb-3 text-[15px] font-bold text-gray-900 dark:text-ink-1">{trans('support.dashboard.category_distribution')}</h2>
+                <div className="rounded-lg border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
+                    <h2 className="mb-3 text-[15px] font-semibold text-gray-900 dark:text-ink-1">{trans('support.dashboard.category_distribution')}</h2>
                     <TicketCategoryDonut data={current.category} total={categoryTotal} />
                 </div>
-                <div className="rounded-2xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
+                <div className="rounded-lg border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
                     <SlaComplianceDonut donut={current.sla} />
                 </div>
             </div>
 
-            <div className="rounded-2xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-sm">
+            <div className="rounded-lg border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-sm">
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 dark:border-edge p-5">
-                    <h2 className="text-[15px] font-bold text-gray-900 dark:text-ink-1">{trans('support.dashboard.queue')}</h2>
+                    <h2 className="text-[15px] font-semibold text-gray-900 dark:text-ink-1">{trans('support.dashboard.queue')}</h2>
                     <div className="flex flex-wrap items-end gap-3">
                         <label className="flex flex-col gap-1">
-                            <span className="text-[11px] font-semibold uppercase tracking-wide text-gray-400 dark:text-ink-3">{trans('support.dashboard.search')}</span>
+                            <span className="text-[11px] font-medium text-gray-400 dark:text-ink-3">{trans('support.dashboard.search')}</span>
                             <div className="flex items-center gap-2 rounded-md border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 px-3 py-2.5">
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="text-gray-400 dark:text-ink-3"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
                                 <input
@@ -250,11 +250,11 @@ export default function SupportDashboard({ stats = {}, periods = {}, queue = [],
                             </div>
                         </label>
                         <label className="flex flex-col gap-1">
-                            <span className="text-[11px] font-semibold uppercase tracking-wide text-gray-400 dark:text-ink-3">{trans('support.dashboard.category')}</span>
+                            <span className="text-[11px] font-medium text-gray-400 dark:text-ink-3">{trans('support.dashboard.category')}</span>
                             <SelectMenu value={category} onChange={setCategory} options={options(CATEGORY_OPTIONS)} />
                         </label>
                         <label className="flex flex-col gap-1">
-                            <span className="text-[11px] font-semibold uppercase tracking-wide text-gray-400 dark:text-ink-3">{trans('support.dashboard.priority')}</span>
+                            <span className="text-[11px] font-medium text-gray-400 dark:text-ink-3">{trans('support.dashboard.priority')}</span>
                             <SelectMenu value={priority} onChange={setPriority} options={options(PRIORITY_OPTIONS)} />
                         </label>
                     </div>
@@ -263,13 +263,13 @@ export default function SupportDashboard({ stats = {}, periods = {}, queue = [],
                 <div className="overflow-x-auto">
                     <table className="min-w-[900px] w-full text-sm">
                         <thead>
-                            <tr className="border-b border-gray-100 dark:border-edge bg-gray-50 dark:bg-panel-3 text-[11px] font-bold uppercase tracking-wide text-gray-400 dark:text-ink-3">
+                            <tr className="border-b border-gray-100 dark:border-edge bg-gray-50 dark:bg-panel-3 text-[11px] font-medium text-gray-400 dark:text-ink-3">
                                 {COLUMNS.map((col) => (
                                     <th key={col.key} className="px-4 py-3.5 text-left first:pl-6 last:pr-6">
                                         <button
                                             type="button"
                                             onClick={() => toggleSort(col.key)}
-                                            className="flex items-center gap-1 uppercase tracking-wide text-gray-400 dark:text-ink-3 hover:text-gray-700 dark:hover:text-ink-1"
+                                            className="flex items-center gap-1 text-gray-400 dark:text-ink-3 hover:text-gray-700 dark:hover:text-ink-1"
                                         >
                                             {trans(col.labelKey)}
                                             <span aria-hidden="true" className={sortKey === col.key ? 'text-gray-600 dark:text-ink-2' : 'text-gray-300'}>
@@ -287,7 +287,7 @@ export default function SupportDashboard({ stats = {}, periods = {}, queue = [],
                                     onClick={() => (window.location.href = row.href)}
                                     className="cursor-pointer border-b border-gray-50 last:border-0 dark:border-transparent dark:even:bg-white/[0.03] hover:bg-blue-50/40 dark:hover:bg-panel-hover"
                                 >
-                                    <td className="px-4 py-4 pl-6 font-bold text-blue-600 dark:text-accent-text">{row.id}</td>
+                                    <td className="px-4 py-4 pl-6 font-semibold text-blue-600 dark:text-accent-text">{row.id}</td>
                                     <td className="px-4 py-4">
                                         <p className="max-w-[220px] truncate font-semibold text-gray-900 dark:text-ink-1">{row.subject}</p>
                                     </td>

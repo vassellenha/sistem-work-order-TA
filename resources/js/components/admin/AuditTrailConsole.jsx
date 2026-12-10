@@ -144,7 +144,7 @@ export default function AuditTrailConsole({ logs: initialLogs, logsMeta, listUrl
     return (
         <div>
             <div className="mb-6">
-                <h1 className="text-3xl font-extrabold text-gray-900 dark:text-ink-1">{trans('admin.audit.title')}</h1>
+                <h1 className="text-3xl font-semibold text-gray-900 dark:text-ink-1">{trans('admin.audit.title')}</h1>
                 <p className="mt-1 text-sm text-gray-500 dark:text-ink-2">{trans('admin.audit.subtitle')}</p>
             </div>
 
@@ -177,7 +177,7 @@ export default function AuditTrailConsole({ logs: initialLogs, logsMeta, listUrl
                 <div className="overflow-x-auto">
                     <table className="min-w-full divide-y divide-gray-100 dark:divide-transparent text-sm">
                         <thead>
-                            <tr className="text-left text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-ink-3">
+                            <tr className="text-left text-xs font-medium text-gray-400 dark:text-ink-3">
                                 <th className="px-4 py-3">{trans('admin.common.time')}</th>
                                 <th className="px-4 py-3">{trans('admin.common.user')}</th>
                                 <th className="px-4 py-3">{trans('admin.common.module')}</th>
@@ -252,14 +252,14 @@ function DetailModal({ log, onClose }) {
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4" onClick={onClose}>
-            <div className="liquid-glass-dense flex max-h-[88vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl shadow-xl" onClick={(e) => e.stopPropagation()}>
+            <div className="liquid-glass-dense flex max-h-[88vh] w-full max-w-lg flex-col overflow-hidden rounded-lg shadow-md" onClick={(e) => e.stopPropagation()}>
                 <div className="flex items-start justify-between gap-3 border-b border-gray-100 dark:border-edge px-6 py-4">
                     <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
                             <span className="rounded-full bg-gray-100 dark:bg-panel-3 px-2.5 py-0.5 text-[11px] font-semibold text-gray-600 dark:text-ink-2">{log.module_label}</span>
                             <span className="text-xs font-medium text-gray-400 dark:text-ink-3">{log.action_label}</span>
                         </div>
-                        <h2 className="mt-1.5 truncate text-lg font-bold text-gray-900 dark:text-ink-1">{log.target_name}</h2>
+                        <h2 className="mt-1.5 truncate text-lg font-semibold text-gray-900 dark:text-ink-1">{log.target_name}</h2>
                         <p className="mt-0.5 text-xs text-gray-400 dark:text-ink-3">{log.administrator} · {log.waktu}</p>
                         <p className="mt-0.5 truncate text-xs text-gray-400 dark:text-ink-3" title={log.url || undefined}>
                             {trans('admin.audit.col_ip')}: {log.ip_address || '—'} · {trans('admin.audit.col_url')}: {log.url || '—'}
@@ -277,7 +277,7 @@ function DetailModal({ log, onClose }) {
                         <div className="px-6 pb-6">
                             <table className="min-w-full table-fixed divide-y divide-gray-100 dark:divide-transparent text-sm">
                                 <thead>
-                                    <tr className="text-left text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-ink-3">
+                                    <tr className="text-left text-xs font-medium text-gray-400 dark:text-ink-3">
                                         <th className="w-1/3 py-2 pr-4">{trans('admin.audit.col_field')}</th>
                                         {hasBefore && <th className="w-1/3 py-2 pr-4">{trans('admin.audit.before')}</th>}
                                         <th className="py-2">{hasBefore ? trans('admin.audit.after') : trans('admin.audit.value')}</th>

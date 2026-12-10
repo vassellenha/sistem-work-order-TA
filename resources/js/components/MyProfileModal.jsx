@@ -25,12 +25,12 @@ export default function MyProfileModal({ profileUrl, onClose }) {
         <Portal>
             <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4" onClick={onClose}>
                 <div
-                    className="liquid-glass-dense flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl shadow-xl"
+                    className="liquid-glass-dense flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-lg shadow-md"
                     onClick={(e) => e.stopPropagation()}
                 >
                     <div className="flex items-start justify-between border-b border-gray-100 dark:border-edge px-6 py-4">
                         <div>
-                            <h2 className="text-lg font-bold text-gray-900 dark:text-ink-1">Profil Saya</h2>
+                            <h2 className="text-lg font-semibold text-gray-900 dark:text-ink-1">Profil Saya</h2>
                             <p className="mt-0.5 text-sm text-gray-500 dark:text-ink-2">{profile?.name ?? ' '}</p>
                         </div>
                         <button onClick={onClose} className="rounded-full p-1.5 text-gray-400 dark:text-ink-3 hover:bg-gray-100 dark:hover:bg-panel-hover hover:text-gray-600" aria-label="Tutup">
@@ -94,7 +94,7 @@ export default function MyProfileModal({ profileUrl, onClose }) {
                                 </div>
 
                                 <div className="mt-4 rounded-lg bg-gray-50 dark:bg-panel-3 p-4">
-                                    <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-ink-3">Role Aktif</p>
+                                    <p className="mb-2 text-xs font-medium text-gray-400 dark:text-ink-3">Role Aktif</p>
                                     <div className="flex flex-wrap gap-2">
                                         {profile.roles.map((r) => (
                                             <span key={r} className="rounded-full bg-blue-100 dark:bg-accent-soft px-3 py-1 text-xs font-semibold text-blue-700 dark:text-accent-text">{r}</span>
@@ -120,7 +120,7 @@ export default function MyProfileModal({ profileUrl, onClose }) {
 function Detail({ label, value, span, hint }) {
     return (
         <div className={`rounded-lg bg-gray-50 dark:bg-panel-3 p-3 ${span ? 'col-span-2' : ''}`}>
-            <p className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-ink-3">{label}</p>
+            <p className="text-xs font-medium text-gray-400 dark:text-ink-3">{label}</p>
             <p className="mt-1 text-sm font-medium text-gray-900 dark:text-ink-1">{value}</p>
             {hint && <p className="mt-0.5 text-xs text-gray-400 dark:text-ink-3">{hint}</p>}
         </div>

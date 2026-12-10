@@ -13,7 +13,7 @@
 @endphp
 
 @section('content')
-<h1 class="text-3xl font-extrabold text-gray-900 dark:text-ink-1">@lang('admin.dashboard.title')</h1>
+<h1 class="text-3xl font-semibold text-gray-900 dark:text-ink-1">@lang('admin.dashboard.title')</h1>
 
 {{-- Jumlah kolom mengikuti jumlah kartu (lima). Sebelumnya enam, jadi kolom
      terakhir selalu kosong dan barisnya berhenti sebelum tepi kanan.
@@ -24,7 +24,7 @@
             <span class="flex h-9 w-9 items-center justify-center rounded-lg {{ $s['bg'] }} {{ $s['color'] }}">
                 <span class="h-2.5 w-2.5 rounded-full bg-current"></span>
             </span>
-            <p class="mt-3 text-2xl font-bold text-gray-900 dark:text-ink-1">{{ number_format($s['value'], 0, ',', '.') }}</p>
+            <p class="mt-3 text-2xl font-semibold text-gray-900 dark:text-ink-1">{{ number_format($s['value'], 0, ',', '.') }}</p>
             <p class="text-xs font-medium text-gray-400 dark:text-ink-3">{{ $s['label'] }}</p>
         </a>
     @endforeach
@@ -33,12 +33,12 @@
 <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
     <div class="rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-sm lg:col-span-2">
         <div class="border-b border-gray-100 dark:border-edge p-5">
-            <h2 class="text-base font-bold text-gray-900 dark:text-ink-1">@lang('admin.dashboard.recent_audit')</h2>
+            <h2 class="text-base font-semibold text-gray-900 dark:text-ink-1">@lang('admin.dashboard.recent_audit')</h2>
             <p class="text-sm text-gray-400 dark:text-ink-3">@lang('admin.dashboard.recent_audit_hint')</p>
         </div>
         <div class="w-full overflow-x-auto"><table class="min-w-full divide-y divide-gray-100 dark:divide-transparent text-sm">
             <thead>
-                <tr class="text-left text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-ink-3">
+                <tr class="text-left text-xs font-medium text-gray-400 dark:text-ink-3">
                     <th class="px-5 py-3">@lang('admin.common.time')</th>
                     <th class="px-5 py-3">@lang('admin.common.user')</th>
                     <th class="px-5 py-3">@lang('admin.common.activity')</th>
@@ -65,12 +65,12 @@
 
     <div class="space-y-6">
         <div class="rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
-            <h2 class="text-base font-bold text-gray-900 dark:text-ink-1">@lang('admin.dashboard.category_distribution')</h2>
+            <h2 class="text-base font-semibold text-gray-900 dark:text-ink-1">@lang('admin.dashboard.category_distribution')</h2>
             <div class="mt-4" data-react="TicketCategoryDonut" data-props="{{ json_encode(['data' => $categoryDistribution, 'total' => $totalTicketCount]) }}"></div>
         </div>
 
         <div class="rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
-            <h2 class="text-base font-bold text-gray-900 dark:text-ink-1">@lang('admin.dashboard.sla_status')</h2>
+            <h2 class="text-base font-semibold text-gray-900 dark:text-ink-1">@lang('admin.dashboard.sla_status')</h2>
             <div class="mt-4 flex h-3 overflow-hidden rounded-full bg-gray-100 dark:bg-panel-3">
                 @foreach ($slaStatus as $s)
                     <div style="width: {{ $s['percent'] }}%; background-color: {{ $s['color'] }}"></div>
@@ -93,7 +93,7 @@
 
 <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
     <div class="rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
-        <h2 class="text-base font-bold text-gray-900 dark:text-ink-1">@lang('admin.dashboard.sla_trend')</h2>
+        <h2 class="text-base font-semibold text-gray-900 dark:text-ink-1">@lang('admin.dashboard.sla_trend')</h2>
         <p class="mb-3 text-sm text-gray-400 dark:text-ink-3">Analisis pelanggaran SLA berdasarkan prioritas tiket dalam 6 bulan terakhir.</p>
         <div data-react="SlaTrendChart" data-props="{{ json_encode(['data' => $slaTrend]) }}"></div>
         <p class="mt-4 rounded-lg bg-amber-50 dark:bg-warn-soft p-3 text-xs text-amber-800 dark:text-warn-text">
@@ -102,7 +102,7 @@
     </div>
 
     <div class="rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
-        <h2 class="text-base font-bold text-gray-900 dark:text-ink-1">@lang('admin.dashboard.avg_resolution')</h2>
+        <h2 class="text-base font-semibold text-gray-900 dark:text-ink-1">@lang('admin.dashboard.avg_resolution')</h2>
         <p class="mb-3 text-sm text-gray-400 dark:text-ink-3">Membandingkan rata-rata waktu penyelesaian untuk melihat kategori layanan yang paling lambat ditangani.</p>
         <div data-react="AvgResolutionBar" data-props="{{ json_encode(['data' => $avgResolution]) }}"></div>
     </div>
@@ -110,7 +110,7 @@
 
 <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
     <div class="rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
-        <h2 class="text-base font-bold text-gray-900 dark:text-ink-1">@lang('admin.dashboard.ticket_trend')</h2>
+        <h2 class="text-base font-semibold text-gray-900 dark:text-ink-1">@lang('admin.dashboard.ticket_trend')</h2>
         <p class="mb-3 text-sm text-gray-400 dark:text-ink-3">Perbandingan jumlah tiket Incident, Service Request, dan Access Request dalam 6 bulan terakhir.</p>
         <div data-react="TicketTrendChart" data-props="{{ json_encode(['data' => $ticketTrend]) }}"></div>
         <p class="mt-4 rounded-lg bg-amber-50 dark:bg-warn-soft p-3 text-xs text-amber-800 dark:text-warn-text">
@@ -119,7 +119,7 @@
     </div>
 
     <div class="rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
-        <h2 class="text-base font-bold text-gray-900 dark:text-ink-1">@lang('admin.dashboard.top_catalog')</h2>
+        <h2 class="text-base font-semibold text-gray-900 dark:text-ink-1">@lang('admin.dashboard.top_catalog')</h2>
         <p class="mb-3 text-sm text-gray-400 dark:text-ink-3">Analisis layanan yang paling sering diajukan pengguna pada bulan berjalan.</p>
         <div data-react="TopServiceBarChart" data-props="{{ json_encode(['data' => $topServiceCatalog]) }}"></div>
         <p class="mt-4 rounded-lg bg-amber-50 dark:bg-warn-soft p-3 text-xs text-amber-800 dark:text-warn-text">

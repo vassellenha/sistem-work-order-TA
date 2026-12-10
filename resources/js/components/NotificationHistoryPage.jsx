@@ -58,7 +58,7 @@ export default function NotificationHistoryPage({
         <div className="flex flex-col gap-6">
             <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl font-extrabold tracking-tight text-gray-900 dark:text-ink-1">
+                    <h1 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-ink-1">
                         {trans('common.notifications.title')}
                     </h1>
                     <p className="mt-1 text-[13px] text-gray-400 dark:text-ink-3">
@@ -70,7 +70,7 @@ export default function NotificationHistoryPage({
                         type="button"
                         onClick={markAllRead}
                         disabled={busy}
-                        className="rounded-full border border-gray-200 dark:border-edge-strong px-4 py-2 text-[13px] font-bold text-blue-700 dark:text-accent-text hover:bg-blue-50 dark:hover:bg-panel-hover disabled:cursor-not-allowed disabled:opacity-50"
+                        className="rounded-full border border-gray-200 dark:border-edge-strong px-4 py-2 text-[13px] font-semibold text-blue-700 dark:text-accent-text hover:bg-blue-50 dark:hover:bg-panel-hover disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         {trans('common.notifications.mark_all')}
                     </button>

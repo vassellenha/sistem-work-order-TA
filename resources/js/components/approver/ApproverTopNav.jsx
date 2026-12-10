@@ -70,16 +70,16 @@ export default function ApproverTopNav({ notifications = [], unreadCount: unread
                 >
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18.4 5.6a8 8 0 0 1 1.9 8.9c-.5 1.2-.3 2.6.5 3.6l.2.3H3l.2-.3c.8-1 1-2.4.5-3.6a8 8 0 0 1 14.7-8.9Z"/><path d="M10 21h4"/></svg>
                     {unreadCount > 0 && (
-                        <span className="absolute -right-0.5 -top-0.5 flex h-[15px] min-w-[15px] items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold text-white">
+                        <span className="absolute -right-0.5 -top-0.5 flex h-[15px] min-w-[15px] items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-semibold text-white">
                             {unreadCount}
                         </span>
                     )}
                 </button>
 
                 {notifOpen && (
-                    <div className="absolute right-0 top-12 z-50 w-[366px] overflow-hidden rounded-2xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-xl">
+                    <div className="absolute right-0 top-12 z-50 w-[366px] overflow-hidden rounded-lg border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-md">
                         <div className="flex items-center justify-between border-b border-gray-100 dark:border-edge px-4 py-3.5">
-                            <span className="text-sm font-bold text-gray-900 dark:text-ink-1">{trans('common.notifications.title')}</span>
+                            <span className="text-sm font-semibold text-gray-900 dark:text-ink-1">{trans('common.notifications.title')}</span>
                             <button onClick={markAllRead} className="text-[11px] font-semibold text-blue-600 dark:text-accent-text hover:text-blue-800 dark:hover:text-blue-300">
                                 {trans('common.notifications.mark_all')}
                             </button>
@@ -109,7 +109,7 @@ export default function ApproverTopNav({ notifications = [], unreadCount: unread
                         {allNotificationsUrl && (
                             <a
                                 href={allNotificationsUrl}
-                                className="block border-t border-gray-100 dark:border-edge px-4 py-2.5 text-center text-[12.5px] font-bold text-blue-700 dark:text-accent-text hover:bg-blue-50 dark:hover:bg-panel-hover"
+                                className="block border-t border-gray-100 dark:border-edge px-4 py-2.5 text-center text-[12.5px] font-semibold text-blue-700 dark:text-accent-text hover:bg-blue-50 dark:hover:bg-panel-hover"
                             >
                                 {trans('common.notifications.see_all')}
                             </a>
@@ -127,7 +127,7 @@ export default function ApproverTopNav({ notifications = [], unreadCount: unread
                     }}
                     className={`flex items-center gap-2.5 rounded-md px-1.5 py-1 hover:bg-gray-100 dark:hover:bg-panel-hover ${profileOpen ? 'bg-gray-100 dark:bg-panel-3' : ''}`}
                 >
-                    <span className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-full bg-blue-100 dark:bg-accent-soft text-xs font-bold text-blue-700 dark:text-accent-text">
+                    <span className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-full bg-blue-100 dark:bg-accent-soft text-xs font-semibold text-blue-700 dark:text-accent-text">
                         {user.initials ?? 'U'}
                     </span>
                     <span className="hidden text-left leading-tight sm:block">
@@ -138,13 +138,13 @@ export default function ApproverTopNav({ notifications = [], unreadCount: unread
                 </button>
 
                 {profileOpen && (
-                    <div className="absolute right-0 top-[54px] z-50 w-[250px] overflow-hidden rounded-2xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-1.5 shadow-xl">
+                    <div className="absolute right-0 top-[54px] z-50 w-[250px] overflow-hidden rounded-lg border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-1.5 shadow-md">
                         <div className="mb-1.5 flex items-center gap-2.5 border-b border-gray-50 dark:border-edge px-3 py-2.5">
-                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-100 dark:bg-accent-soft text-sm font-bold text-blue-700 dark:text-accent-text">
+                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-100 dark:bg-accent-soft text-sm font-semibold text-blue-700 dark:text-accent-text">
                                 {user.initials ?? 'U'}
                             </span>
                             <span className="min-w-0">
-                                <span className="block truncate text-[13px] font-bold text-gray-900 dark:text-ink-1">{user.name ?? 'User'}</span>
+                                <span className="block truncate text-[13px] font-semibold text-gray-900 dark:text-ink-1">{user.name ?? 'User'}</span>
                                 <span className="block truncate text-[11px] text-gray-400 dark:text-ink-3">{user.title ?? ''}</span>
                             </span>
                         </div>

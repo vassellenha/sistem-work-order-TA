@@ -22,9 +22,9 @@ export default function RoleSwitcher({ roles = [], current = null, portalUrl = '
         // paling sering tombol "berikutnya" pada daftar berhalaman.
         <div ref={ref} className="group fixed bottom-6 right-6 z-50 flex flex-col items-end">
             {open && (
-                <div className="mb-2 w-72 overflow-hidden rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-lg">
+                <div className="mb-2 w-72 overflow-hidden rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-md">
                     <div className="border-b border-gray-100 dark:border-edge px-4 py-3">
-                        <p className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-ink-3">Pilih Role</p>
+                        <p className="text-xs font-medium text-gray-400 dark:text-ink-3">Pilih Role</p>
                     </div>
                     <ul className="max-h-80 overflow-y-auto py-1">
                         {roles.map((role) => (
@@ -35,7 +35,7 @@ export default function RoleSwitcher({ roles = [], current = null, portalUrl = '
                                         role.key === current ? 'bg-blue-50/60 dark:bg-accent-soft' : ''
                                     }`}
                                 >
-                                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-50 dark:bg-accent-soft text-xs font-bold text-blue-700 dark:text-accent-text">
+                                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-50 dark:bg-accent-soft text-xs font-semibold text-blue-700 dark:text-accent-text">
                                         {role.initials}
                                     </span>
                                     <span className="flex-1">

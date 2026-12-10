@@ -36,7 +36,7 @@ export default function TicketFlow({ flow }) {
 
     return (
         <div>
-            <div className="flex items-stretch overflow-x-auto rounded-2xl bg-gray-50 dark:bg-panel-3 p-4">
+            <div className="flex items-stretch overflow-x-auto rounded-lg bg-gray-50 dark:bg-panel-3 p-4">
                 {flow.stages.map((s, i) => {
                     const st = STEP_STYLE[s.state] ?? STEP_STYLE.pending;
                     const prev = STEP_STYLE[flow.stages[i - 1]?.state]?.line ?? 'bg-gray-200 dark:bg-edge-strong';
@@ -53,7 +53,7 @@ export default function TicketFlow({ flow }) {
                                 <span className={`h-0.5 flex-1 ${i === flow.stages.length - 1 ? 'bg-transparent' : st.line}`} />
                             </div>
                             <div className="px-1">
-                                <p className={`text-[11.5px] font-bold leading-tight ${st.text}`}>{s.name}</p>
+                                <p className={`text-[11.5px] font-semibold leading-tight ${st.text}`}>{s.name}</p>
                                 {s.sub && <p className="mt-0.5 text-[10px] leading-tight text-gray-400 dark:text-ink-3">{s.sub}</p>}
                                 {s.by && <p className="mt-0.5 text-[10px] font-medium leading-tight text-gray-500 dark:text-ink-2">{s.by}</p>}
                                 {s.at && <p className="text-[9.5px] leading-tight text-gray-400 dark:text-ink-3">{s.at}</p>}

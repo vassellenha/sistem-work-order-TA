@@ -53,9 +53,9 @@ function AttachmentPreviewModal({ file, onClose }) {
 
     return (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/50 p-4" onClick={onClose}>
-            <div className="liquid-glass-dense flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl shadow-xl" onClick={(e) => e.stopPropagation()}>
+            <div className="liquid-glass-dense flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-lg shadow-md" onClick={(e) => e.stopPropagation()}>
                 <div className="flex items-center justify-between border-b border-gray-100 dark:border-edge px-5 py-3.5">
-                    <p className="truncate pr-4 text-sm font-bold text-gray-900 dark:text-ink-1">{file.name}</p>
+                    <p className="truncate pr-4 text-sm font-semibold text-gray-900 dark:text-ink-1">{file.name}</p>
                     <button type="button" onClick={onClose} className="shrink-0 rounded-full p-1.5 text-gray-400 dark:text-ink-3 hover:bg-gray-100 dark:hover:bg-panel-hover hover:text-gray-600">✕</button>
                 </div>
                 <div className="flex-1 overflow-auto bg-gray-50 dark:bg-panel-3 p-4">
@@ -107,7 +107,7 @@ function SearchableSelect({ value, placeholder, disabled, options, onChange, sea
             </button>
 
             {open && !disabled && (
-                <div className="absolute left-0 top-[calc(100%+4px)] z-30 w-full overflow-hidden rounded-md border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-lg">
+                <div className="absolute left-0 top-[calc(100%+4px)] z-30 w-full overflow-hidden rounded-md border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-md">
                     <div className="border-b border-gray-100 dark:border-edge p-2">
                         <input
                             autoFocus
@@ -198,7 +198,7 @@ function PriorityTip({ priority, policy, disabled, index }) {
     return (
         <div
             role="tooltip"
-            className={`pointer-events-none absolute bottom-full z-20 mb-2 w-56 rounded-xl bg-gray-900 px-3 py-2.5 text-left text-[11.5px] leading-relaxed text-white opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100 ${TIP_ALIGN[index % TIP_ALIGN.length]}`}
+            className={`pointer-events-none absolute bottom-full z-20 mb-2 w-56 rounded-xl bg-gray-900 px-3 py-2.5 text-left text-[11.5px] leading-relaxed text-white opacity-0 shadow-md transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100 ${TIP_ALIGN[index % TIP_ALIGN.length]}`}
         >
             {/*
                 Prioritas buatan Admin tidak punya entri terjemahan, dan
@@ -617,7 +617,7 @@ export default function NewTicketModal({
         <>
             <button
                 onClick={() => setOpen(true)}
-                className="flex items-center gap-2 rounded-xl bg-blue-600 dark:bg-blue-500 px-4 py-2.5 text-[13px] font-bold text-white shadow-sm hover:bg-blue-700 dark:hover:bg-blue-400"
+                className="flex items-center gap-2 rounded-xl bg-blue-600 dark:bg-blue-500 px-4 py-2.5 text-[13px] font-semibold text-white shadow-sm hover:bg-blue-700 dark:hover:bg-blue-400"
             >
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
                     {isEdit ? (
@@ -725,12 +725,12 @@ export default function NewTicketModal({
                                 </div>
 
                                 {requiresApproval && (
-                                    <div className="rounded-2xl border border-blue-100 dark:border-edge-strong bg-blue-50 dark:bg-accent-soft p-4">
+                                    <div className="rounded-lg border border-blue-100 dark:border-edge-strong bg-blue-50 dark:bg-accent-soft p-4">
                                         <div className="flex items-center gap-2.5">
                                             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-100 dark:bg-panel-2 text-blue-700 dark:text-accent-text">
                                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
                                             </span>
-                                            <span className="text-[13px] font-bold text-gray-900 dark:text-ink-1">Memerlukan Approval</span>
+                                            <span className="text-[13px] font-semibold text-gray-900 dark:text-ink-1">Memerlukan Approval</span>
                                         </div>
 
                                         <p className="mt-2 text-[12px] leading-relaxed text-gray-600 dark:text-ink-2">
@@ -766,7 +766,7 @@ export default function NewTicketModal({
                                                 </div>
                                             )}
                                             {approverOpen && !form.approverId && (
-                                                <ul className="absolute left-0 top-[calc(100%+4px)] z-30 max-h-48 w-full overflow-y-auto rounded-md border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-lg">
+                                                <ul className="absolute left-0 top-[calc(100%+4px)] z-30 max-h-48 w-full overflow-y-auto rounded-md border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-md">
                                                     {approvers === null && <li className="px-3 py-3 text-xs text-gray-400 dark:text-ink-3">Memuat Verificator…</li>}
                                                     {approvers !== null && filteredApprovers.length === 0 && (
                                                         <li className="px-3 py-3 text-xs text-gray-400 dark:text-ink-3">Tidak ada Verificator yang cocok.</li>
@@ -811,7 +811,7 @@ export default function NewTicketModal({
                                 </Field>
 
                                 <Field label="Prioritas">
-                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-2xl border border-gray-100 dark:border-edge bg-gray-50 dark:bg-panel-3 p-2.5 sm:grid-cols-4">
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-lg border border-gray-100 dark:border-edge bg-gray-50 dark:bg-panel-3 p-2.5 sm:grid-cols-4">
                                         {priorityChoices.map((name, i) => {
                                             const active = form.priority === name;
                                             const isActivePriority = !policies || activePriorities.has(name);
@@ -822,7 +822,7 @@ export default function NewTicketModal({
                                                         type="button"
                                                         disabled={!isActivePriority}
                                                         onClick={() => set({ priority: name })}
-                                                        className={`flex w-full flex-col items-center gap-1 rounded-xl border px-2 py-3 text-xs font-bold ${
+                                                        className={`flex w-full flex-col items-center gap-1 rounded-xl border px-2 py-3 text-xs font-semibold ${
                                                             !isActivePriority
                                                                 ? 'cursor-not-allowed border-gray-100 dark:border-edge bg-gray-50 dark:bg-panel-3 text-gray-300'
                                                                 : active
@@ -830,7 +830,7 @@ export default function NewTicketModal({
                                                                   : 'border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 text-gray-600 dark:text-ink-2 hover:border-gray-300'
                                                         }`}
                                                     >
-                                                        <span className="text-base font-extrabold leading-none">{priorityGlyph(name)}</span>
+                                                        <span className="text-base font-semibold leading-none">{priorityGlyph(name)}</span>
                                                         {name}
                                                     </button>
                                                     <PriorityTip priority={name} policy={policy} disabled={!isActivePriority} index={i} />
@@ -849,7 +849,7 @@ export default function NewTicketModal({
                                             setDragOver(false);
                                             onAttachmentFiles(e.dataTransfer.files);
                                         }}
-                                        className={`flex flex-col items-center gap-1.5 rounded-2xl border-2 border-dashed px-4 py-7 text-center ${
+                                        className={`flex flex-col items-center gap-1.5 rounded-lg border-2 border-dashed px-4 py-7 text-center ${
                                             totalAttachmentCount >= MAX_ATTACHMENTS
                                                 ? 'cursor-not-allowed border-gray-200 dark:border-edge-strong bg-gray-50 dark:bg-panel-3'
                                                 : `cursor-pointer ${dragOver ? 'border-blue-500 bg-blue-50 dark:bg-accent-soft' : 'border-blue-300 dark:border-blue-500/40 bg-blue-50/60 dark:bg-accent-soft/40 hover:bg-blue-50 dark:hover:bg-accent-soft'}`
@@ -864,7 +864,7 @@ export default function NewTicketModal({
                                             onChange={(e) => { onAttachmentFiles(e.target.files); e.target.value = ''; }}
                                         />
                                         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="text-gray-700 dark:text-ink-2"><path d="M4 16.2A4.5 4.5 0 0 1 6.5 8a6 6 0 0 1 11.4 1.6A4 4 0 0 1 17.5 17H7"/><path d="M12 12v6"/><path d="m9 14.5 3-2.5 3 2.5"/></svg>
-                                        <span className="text-[13px] font-bold text-gray-800 dark:text-ink-1">
+                                        <span className="text-[13px] font-semibold text-gray-800 dark:text-ink-1">
                                             {totalAttachmentCount >= MAX_ATTACHMENTS ? 'Jumlah berkas sudah maksimal' : 'Klik untuk unggah atau seret berkas ke sini'}
                                         </span>
                                         <span className="text-[11px] text-gray-400 dark:text-ink-3">PNG, JPG, PDF, MP4, MOV, WEBM (Max. 30MB) · Maksimal {MAX_ATTACHMENTS} file</span>
@@ -914,18 +914,18 @@ export default function NewTicketModal({
                         {created ? (
                             <button
                                 onClick={dismiss}
-                                className="rounded-full bg-blue-600 dark:bg-blue-500 px-6 py-2.5 text-[13px] font-bold text-white hover:bg-blue-700 dark:hover:bg-blue-400"
+                                className="rounded-full bg-blue-600 dark:bg-blue-500 px-6 py-2.5 text-[13px] font-semibold text-white hover:bg-blue-700 dark:hover:bg-blue-400"
                             >
                                 Close
                             </button>
                         ) : (
                             <>
-                                <button onClick={close} className="rounded-full border border-gray-200 dark:border-edge-strong px-5 py-2.5 text-[13px] font-bold text-blue-600 dark:text-accent-text hover:bg-gray-50 dark:hover:bg-panel-hover dark:even:bg-white/[0.03]">Cancel</button>
+                                <button onClick={close} className="rounded-full border border-gray-200 dark:border-edge-strong px-5 py-2.5 text-[13px] font-semibold text-blue-600 dark:text-accent-text hover:bg-gray-50 dark:hover:bg-panel-hover dark:even:bg-white/[0.03]">Cancel</button>
                                 {!isRevision && (
                                     <button
                                         onClick={() => submit(true)}
                                         disabled={submitting || !form.serviceId}
-                                        className="rounded-full border border-gray-200 dark:border-edge-strong px-5 py-2.5 text-[13px] font-bold text-gray-700 dark:text-ink-2 hover:bg-gray-50 dark:hover:bg-panel-hover dark:even:bg-white/[0.03] disabled:cursor-not-allowed disabled:opacity-50"
+                                        className="rounded-full border border-gray-200 dark:border-edge-strong px-5 py-2.5 text-[13px] font-semibold text-gray-700 dark:text-ink-2 hover:bg-gray-50 dark:hover:bg-panel-hover dark:even:bg-white/[0.03] disabled:cursor-not-allowed disabled:opacity-50"
                                     >
                                         Save as Draft
                                     </button>
@@ -942,7 +942,7 @@ export default function NewTicketModal({
                                     onClick={() => submit(false)}
                                     disabled={submitting}
                                     aria-disabled={!canSubmit}
-                                    className={`flex items-center gap-2 rounded-full bg-blue-600 dark:bg-blue-500 px-5 py-2.5 text-[13px] font-bold text-white shadow-sm hover:bg-blue-700 dark:hover:bg-blue-400 disabled:cursor-not-allowed disabled:opacity-50 ${canSubmit ? '' : 'opacity-60'}`}
+                                    className={`flex items-center gap-2 rounded-full bg-blue-600 dark:bg-blue-500 px-5 py-2.5 text-[13px] font-semibold text-white shadow-sm hover:bg-blue-700 dark:hover:bg-blue-400 disabled:cursor-not-allowed disabled:opacity-50 ${canSubmit ? '' : 'opacity-60'}`}
                                 >
                                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 14-7-4 14-4-5z"/><path d="m11 14 8-9"/></svg>
                                     {submitting ? 'Mengirim…' : 'Kirim Tiket'}
@@ -973,7 +973,7 @@ export default function NewTicketModal({
 function Field({ label, children, required = false, error = null, htmlFor = null }) {
     return (
         <div>
-            <label htmlFor={htmlFor ?? undefined} className="mb-1.5 block text-[13px] font-bold text-gray-800 dark:text-ink-1">
+            <label htmlFor={htmlFor ?? undefined} className="mb-1.5 block text-[13px] font-semibold text-gray-800 dark:text-ink-1">
                 {label}
                 {required && (
                     <>

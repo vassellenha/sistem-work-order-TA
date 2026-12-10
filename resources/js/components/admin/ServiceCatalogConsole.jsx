@@ -96,7 +96,7 @@ export default function ServiceCatalogConsole({ subjects: initialSubjects, issue
         <div>
             <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div>
-                    <h1 className="text-3xl font-extrabold text-gray-900 dark:text-ink-1">{trans('admin.catalog.title')}</h1>
+                    <h1 className="text-3xl font-semibold text-gray-900 dark:text-ink-1">{trans('admin.catalog.title')}</h1>
                     <p className="mt-1 text-sm text-gray-500 dark:text-ink-2">{trans('admin.catalog.subtitle')}</p>
                 </div>
                 {(
@@ -137,7 +137,7 @@ export default function ServiceCatalogConsole({ subjects: initialSubjects, issue
                 <div className="overflow-x-auto">
                     <table className="min-w-full divide-y divide-gray-100 dark:divide-transparent text-sm">
                         <thead>
-                            <tr className="text-left text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-ink-3">
+                            <tr className="text-left text-xs font-medium text-gray-400 dark:text-ink-3">
                                 <th className="px-4 py-3">{trans('admin.catalog.col_issue')}</th>
                                 <th className="px-4 py-3">{trans('admin.catalog.col_service')}</th>
                                 <th className="px-4 py-3">{trans('admin.catalog.col_subcategory')}</th>
@@ -189,7 +189,7 @@ export default function ServiceCatalogConsole({ subjects: initialSubjects, issue
                     anchorEl={menu.anchorEl}
                     onClose={() => setMenu(null)}
                     width={176}
-                    className="z-50 overflow-hidden rounded-lg border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 text-left shadow-lg"
+                    className="z-50 overflow-hidden rounded-lg border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 text-left shadow-md"
                 >
                     <button onClick={() => { setModal({ type: 'detail', subject: menu.subject }); setMenu(null); }} className="flex w-full items-center gap-2 px-4 py-2.5 text-left text-sm text-gray-700 dark:text-ink-2 hover:bg-gray-50 dark:hover:bg-panel-hover dark:even:bg-white/[0.03]">
                         <SearchIcon /> Lihat Detail
@@ -232,7 +232,7 @@ function Stat({ label, value, bg, color }) {
             <span className={`flex h-9 w-9 items-center justify-center rounded-lg ${bg} ${color}`}>
                 <span className="h-2.5 w-2.5 rounded-full bg-current" />
             </span>
-            <p className="mt-3 text-2xl font-bold text-gray-900 dark:text-ink-1">{value}</p>
+            <p className="mt-3 text-2xl font-semibold text-gray-900 dark:text-ink-1">{value}</p>
             <p className="text-xs font-medium text-gray-400 dark:text-ink-3">{label}</p>
         </div>
     );

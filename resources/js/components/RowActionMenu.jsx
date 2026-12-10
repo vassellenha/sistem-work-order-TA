@@ -18,7 +18,7 @@ export default function RowActionMenu({ anchorEl, items, onClose, width = 176 })
             anchorEl={anchorEl}
             onClose={onClose}
             width={width}
-            className="z-50 overflow-hidden rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-1.5 shadow-xl"
+            className="z-50 overflow-hidden rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-1.5 shadow-md"
         >
             {items.map((item) => (
                 <div key={item.label}>

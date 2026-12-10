@@ -1,17 +1,25 @@
 {{--
-    Lockup brand Sistem Work Order: tanda + wordmark, untuk kiri atas tiap
-    header role.
+    Lockup brand Sistem Work Order: tanda rangka batang berbentuk W + wordmark,
+    untuk kiri atas tiap header role dan halaman login.
 
-    Logonya file statis di public/images/adhi-karya-logo.svg — sudah berwarna
-    dan berdiri sendiri (bola merah + wordmark putih di dalamnya), jadi cukup
-    di-<img>, tidak perlu digambar ulang lewat gradien/mask seperti ikon tiket
-    versi sebelumnya.
+    Tandanya SVG inline yang diwarnai lewat custom property (--brand-tile,
+    --brand-line, --brand-dot di resources/css/app.css), jadi terang dan gelap
+    ditangani CSS. Kelas .brand-lockup* ada di berkas yang sama.
 
-    Definisi kelas .brand-lockup* ada di resources/css/app.css.
+    $size: 'md' (bawaan) atau 'lg' (login).
     Kembarannya untuk React: resources/js/components/BrandLockup.jsx — ubah
     keduanya kalau salah satu berubah.
 --}}
-<span class="brand-lockup">
-    <svg class="brand-lockup__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect width="24" height="24" rx="6" fill="currentColor"/><path d="M7 8.5h10M7 12h10M7 15.5h6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+<span class="brand-lockup{{ ($size ?? 'md') === 'lg' ? ' brand-lockup--lg' : '' }}">
+    <svg class="brand-lockup__icon" viewBox="0 0 96 96" aria-hidden="true">
+                <rect class="brand-mark__tile" width="96" height="96" rx="22"/>
+                <path class="brand-mark__chord" d="M20 28 L76 28 M34 68 L62 68"/>
+                <path class="brand-mark__web" d="M20 28 L34 68 L48 28 L62 68 L76 28"/>
+                <circle class="brand-mark__node" cx="20" cy="28" r="5.5"/>
+                <circle class="brand-mark__node" cx="34" cy="68" r="5.5"/>
+                <circle class="brand-mark__node" cx="48" cy="28" r="5.5"/>
+                <circle class="brand-mark__node" cx="62" cy="68" r="5.5"/>
+                <circle class="brand-mark__dot" cx="76" cy="28" r="8"/>
+            </svg>
     <span class="brand-lockup__word">Work Order</span>
 </span>

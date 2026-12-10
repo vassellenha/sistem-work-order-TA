@@ -28,7 +28,7 @@ export default function UserMenu({ name, title, initials, profileUrl, dashboardU
     return (
         <div ref={ref} className="relative">
             <button type="button" onClick={() => setOpen((v) => !v)} className="flex items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-gray-50 dark:hover:bg-panel-hover dark:even:bg-white/[0.03]">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-100 dark:bg-accent-soft text-sm font-bold text-blue-700 dark:text-accent-text">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-100 dark:bg-accent-soft text-sm font-semibold text-blue-700 dark:text-accent-text">
                     {initials}
                 </span>
                 <span className="hidden text-left sm:block">
@@ -41,7 +41,7 @@ export default function UserMenu({ name, title, initials, profileUrl, dashboardU
             </button>
 
             {open && (
-                <div className="absolute right-0 z-40 mt-2 w-[250px] overflow-hidden rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 py-1 shadow-lg">
+                <div className="absolute right-0 z-40 mt-2 w-[250px] overflow-hidden rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 py-1 shadow-md">
                     {/*
                         Kepala menu: siapa yang sedang masuk.
                         Bukan hiasan — di layar lebar nama itu memang sudah
@@ -51,11 +51,11 @@ export default function UserMenu({ name, title, initials, profileUrl, dashboardU
                         muncul ikut hilang di layar kecil.
                     */}
                     <div className="mb-1 flex items-center gap-2.5 border-b border-gray-50 dark:border-edge px-3 py-2.5">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-100 dark:bg-accent-soft text-sm font-bold text-blue-700 dark:text-accent-text">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-100 dark:bg-accent-soft text-sm font-semibold text-blue-700 dark:text-accent-text">
                             {initials}
                         </span>
                         <span className="min-w-0">
-                            <span className="block truncate text-[13px] font-bold text-gray-900 dark:text-ink-1">{name}</span>
+                            <span className="block truncate text-[13px] font-semibold text-gray-900 dark:text-ink-1">{name}</span>
                             <span className="block truncate text-[11px] text-gray-400 dark:text-ink-3">{title}</span>
                         </span>
                     </div>

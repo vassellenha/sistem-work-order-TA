@@ -1,29 +1,29 @@
-
 /**
- * Lockup brand Sistem Work Order: logo Adhi Karya + wordmark.
+ * Lockup brand Sistem Work Order: tanda rangka batang berbentuk W + wordmark.
  *
  * Kembaran React dari resources/views/partials/brand-lockup.blade.php — header
  * Team Lead dirender React, bukan Blade, jadi partial itu tidak bisa dipakai
  * dari sana. Kalau salah satunya diubah, ubah keduanya.
  *
- * Logonya file statis di public/images/adhi-karya-logo.svg — sudah berwarna
- * dan berdiri sendiri (bola merah + wordmark putih di dalamnya), jadi cukup
- * di-<img>, tidak perlu digambar ulang lewat gradien/mask seperti ikon tiket
- * versi sebelumnya.
+ * Tandanya SVG inline yang diwarnai lewat custom property (--brand-tile,
+ * --brand-line, --brand-dot di resources/css/app.css), jadi terang dan gelap
+ * ditangani CSS, tanpa berkas gambar dan tanpa masalah alamat relatif.
  *
- * Definisi kelas .brand-lockup* ada di resources/css/app.css.
- *
- * Alamat logonya dilewatkan resolveUrl(), TIDAK ditulis "/images/..." begitu
- * saja. Versi Blade memakai asset() yang menghasilkan alamat absolut, dan
- * Portal SSO menulis ulang alamat semacam itu; alamat relatif di dalam
- * JavaScript tidak ikut tersapu, sehingga ia dibaca browser relatif terhadap
- * akar domain portal dan berakhir 404. Itulah kenapa logo sempat hilang HANYA
- * di header Team Lead — satu-satunya header yang dirender React.
+ * size: 'md' (header) atau 'lg' (halaman login).
  */
-export default function BrandLockup() {
+export default function BrandLockup({ size = 'md' }) {
     return (
-        <span className="brand-lockup">
-            <svg className="brand-lockup__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect width="24" height="24" rx="6" fill="currentColor"/><path d="M7 8.5h10M7 12h10M7 15.5h6" stroke="#fff" strokeWidth="1.8" strokeLinecap="round"/></svg>
+        <span className={size === 'lg' ? 'brand-lockup brand-lockup--lg' : 'brand-lockup'}>
+            <svg className="brand-lockup__icon" viewBox="0 0 96 96" aria-hidden="true">
+                <rect className="brand-mark__tile" width="96" height="96" rx="22" />
+                <path className="brand-mark__chord" d="M20 28 L76 28 M34 68 L62 68" />
+                <path className="brand-mark__web" d="M20 28 L34 68 L48 28 L62 68 L76 28" />
+                <circle className="brand-mark__node" cx="20" cy="28" r="5.5" />
+                <circle className="brand-mark__node" cx="34" cy="68" r="5.5" />
+                <circle className="brand-mark__node" cx="48" cy="28" r="5.5" />
+                <circle className="brand-mark__node" cx="62" cy="68" r="5.5" />
+                <circle className="brand-mark__dot" cx="76" cy="28" r="8" />
+            </svg>
             <span className="brand-lockup__word">Work Order</span>
         </span>
     );

@@ -113,7 +113,7 @@ class DevLoginController extends Controller
 
         if ($expected === '' && app()->environment('production')) {
             throw ValidationException::withMessages([
-                'password' => 'Password demo belum dikonfigurasi (DEMO_PASSWORD).',
+                'password' => 'Password login belum dikonfigurasi.',
             ]);
         }
 

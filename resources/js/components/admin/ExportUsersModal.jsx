@@ -119,21 +119,21 @@ export default function ExportUsersModal({ onClose, listUrl, exportUrl, filterOp
                 {error && <p className="rounded-xl bg-red-50/90 dark:bg-bad-soft p-3 text-sm text-red-700 dark:text-bad-text">{error}</p>}
 
                 <div>
-                    <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-ink-3">
+                    <label className="mb-1.5 block text-xs font-medium text-gray-500 dark:text-ink-3">
                         {trans('admin.users.col_unit')}
                     </label>
                     <SelectMenu value={unit} onChange={setUnit} options={unitOptions} searchable />
                 </div>
 
                 <div>
-                    <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-ink-3">
+                    <label className="mb-1.5 block text-xs font-medium text-gray-500 dark:text-ink-3">
                         {trans('admin.users.col_jabatan')}
                     </label>
                     <SelectMenu value={jabatan} onChange={setJabatan} options={jabatanSelectOptions} searchable />
                 </div>
 
                 <div>
-                    <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-ink-3">
+                    <label className="mb-1.5 block text-xs font-medium text-gray-500 dark:text-ink-3">
                         {trans('admin.users.col_role')}
                     </label>
                     <SelectMenu value={role} onChange={setRole} options={roleOptions} />

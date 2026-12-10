@@ -24,7 +24,7 @@ function MetricCard({ label, value, icon, iconBg, iconColor, href }) {
     return (
         <Tag
             {...(href ? { href } : {})}
-            className={`flex flex-col gap-2.5 rounded-2xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-4 shadow-sm ${href ? 'transition-shadow hover:shadow-md hover:border-blue-200 dark:hover:border-accent-text' : ''}`}
+            className={`flex flex-col gap-2.5 rounded-lg border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-4 shadow-sm ${href ? 'transition-shadow hover:shadow-md hover:border-blue-200 dark:hover:border-accent-text' : ''}`}
         >
             <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold text-gray-400 dark:text-ink-3">{label}</span>
@@ -32,7 +32,7 @@ function MetricCard({ label, value, icon, iconBg, iconColor, href }) {
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={icon} /></svg>
                 </span>
             </div>
-            <div className="text-[28px] font-extrabold leading-none text-gray-900 dark:text-ink-1">{value}</div>
+            <div className="text-[28px] font-semibold leading-none text-gray-900 dark:text-ink-1">{value}</div>
         </Tag>
     );
 }
@@ -52,7 +52,7 @@ function PriorityDistribution({ rows = [], total = 0, highlight = '', period = '
     return (
         <div className="flex h-full flex-col gap-4">
             <div className="flex items-start justify-between">
-                <h2 className="text-[15px] font-bold text-gray-900 dark:text-ink-1">{st('inbox.priority_distribution', { period: st(`inbox.periods.${period}`) })}</h2>
+                <h2 className="text-[15px] font-semibold text-gray-900 dark:text-ink-1">{st('inbox.priority_distribution', { period: st(`inbox.periods.${period}`) })}</h2>
                 <span className="text-xs text-gray-400 dark:text-ink-3">Total {total} menunggu</span>
             </div>
             <div className="flex flex-col gap-3.5">
@@ -60,7 +60,7 @@ function PriorityDistribution({ rows = [], total = 0, highlight = '', period = '
                     <div key={r.priority}>
                         <div className="mb-1 flex items-center justify-between text-[13px]">
                             <span className="font-semibold text-gray-700 dark:text-ink-2">{r.priority}</span>
-                            <span className="font-bold text-gray-900 dark:text-ink-1">{r.pct}%</span>
+                            <span className="font-semibold text-gray-900 dark:text-ink-1">{r.pct}%</span>
                         </div>
                         <div className="h-1.5 w-full overflow-hidden rounded-full bg-gray-100 dark:bg-panel-3">
                             <div className="h-full rounded-full" style={{ width: `${r.pct}%`, backgroundColor: priorityColor(r.priority) }} />
@@ -78,7 +78,7 @@ function DecisionTrendChart({ data = [], period = 'month' }) {
         <div className="flex h-full flex-col gap-4">
             <div className="flex items-start justify-between">
                 <div>
-                    <h2 className="text-[15px] font-bold text-gray-900 dark:text-ink-1">{st('inbox.trend')}</h2>
+                    <h2 className="text-[15px] font-semibold text-gray-900 dark:text-ink-1">{st('inbox.trend')}</h2>
                     <p className="text-xs text-gray-400 dark:text-ink-3">{st('inbox.trend_sub', { period: st(`inbox.periods.${period}`) })}</p>
                 </div>
                 <div className="flex gap-3.5 text-[11px] font-medium text-gray-400 dark:text-ink-3">
@@ -149,7 +149,7 @@ export default function ApprovalInbox({ metrics, priorityDistribution = [], prio
     return (
         <div className="flex flex-col gap-7">
             <div>
-                <h1 className="text-2xl font-extrabold tracking-tight text-gray-900 dark:text-ink-1">{st('inbox.title')}</h1>
+                <h1 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-ink-1">{st('inbox.title')}</h1>
             </div>
 
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -186,27 +186,27 @@ export default function ApprovalInbox({ metrics, priorityDistribution = [], prio
                 menunggu tetap menunggu, berapa pun rentang yang dipilih.
                 Periode hanya menyaring blok ringkasan ini. */}
             <div className="flex flex-wrap items-center justify-between gap-3">
-                <h2 className="text-[15px] font-bold text-gray-900 dark:text-ink-1">
+                <h2 className="text-[15px] font-semibold text-gray-900 dark:text-ink-1">
                     {st('inbox.summary', { period: st(`inbox.periods.${period}`) })}
                 </h2>
                 <PeriodTabs value={period} onChange={setPeriod} labelPath="approver.inbox.periods" />
             </div>
 
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-                <div className="rounded-2xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
+                <div className="rounded-lg border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
                     <PriorityDistribution rows={current.priorityDistribution} total={current.priorityTotal} highlight={current.priorityHighlight} period={period} />
                 </div>
-                <div className="rounded-2xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
+                <div className="rounded-lg border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
                     <DecisionTrendChart data={current.decisionTrend} period={period} />
                 </div>
             </div>
 
-            <div className="rounded-2xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-sm">
+            <div className="rounded-lg border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-sm">
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 dark:border-edge p-5">
-                    <h2 className="text-[15px] font-bold text-gray-900 dark:text-ink-1">{st('inbox.pending')}</h2>
+                    <h2 className="text-[15px] font-semibold text-gray-900 dark:text-ink-1">{st('inbox.pending')}</h2>
                     <div className="flex flex-wrap items-end gap-3">
                         <label className="flex flex-col gap-1">
-                            <span className="text-[11px] font-semibold uppercase tracking-wide text-gray-400 dark:text-ink-3">{st('inbox.search')}</span>
+                            <span className="text-[11px] font-medium text-gray-400 dark:text-ink-3">{st('inbox.search')}</span>
                             <div className="flex items-center gap-2 rounded-md border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 px-3 py-2.5">
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="text-gray-400 dark:text-ink-3"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
                                 <input
@@ -219,7 +219,7 @@ export default function ApprovalInbox({ metrics, priorityDistribution = [], prio
                             </div>
                         </label>
                         <label className="flex flex-col gap-1">
-                            <span className="text-[11px] font-semibold uppercase tracking-wide text-gray-400 dark:text-ink-3">{st('inbox.category')}</span>
+                            <span className="text-[11px] font-medium text-gray-400 dark:text-ink-3">{st('inbox.category')}</span>
                             <SelectMenu
                                 value={category}
                                 onChange={setCategory}
@@ -232,7 +232,7 @@ export default function ApprovalInbox({ metrics, priorityDistribution = [], prio
                             />
                         </label>
                         <label className="flex flex-col gap-1">
-                            <span className="text-[11px] font-semibold uppercase tracking-wide text-gray-400 dark:text-ink-3">{st('inbox.priority')}</span>
+                            <span className="text-[11px] font-medium text-gray-400 dark:text-ink-3">{st('inbox.priority')}</span>
                             <SelectMenu
                                 value={priority}
                                 onChange={setPriority}
@@ -248,13 +248,13 @@ export default function ApprovalInbox({ metrics, priorityDistribution = [], prio
                 <div className="overflow-x-auto">
                     <table className="min-w-[900px] w-full text-sm">
                         <thead>
-                            <tr className="border-b border-gray-100 dark:border-edge bg-gray-50 dark:bg-panel-3 text-[11px] font-bold uppercase tracking-wide text-gray-400 dark:text-ink-3">
+                            <tr className="border-b border-gray-100 dark:border-edge bg-gray-50 dark:bg-panel-3 text-[11px] font-medium text-gray-400 dark:text-ink-3">
                                 {COLUMNS.map((col) => (
                                     <th key={col.key} className="px-4 py-3.5 text-left first:pl-6 last:pr-6">
                                         <button
                                             type="button"
                                             onClick={() => toggleSort(col.key)}
-                                            className="flex items-center gap-1 uppercase tracking-wide text-gray-400 dark:text-ink-3 hover:text-gray-700 dark:hover:text-ink-1"
+                                            className="flex items-center gap-1 text-gray-400 dark:text-ink-3 hover:text-gray-700 dark:hover:text-ink-1"
                                         >
                                             {col.label}
                                             <span aria-hidden="true" className={sortKey === col.key ? 'text-gray-600 dark:text-ink-2' : 'text-gray-300'}>
@@ -272,7 +272,7 @@ export default function ApprovalInbox({ metrics, priorityDistribution = [], prio
                                     onClick={() => (window.location.href = row.href)}
                                     className="cursor-pointer border-b border-gray-50 last:border-0 dark:border-transparent dark:even:bg-white/[0.03] hover:bg-blue-50/40 dark:hover:bg-panel-hover"
                                 >
-                                    <td className="px-4 py-4 pl-6 font-bold text-blue-600 dark:text-accent-text">{row.id}</td>
+                                    <td className="px-4 py-4 pl-6 font-semibold text-blue-600 dark:text-accent-text">{row.id}</td>
                                     <td className="px-4 py-4 text-gray-700 dark:text-ink-2">{row.layanan}</td>
                                     <td className="px-4 py-4 text-gray-700 dark:text-ink-2">{row.subCategory}</td>
                                     <td className="px-4 py-4">

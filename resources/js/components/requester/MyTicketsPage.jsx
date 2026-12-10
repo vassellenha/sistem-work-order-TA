@@ -66,13 +66,13 @@ function sortValue(row, key) {
 function DeleteConfirmModal({ count, label, deleting, onCancel, onConfirm }) {
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4" onClick={() => !deleting && onCancel()}>
-            <div className="liquid-glass-dense w-full max-w-md overflow-hidden rounded-2xl p-6 shadow-xl" onClick={(e) => e.stopPropagation()}>
+            <div className="liquid-glass-dense w-full max-w-md overflow-hidden rounded-lg p-6 shadow-md" onClick={(e) => e.stopPropagation()}>
                 <div className="flex items-start gap-3">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-50 dark:bg-bad-soft text-red-600 dark:text-bad-text">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 6h18 M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2 M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6 M10 11v6 M14 11v6" /></svg>
                     </span>
                     <div>
-                        <h2 className="text-[15px] font-bold text-gray-900 dark:text-ink-1">Hapus {count} tiket {label}?</h2>
+                        <h2 className="text-[15px] font-semibold text-gray-900 dark:text-ink-1">Hapus {count} tiket {label}?</h2>
                         <p className="mt-1 text-[13px] leading-relaxed text-gray-500 dark:text-ink-2">
                             Tiket yang dipilih akan dihapus permanen. Tindakan ini tidak bisa dibatalkan.
                         </p>
@@ -82,14 +82,14 @@ function DeleteConfirmModal({ count, label, deleting, onCancel, onConfirm }) {
                     <button
                         onClick={onCancel}
                         disabled={deleting}
-                        className="rounded-full border border-gray-200 dark:border-edge-strong px-4 py-2.5 text-[13px] font-bold text-gray-600 dark:text-ink-2 hover:bg-gray-50 dark:hover:bg-panel-hover disabled:cursor-not-allowed disabled:opacity-50"
+                        className="rounded-full border border-gray-200 dark:border-edge-strong px-4 py-2.5 text-[13px] font-semibold text-gray-600 dark:text-ink-2 hover:bg-gray-50 dark:hover:bg-panel-hover disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         Tidak
                     </button>
                     <button
                         onClick={onConfirm}
                         disabled={deleting}
-                        className="rounded-full bg-red-600 px-4 py-2.5 text-[13px] font-bold text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="rounded-full bg-red-600 px-4 py-2.5 text-[13px] font-semibold text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         {deleting ? 'Menghapus…' : 'Ya, Hapus'}
                     </button>
@@ -279,7 +279,7 @@ export default function MyTicketsPage({ tickets: initialTickets = [], catalogUrl
         <div className="flex flex-col gap-7">
             <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl font-extrabold tracking-tight text-gray-900 dark:text-ink-1">{trans('requester.my_tickets')}</h1>
+                    <h1 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-ink-1">{trans('requester.my_tickets')}</h1>
                     <p className="mt-1 text-[13px] text-gray-400 dark:text-ink-3">{trans('requester.subtitle')}</p>
                 </div>
                 <NewTicketModal catalogUrl={catalogUrl} verificatorsUrl={verificatorsUrl} submitUrl={submitUrl} />
@@ -293,7 +293,7 @@ export default function MyTicketsPage({ tickets: initialTickets = [], catalogUrl
                 >
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0"><path d="M9 14 4 9l5-5" /><path d="M20 20v-7a4 4 0 0 0-4-4H4" /></svg>
                     <span>
-                        <span className="font-bold">{trans('requester.returned_banner', { count: returnedCount })}</span>{' '}
+                        <span className="font-semibold">{trans('requester.returned_banner', { count: returnedCount })}</span>{' '}
                         Buka tiketnya, baca catatan Support, lalu tekan “Edit &amp; Resubmit” untuk mengirim ulang.
                     </span>
                 </button>
@@ -304,7 +304,7 @@ export default function MyTicketsPage({ tickets: initialTickets = [], catalogUrl
                     <span className="font-semibold text-blue-800 dark:text-accent-text">
                         Menampilkan tiket dari kartu dashboard{incomingFilter.label ? `: ${incomingFilter.label}` : ''}
                     </span>
-                    <button type="button" onClick={clearIncomingFilter} className="font-bold text-blue-700 dark:text-accent-text hover:underline">
+                    <button type="button" onClick={clearIncomingFilter} className="font-semibold text-blue-700 dark:text-accent-text hover:underline">
                         Tampilkan semua
                     </button>
                 </div>
@@ -361,7 +361,7 @@ export default function MyTicketsPage({ tickets: initialTickets = [], catalogUrl
                         type="button"
                         onClick={() => setShowDeleteConfirm(true)}
                         disabled={deleting}
-                        className="rounded-lg bg-red-600 px-4 py-2 text-[13px] font-bold text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="rounded-lg bg-red-600 px-4 py-2 text-[13px] font-semibold text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         {deleting ? 'Menghapus…' : 'Hapus Terpilih'}
                     </button>
@@ -384,11 +384,11 @@ export default function MyTicketsPage({ tickets: initialTickets = [], catalogUrl
                 />
             )}
 
-            <div className="overflow-hidden rounded-2xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-sm">
+            <div className="overflow-hidden rounded-lg border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-sm">
                 <div className="overflow-x-auto">
                     <table className="min-w-[860px] w-full text-sm">
                         <thead>
-                            <tr className="border-b border-gray-100 dark:border-edge bg-gray-50 dark:bg-panel-3 text-[11px] font-bold uppercase tracking-wide text-gray-400 dark:text-ink-3">
+                            <tr className="border-b border-gray-100 dark:border-edge bg-gray-50 dark:bg-panel-3 text-[11px] font-medium text-gray-400 dark:text-ink-3">
                                 {bulkDeletable && (
                                     <th className="w-10 px-4 py-3.5 pl-6">
                                         <input
@@ -404,7 +404,7 @@ export default function MyTicketsPage({ tickets: initialTickets = [], catalogUrl
                                         <button
                                             type="button"
                                             onClick={() => toggleSort(col.key)}
-                                            className="flex items-center gap-1 uppercase tracking-wide text-gray-400 dark:text-ink-3 hover:text-gray-700 dark:hover:text-ink-1"
+                                            className="flex items-center gap-1 text-gray-400 dark:text-ink-3 hover:text-gray-700 dark:hover:text-ink-1"
                                         >
                                             {trans(col.labelKey)}
                                             <span aria-hidden="true" className={sortKey === col.key ? 'text-gray-600 dark:text-ink-2' : 'text-gray-300'}>
@@ -432,7 +432,7 @@ export default function MyTicketsPage({ tickets: initialTickets = [], catalogUrl
                                             />
                                         </td>
                                     )}
-                                    <td className={`px-4 py-4 font-bold text-blue-600 dark:text-accent-text ${bulkDeletable ? '' : 'pl-6'}`}>{row.id}</td>
+                                    <td className={`px-4 py-4 font-semibold text-blue-600 dark:text-accent-text ${bulkDeletable ? '' : 'pl-6'}`}>{row.id}</td>
                                     <td className="px-4 py-4">
                                         <p className="max-w-[240px] truncate font-semibold text-gray-900 dark:text-ink-1">{row.title}</p>
                                         <p className="mt-0.5 text-xs text-gray-400 dark:text-ink-3">{row.app}</p>

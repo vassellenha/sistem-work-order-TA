@@ -20,7 +20,7 @@ export default function Modal({ children, onClose, maxWidth = 'max-w-lg', varian
     return (
         <div className="enter-fade fixed inset-0 z-50 flex items-center justify-center bg-gray-900/45 p-4" onClick={onClose}>
             <div
-                className={`enter-pop ${glassClass} flex max-h-[90vh] w-full ${maxWidth} flex-col overflow-hidden rounded-2xl shadow-xl`}
+                className={`enter-pop ${glassClass} flex max-h-[90vh] w-full ${maxWidth} flex-col overflow-hidden rounded-lg shadow-md`}
                 onClick={(e) => e.stopPropagation()}
             >
                 {children}
@@ -33,7 +33,7 @@ export function ModalHeader({ title, subtitle, onClose }) {
     return (
         <div className="flex items-start justify-between border-b border-gray-100 dark:border-edge px-6 py-4">
             <div>
-                <h2 className="text-lg font-bold text-gray-900 dark:text-ink-1">{title}</h2>
+                <h2 className="text-lg font-semibold text-gray-900 dark:text-ink-1">{title}</h2>
                 {subtitle && <p className="mt-0.5 text-sm text-gray-500 dark:text-ink-2">{subtitle}</p>}
             </div>
             <button onClick={onClose} className="rounded-lg p-1.5 text-gray-400 dark:text-ink-3 hover:bg-gray-100 dark:hover:bg-panel-hover hover:text-gray-600" aria-label={trans('common.close')}>

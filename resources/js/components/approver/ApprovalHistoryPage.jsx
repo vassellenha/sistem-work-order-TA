@@ -154,7 +154,7 @@ export default function ApprovalHistoryPage({ counts = {}, rows = [] }) {
     return (
         <div className="flex flex-col gap-7">
             <div>
-                <h1 className="text-2xl font-extrabold tracking-tight text-gray-900 dark:text-ink-1">{st('history.title')}</h1>
+                <h1 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-ink-1">{st('history.title')}</h1>
                 <p className="mt-1 text-[13px] text-gray-400 dark:text-ink-3">{rows.length} tiket dipantau setahun terakhir — status penanganan diperbarui otomatis dari Support IT.</p>
             </div>
 
@@ -163,7 +163,7 @@ export default function ApprovalHistoryPage({ counts = {}, rows = [] }) {
                     <button
                         key={c.key}
                         onClick={() => selectStatus(c.key)}
-                        className={`flex flex-col gap-2.5 rounded-2xl border bg-white dark:bg-panel-2 p-4 text-left shadow-sm transition ${!incomingFilter?.decision && activeStatus === c.key ? 'border-blue-500 ring-2 ring-blue-100' : 'border-gray-200 dark:border-edge-strong hover:border-gray-300'}`}
+                        className={`flex flex-col gap-2.5 rounded-lg border bg-white dark:bg-panel-2 p-4 text-left shadow-sm transition ${!incomingFilter?.decision && activeStatus === c.key ? 'border-blue-500 ring-2 ring-blue-100' : 'border-gray-200 dark:border-edge-strong hover:border-gray-300'}`}
                     >
                         <div className="flex items-center justify-between">
                             <span className="text-xs font-semibold text-gray-400 dark:text-ink-3">{st(c.labelKey.replace('approver.', ''))}</span>
@@ -171,7 +171,7 @@ export default function ApprovalHistoryPage({ counts = {}, rows = [] }) {
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={c.icon} /></svg>
                             </span>
                         </div>
-                        <div className="text-[28px] font-extrabold leading-none text-gray-900 dark:text-ink-1">{counts[c.key] ?? 0}</div>
+                        <div className="text-[28px] font-semibold leading-none text-gray-900 dark:text-ink-1">{counts[c.key] ?? 0}</div>
                     </button>
                 ))}
             </div>
@@ -181,7 +181,7 @@ export default function ApprovalHistoryPage({ counts = {}, rows = [] }) {
                     <span className="font-semibold text-blue-800 dark:text-accent-text">
                         Menampilkan tiket dari kartu dashboard{incomingFilter.label ? `: ${incomingFilter.label}` : ''}
                     </span>
-                    <button type="button" onClick={clearIncomingFilter} className="font-bold text-blue-700 dark:text-accent-text hover:underline">
+                    <button type="button" onClick={clearIncomingFilter} className="font-semibold text-blue-700 dark:text-accent-text hover:underline">
                         Tampilkan semua
                     </button>
                 </div>
@@ -228,17 +228,17 @@ export default function ApprovalHistoryPage({ counts = {}, rows = [] }) {
                 </div>
             </div>
 
-            <div className="rounded-2xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-sm">
+            <div className="rounded-lg border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-sm">
                 <div className="overflow-x-auto">
                     <table className="min-w-[920px] w-full text-sm">
                         <thead>
-                            <tr className="border-b border-gray-100 dark:border-edge bg-gray-50 dark:bg-panel-3 text-[11px] font-bold uppercase tracking-wide text-gray-400 dark:text-ink-3">
+                            <tr className="border-b border-gray-100 dark:border-edge bg-gray-50 dark:bg-panel-3 text-[11px] font-medium text-gray-400 dark:text-ink-3">
                                 {COLUMNS.map((col) => (
                                     <th key={col.key} className="px-4 py-3.5 text-left first:pl-6 last:pr-6">
                                         <button
                                             type="button"
                                             onClick={() => toggleSort(col.key)}
-                                            className="flex items-center gap-1 uppercase tracking-wide text-gray-400 dark:text-ink-3 hover:text-gray-700 dark:hover:text-ink-1"
+                                            className="flex items-center gap-1 text-gray-400 dark:text-ink-3 hover:text-gray-700 dark:hover:text-ink-1"
                                         >
                                             {st(col.labelKey.replace('approver.', ''))}
                                             <span aria-hidden="true" className={sortKey === col.key ? 'text-gray-600 dark:text-ink-2' : 'text-gray-300'}>
@@ -257,7 +257,7 @@ export default function ApprovalHistoryPage({ counts = {}, rows = [] }) {
                                     className="cursor-pointer border-b border-gray-50 last:border-0 dark:border-transparent dark:even:bg-white/[0.03] hover:bg-blue-50/40 dark:hover:bg-panel-hover"
                                 >
                                     <td className="px-4 py-4 pl-6">
-                                        <p className="font-bold text-blue-600 dark:text-accent-text">{row.id}</p>
+                                        <p className="font-semibold text-blue-600 dark:text-accent-text">{row.id}</p>
                                         <p className="max-w-[200px] truncate text-xs text-gray-400 dark:text-ink-3">{row.title}</p>
                                     </td>
                                     <td className="px-4 py-4 text-gray-700 dark:text-ink-2">{row.service}</td>

@@ -137,7 +137,7 @@ export default function SelectMenu({ value, onChange, options, searchable = fals
                             right: Math.max(8, window.innerWidth - rect.right),
                             width: Math.max(rect.width, 180),
                         }}
-                        className="z-50 flex flex-col overflow-hidden rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-lg"
+                        className="z-50 flex flex-col overflow-hidden rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-md"
                     >
                         {searchable && (
                             <div className="shrink-0 border-b border-gray-100 dark:border-edge p-2">

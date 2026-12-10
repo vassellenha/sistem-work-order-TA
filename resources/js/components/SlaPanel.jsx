@@ -39,7 +39,7 @@ export default function SlaPanel({ sla, rating, ratingSpeed = null, ratingQualit
         <div>
             <div className="mb-3 flex items-center justify-between gap-3">
                 <span className="text-[13px] text-gray-500 dark:text-ink-2">Penyelesaian</span>
-                <span className="text-right text-[13px] font-bold" style={{ color: SLA_COLOR[sla.kind] ?? SLA_COLOR.none }}>
+                <span className="text-right text-[13px] font-semibold" style={{ color: SLA_COLOR[sla.kind] ?? SLA_COLOR.none }}>
                     {sla.label}
                 </span>
             </div>
@@ -68,7 +68,7 @@ export default function SlaPanel({ sla, rating, ratingSpeed = null, ratingQualit
                     <span className="text-[13px] text-gray-500 dark:text-ink-2">
                         Respons
                     </span>
-                    <span className={`text-right text-[13px] font-bold ${RESPONSE_TONE[response.kind] ?? RESPONSE_TONE.none}`}>
+                    <span className={`text-right text-[13px] font-semibold ${RESPONSE_TONE[response.kind] ?? RESPONSE_TONE.none}`}>
                         {response.label ?? '—'}
                     </span>
                 </div>

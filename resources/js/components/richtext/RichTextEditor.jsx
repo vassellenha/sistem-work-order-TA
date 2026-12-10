@@ -158,7 +158,7 @@ export default function RichTextEditor({ value, onChange, onFiles, placeholder =
                         aria-label="Alamat tautan"
                         className="min-w-0 flex-1 rounded-md border border-gray-300 bg-white px-2.5 py-1.5 text-[12px] text-gray-900 outline-none focus:border-blue-500 dark:border-edge-strong dark:bg-panel-2 dark:text-ink-1"
                     />
-                    <button type="submit" className="rounded-md bg-blue-600 px-3 py-1.5 text-[12px] font-bold text-white hover:bg-blue-700 dark:bg-blue-500">Terapkan</button>
+                    <button type="submit" className="rounded-md bg-blue-600 px-3 py-1.5 text-[12px] font-semibold text-white hover:bg-blue-700 dark:bg-blue-500">Terapkan</button>
                     {editor.isActive('link') && (
                         <button type="button" onClick={removeLink} className="rounded-md px-2 py-1.5 text-[12px] font-semibold text-red-600 hover:bg-red-50 dark:text-bad-text dark:hover:bg-bad-soft">Hapus tautan</button>
                     )}
@@ -169,7 +169,7 @@ export default function RichTextEditor({ value, onChange, onFiles, placeholder =
                 <EditorContent editor={editor} />
             </div>
             {fileDragOver && (
-                <div className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-xl border-2 border-dashed border-blue-500 bg-blue-50/90 text-[13px] font-bold text-blue-700 dark:bg-accent-soft/90 dark:text-blue-300">
+                <div className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-xl border-2 border-dashed border-blue-500 bg-blue-50/90 text-[13px] font-semibold text-blue-700 dark:bg-accent-soft/90 dark:text-blue-300">
                     Lepaskan untuk melampirkan berkas
                 </div>
             )}

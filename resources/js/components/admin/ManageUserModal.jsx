@@ -123,7 +123,7 @@ export default function ManageUserModal({ user, roles, onClose, onSave }) {
                             <Detail label={trans('admin.user_form.last_login')} value={user.last_login} />
                         </div>
                         <div className="mt-4 rounded-lg bg-gray-50 dark:bg-panel-3 p-4">
-                            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-ink-3">{trans('admin.user_form.active_roles')}</p>
+                            <p className="mb-2 text-xs font-medium text-gray-400 dark:text-ink-3">{trans('admin.user_form.active_roles')}</p>
                             <div className="flex flex-wrap gap-2">
                                 {user.roles.map((r) => (
                                     <span key={r} className="rounded-full bg-blue-100 dark:bg-accent-soft px-3 py-1 text-xs font-semibold text-blue-700 dark:text-accent-text">{r}</span>
@@ -210,7 +210,7 @@ function dash(value) {
 function Detail({ label, value, span, hint }) {
     return (
         <div className={`rounded-lg bg-gray-50 dark:bg-panel-3 p-3 ${span ? 'col-span-2' : ''}`}>
-            <p className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-ink-3">{label}</p>
+            <p className="text-xs font-medium text-gray-400 dark:text-ink-3">{label}</p>
             <p className="mt-1 text-sm font-medium text-gray-900 dark:text-ink-1">{value}</p>
             {hint && <p className="mt-0.5 text-xs text-gray-400 dark:text-ink-3">{hint}</p>}
         </div>

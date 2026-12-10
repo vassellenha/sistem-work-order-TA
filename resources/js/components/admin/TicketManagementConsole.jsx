@@ -127,7 +127,7 @@ export default function TicketManagementConsole({ tickets: initialTickets, stats
         <div>
             <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div>
-                    <h1 className="text-3xl font-extrabold text-gray-900 dark:text-ink-1">{trans('admin.tickets.title')}</h1>
+                    <h1 className="text-3xl font-semibold text-gray-900 dark:text-ink-1">{trans('admin.tickets.title')}</h1>
                     <p className="mt-1 text-sm text-gray-500 dark:text-ink-2">{trans('admin.tickets.subtitle')}</p>
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
@@ -186,7 +186,7 @@ export default function TicketManagementConsole({ tickets: initialTickets, stats
                 <div className="overflow-x-auto">
                     <table className="min-w-full divide-y divide-gray-100 dark:divide-transparent text-sm">
                         <thead>
-                            <tr className="bg-gray-50 dark:bg-panel-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-ink-3">
+                            <tr className="bg-gray-50 dark:bg-panel-3 text-left text-xs font-medium text-gray-400 dark:text-ink-3">
                                 <th className="px-5 py-3">{trans('admin.tickets.col_id')}</th>
                                 <th className="px-5 py-3">{trans('admin.tickets.col_service')}</th>
                                 <th className="px-5 py-3">{trans('admin.tickets.col_requester')}</th>
@@ -251,7 +251,7 @@ export default function TicketManagementConsole({ tickets: initialTickets, stats
                     anchorEl={menu.anchorEl}
                     onClose={() => setMenu(null)}
                     width={176}
-                    className="z-50 overflow-hidden rounded-lg border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 text-left shadow-lg"
+                    className="z-50 overflow-hidden rounded-lg border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 text-left shadow-md"
                 >
                     <button
                         onClick={() => { setDetailTicket(menu.ticket); setMenu(null); }}
@@ -329,7 +329,7 @@ function Stat({ icon, value, label, bg, color }) {
     return (
         <div className="rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
             <span className={`flex h-9 w-9 items-center justify-center rounded-lg ${bg} ${color}`}>{icon}</span>
-            <p className="mt-3 text-2xl font-bold text-gray-900 dark:text-ink-1">{value}</p>
+            <p className="mt-3 text-2xl font-semibold text-gray-900 dark:text-ink-1">{value}</p>
             <p className="text-xs font-medium text-gray-400 dark:text-ink-3">{label}</p>
         </div>
     );
@@ -339,17 +339,17 @@ function TicketDetailModal({ ticket: t, onClose, busy, onToggle }) {
     useLockBodyScroll();
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4" onClick={onClose}>
-            <div className="liquid-glass-dense flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl shadow-xl" onClick={(e) => e.stopPropagation()}>
+            <div className="liquid-glass-dense flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-lg shadow-md" onClick={(e) => e.stopPropagation()}>
                 <div className="flex items-start justify-between border-b border-gray-100 dark:border-edge px-6 py-4">
                     <div>
-                        <h2 className="text-lg font-bold text-gray-900 dark:text-ink-1">{t.ticketNo}</h2>
+                        <h2 className="text-lg font-semibold text-gray-900 dark:text-ink-1">{t.ticketNo}</h2>
                         <p className="mt-0.5 text-sm text-gray-500 dark:text-ink-2">{[t.service, t.subcategory, t.subject].filter(Boolean).join(' • ')}</p>
                     </div>
                     <button onClick={onClose} className="rounded-full p-1.5 text-gray-400 dark:text-ink-3 hover:bg-gray-100 dark:hover:bg-panel-hover hover:text-gray-600">✕</button>
                 </div>
 
                 <div className="overflow-y-auto px-6 py-5">
-                    <h3 className="mb-3 text-sm font-bold text-gray-900 dark:text-ink-1">{trans('admin.tickets.ticket_info')}</h3>
+                    <h3 className="mb-3 text-sm font-semibold text-gray-900 dark:text-ink-1">{trans('admin.tickets.ticket_info')}</h3>
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <Detail label={trans('admin.tickets.col_id')} value={t.ticketNo} />
@@ -382,13 +382,13 @@ function TicketDetailModal({ ticket: t, onClose, busy, onToggle }) {
                             />
                         </div>
                         <div className="rounded-lg bg-gray-50 dark:bg-panel-3 p-4">
-                            <p className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-ink-3">{trans('admin.tickets.ticket_status')}</p>
+                            <p className="text-xs font-medium text-gray-400 dark:text-ink-3">{trans('admin.tickets.ticket_status')}</p>
                             <div className="mt-2"><StatusBadge status={t.status} /></div>
                             <p className="mt-2 text-xs text-gray-500 dark:text-ink-2">
                                 {trans('admin.tickets.pic_note')}
                             </p>
 
-                            <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-ink-3">{trans('admin.tickets.timeline')}</p>
+                            <p className="mt-4 text-xs font-medium text-gray-400 dark:text-ink-3">{trans('admin.tickets.timeline')}</p>
                             <div className="mt-2"><TicketFlow flow={t.flow} /></div>
                             <div className="mt-4 border-t border-gray-100 dark:border-edge pt-4" />
                             <ol className="mt-2 flex flex-col">
@@ -409,7 +409,7 @@ function TicketDetailModal({ ticket: t, onClose, busy, onToggle }) {
                         </div>
                     </div>
 
-                    <h3 className="mb-3 mt-6 text-sm font-bold text-gray-900 dark:text-ink-1">{trans('admin.tickets.requester_info')}</h3>
+                    <h3 className="mb-3 mt-6 text-sm font-semibold text-gray-900 dark:text-ink-1">{trans('admin.tickets.requester_info')}</h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <Detail label={trans('admin.tickets.name')} value={t.requester?.name ?? '—'} />
                         <Detail label={trans('admin.tickets.nik')} value={t.requester?.nik ?? '—'} />
@@ -418,12 +418,12 @@ function TicketDetailModal({ ticket: t, onClose, busy, onToggle }) {
                         <Detail label={trans('admin.tickets.unit')} value={t.requester?.unit ?? '—'} span />
                     </div>
 
-                    <h3 className="mb-2 mt-6 text-sm font-bold text-gray-900 dark:text-ink-1">{trans('admin.tickets.description')}</h3>
+                    <h3 className="mb-2 mt-6 text-sm font-semibold text-gray-900 dark:text-ink-1">{trans('admin.tickets.description')}</h3>
                     <div className="rounded-lg bg-gray-50 dark:bg-panel-3 p-3 text-sm text-gray-700 dark:text-ink-2">{t.description ? <RichTextView html={t.description} /> : '—'}</div>
 
                     {(t.attachments ?? []).length > 0 && (
                         <>
-                            <h3 className="mb-2 mt-6 text-sm font-bold text-gray-900 dark:text-ink-1">{trans('admin.tickets.attachments')}</h3>
+                            <h3 className="mb-2 mt-6 text-sm font-semibold text-gray-900 dark:text-ink-1">{trans('admin.tickets.attachments')}</h3>
                             <div className="flex flex-col gap-2">
                                 {t.attachments.map((a) => (a.missing ? (
                                     <p key={a.id} className="rounded-lg border border-gray-200 dark:border-edge-strong p-3 text-sm text-gray-400 dark:text-ink-3">
@@ -444,10 +444,10 @@ function TicketDetailModal({ ticket: t, onClose, busy, onToggle }) {
                         </>
                     )}
 
-                    <h3 className="mb-2 mt-6 text-sm font-bold text-gray-900 dark:text-ink-1">{trans('admin.tickets.approval_info')}</h3>
+                    <h3 className="mb-2 mt-6 text-sm font-semibold text-gray-900 dark:text-ink-1">{trans('admin.tickets.approval_info')}</h3>
                     <p className="rounded-lg bg-gray-50 dark:bg-panel-3 p-3 text-sm text-gray-700 dark:text-ink-2">{t.approvalInfo}</p>
 
-                    <h3 className="mb-3 mt-6 text-sm font-bold text-gray-900 dark:text-ink-1">{trans('admin.tickets.handling')}</h3>
+                    <h3 className="mb-3 mt-6 text-sm font-semibold text-gray-900 dark:text-ink-1">{trans('admin.tickets.handling')}</h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <Detail label={trans('admin.tickets.main_pic')} value={t.pic ?? trans('admin.tickets.unassigned')} />
                         <Detail label={trans('admin.common.status')} value={<StatusBadge status={t.status} />} />
@@ -465,7 +465,7 @@ function TicketDetailModal({ ticket: t, onClose, busy, onToggle }) {
 function Detail({ label, value, span }) {
     return (
         <div className={`rounded-lg bg-gray-50 dark:bg-panel-3 p-3 ${span ? 'col-span-2' : ''}`}>
-            <p className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-ink-3">{label}</p>
+            <p className="text-xs font-medium text-gray-400 dark:text-ink-3">{label}</p>
             <p className="mt-1 text-sm font-medium text-gray-900 dark:text-ink-1">{value}</p>
         </div>
     );

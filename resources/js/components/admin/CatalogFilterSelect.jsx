@@ -64,7 +64,7 @@ export function SearchableSelect({ value, onChange, label, options, searchPlaceh
             </button>
 
             {open && (
-                <div className="absolute left-0 top-[calc(100%+4px)] z-30 w-64 overflow-hidden rounded-lg border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-lg">
+                <div className="absolute left-0 top-[calc(100%+4px)] z-30 w-64 overflow-hidden rounded-lg border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-md">
                     <div className="border-b border-gray-100 dark:border-edge p-2">
                         <input
                             autoFocus

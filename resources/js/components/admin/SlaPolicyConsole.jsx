@@ -72,7 +72,7 @@ export default function SlaPolicyConsole({ policies: initialPolicies, ticketSlaB
         <div>
             <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div>
-                    <h1 className="text-3xl font-extrabold text-gray-900 dark:text-ink-1">{trans('admin.sla.title')}</h1>
+                    <h1 className="text-3xl font-semibold text-gray-900 dark:text-ink-1">{trans('admin.sla.title')}</h1>
                     <p className="mt-1 text-sm text-gray-500 dark:text-ink-2">{trans('admin.sla.subtitle')}</p>
                 </div>
                 <button onClick={() => setModal('add')} className="shrink-0 rounded-lg bg-blue-700 dark:bg-blue-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-800 dark:hover:bg-blue-400">
@@ -93,7 +93,7 @@ export default function SlaPolicyConsole({ policies: initialPolicies, ticketSlaB
                 <div className="overflow-x-auto">
                     <table className="min-w-full divide-y divide-gray-100 dark:divide-transparent text-sm">
                         <thead>
-                            <tr className="bg-gray-50 dark:bg-panel-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-ink-3">
+                            <tr className="bg-gray-50 dark:bg-panel-3 text-left text-xs font-medium text-gray-400 dark:text-ink-3">
                                 <th className="px-5 py-3">{trans('admin.sla.col_name')}</th>
                                 <th className="px-5 py-3">{trans('admin.sla.col_priority')}</th>
                                 <th className="px-5 py-3">{trans('admin.sla.col_response')}</th>
@@ -136,7 +136,7 @@ export default function SlaPolicyConsole({ policies: initialPolicies, ticketSlaB
                     anchorEl={menu.anchorEl}
                     onClose={() => setMenu(null)}
                     width={160}
-                    className="z-50 overflow-hidden rounded-lg border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 text-left shadow-lg"
+                    className="z-50 overflow-hidden rounded-lg border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 text-left shadow-md"
                 >
                     <button onClick={() => { setModal({ type: 'detail', policy: menu.policy }); setMenu(null); }} className="flex w-full items-center gap-2 px-4 py-2.5 text-left text-sm text-gray-700 dark:text-ink-2 hover:bg-gray-50 dark:hover:bg-panel-hover dark:even:bg-white/[0.03]">
                         <SearchIcon /> Lihat Detail
@@ -217,7 +217,7 @@ function Stat({ label, value, bg, color }) {
             <span className={`flex h-9 w-9 items-center justify-center rounded-lg ${bg} ${color}`}>
                 <span className="h-2.5 w-2.5 rounded-full bg-current" />
             </span>
-            <p className="mt-3 text-2xl font-bold text-gray-900 dark:text-ink-1">{value}</p>
+            <p className="mt-3 text-2xl font-semibold text-gray-900 dark:text-ink-1">{value}</p>
             <p className="text-xs font-medium text-gray-400 dark:text-ink-3">{label}</p>
         </div>
     );
@@ -228,10 +228,10 @@ function PolicyDetailModal({ policy, onClose }) {
     useLockBodyScroll();
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4" onClick={onClose}>
-            <div className="liquid-glass-dense w-full max-w-md overflow-hidden rounded-2xl shadow-xl" onClick={(e) => e.stopPropagation()}>
+            <div className="liquid-glass-dense w-full max-w-md overflow-hidden rounded-lg shadow-md" onClick={(e) => e.stopPropagation()}>
                 <div className="flex items-start justify-between border-b border-gray-100 dark:border-edge px-6 py-4">
                     <div>
-                        <h2 className="text-lg font-bold text-gray-900 dark:text-ink-1">{trans('admin.sla.detail_title')}</h2>
+                        <h2 className="text-lg font-semibold text-gray-900 dark:text-ink-1">{trans('admin.sla.detail_title')}</h2>
                         <p className="mt-0.5 text-sm text-gray-500 dark:text-ink-2">{policy.policy_name}</p>
                     </div>
                     <button onClick={onClose} className="rounded-full p-1.5 text-gray-400 dark:text-ink-3 hover:bg-gray-100 dark:hover:bg-panel-hover hover:text-gray-600">✕</button>
@@ -254,7 +254,7 @@ function PolicyDetailModal({ policy, onClose }) {
 function Detail({ label, value }) {
     return (
         <div className="rounded-lg bg-gray-50 dark:bg-panel-3 p-3">
-            <p className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-ink-3">{label}</p>
+            <p className="text-xs font-medium text-gray-400 dark:text-ink-3">{label}</p>
             <p className="mt-1 text-sm font-medium text-gray-900 dark:text-ink-1">{value}</p>
         </div>
     );

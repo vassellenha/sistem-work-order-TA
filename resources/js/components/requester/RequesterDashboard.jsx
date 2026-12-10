@@ -19,7 +19,7 @@ function StatCard({ label, value, hint, hintClass = 'text-gray-400 dark:text-ink
     return (
         <Tag
             {...(href ? { href } : {})}
-            className={`flex flex-col gap-2.5 rounded-2xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-4 shadow-sm ${href ? 'transition-shadow hover:shadow-md hover:border-blue-200 dark:hover:border-accent-text' : ''}`}
+            className={`flex flex-col gap-2.5 rounded-lg border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-4 shadow-sm ${href ? 'transition-shadow hover:shadow-md hover:border-blue-200 dark:hover:border-accent-text' : ''}`}
         >
             <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold text-gray-400 dark:text-ink-3">{label}</span>
@@ -27,7 +27,7 @@ function StatCard({ label, value, hint, hintClass = 'text-gray-400 dark:text-ink
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={path} /></svg>
                 </span>
             </div>
-            <div className="text-[32px] font-extrabold leading-none text-gray-900 dark:text-ink-1">{value}</div>
+            <div className="text-[32px] font-semibold leading-none text-gray-900 dark:text-ink-1">{value}</div>
             {hint && <div className={`text-[11px] ${hintClass}`}>{hint}</div>}
         </Tag>
     );
@@ -56,7 +56,7 @@ export default function RequesterDashboard({ user = {}, stats, chart = [], perio
         <div className="flex flex-col gap-7">
             <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl font-extrabold tracking-tight text-gray-900 dark:text-ink-1">{trans('requester.dashboard.greeting', { name: firstName })}</h1>
+                    <h1 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-ink-1">{trans('requester.dashboard.greeting', { name: firstName })}</h1>
                     <p className="mt-1 text-[13px] text-gray-400 dark:text-ink-3">{trans('requester.dashboard.subtitle', { date: today })}</p>
                 </div>
                 <NewTicketModal catalogUrl={catalogUrl} verificatorsUrl={verificatorsUrl} submitUrl={submitUrl} />
@@ -107,17 +107,17 @@ export default function RequesterDashboard({ user = {}, stats, chart = [], perio
                 "Minggu" sedang dipilih akan membuat angka di layar berbeda
                 dengan kenyataan antrean. Periode hanya menyaring ringkasan. */}
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-                <h2 className="text-[15px] font-bold text-gray-900 dark:text-ink-1">
+                <h2 className="text-[15px] font-semibold text-gray-900 dark:text-ink-1">
                     {trans('requester.dashboard.summary', { period: trans(`requester.dashboard.periods.${period}`) })}
                 </h2>
                 <PeriodTabs value={period} onChange={setPeriod} labelPath="requester.dashboard.periods" />
             </div>
 
             <div className="mt-3 grid grid-cols-1 gap-5 lg:grid-cols-[1.6fr_1fr]">
-                <div className="rounded-2xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
+                <div className="rounded-lg border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
                     <CreatedVsResolvedChart data={current.chart} granularity={period} />
                 </div>
-                <div className="rounded-2xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
+                <div className="rounded-lg border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
                     <SlaDistributionDonut donut={current.slaDonut} />
                 </div>
             </div>

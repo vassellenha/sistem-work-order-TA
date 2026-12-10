@@ -219,7 +219,7 @@ export default function UserManagementConsole({ users: initialUsers, usersMeta, 
         <div>
             <div className="mb-4 flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
                 <div>
-                    <h1 className="text-3xl font-extrabold text-gray-900 dark:text-ink-1">{trans('admin.users.title')}</h1>
+                    <h1 className="text-3xl font-semibold text-gray-900 dark:text-ink-1">{trans('admin.users.title')}</h1>
                     <p className="mt-1 text-sm text-gray-500 dark:text-ink-2">{trans('admin.users.subtitle')}</p>
                 </div>
                 {/* Di bawah xl, toolbar turun jadi barisnya sendiri di bawah judul.
@@ -392,7 +392,7 @@ export default function UserManagementConsole({ users: initialUsers, usersMeta, 
                 <div className="overflow-x-auto">
                     <table className="min-w-full divide-y divide-gray-100 dark:divide-transparent text-sm">
                         <thead>
-                            <tr className="text-left text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-ink-3">
+                            <tr className="text-left text-xs font-medium text-gray-400 dark:text-ink-3">
                                 <th className="px-4 py-3">{trans('admin.users.col_name')}</th>
                                 <th className="px-4 py-3">{trans('admin.users.col_nip')}</th>
                                 <th className="px-4 py-3">{trans('admin.users.col_contact')}</th>
@@ -418,14 +418,14 @@ export default function UserManagementConsole({ users: initialUsers, usersMeta, 
                                         {u.from_directory ? (
                                             <span
                                                 title={`Dari direktori pegawai ADHI · disinkronkan ${u.synced_at}`}
-                                                className="ml-2 rounded px-1.5 py-0.5 align-middle text-[10px] font-semibold uppercase tracking-wide text-emerald-700 ring-1 ring-emerald-200 dark:text-emerald-300 dark:ring-emerald-500/40"
+                                                className="ml-2 rounded px-1.5 py-0.5 align-middle text-[10px] font-medium text-emerald-700 ring-1 ring-emerald-200 dark:text-emerald-300 dark:ring-emerald-500/40"
                                             >
                                                 Direktori
                                             </span>
                                         ) : (
                                             <span
                                                 title="Tidak ada di direktori pegawai — akun lokal, data seed, atau dibuat manual oleh Admin"
-                                                className="ml-2 rounded px-1.5 py-0.5 align-middle text-[10px] font-semibold uppercase tracking-wide text-amber-700 ring-1 ring-amber-200 dark:text-amber-300 dark:ring-amber-500/40"
+                                                className="ml-2 rounded px-1.5 py-0.5 align-middle text-[10px] font-medium text-amber-700 ring-1 ring-amber-200 dark:text-amber-300 dark:ring-amber-500/40"
                                             >
                                                 Lokal
                                             </span>
@@ -595,7 +595,7 @@ function Stat({ label, value, color, bg }) {
             <span className={`flex h-8 w-8 items-center justify-center rounded-lg ${bg} ${color}`}>
                 <span className="h-2 w-2 rounded-full bg-current" />
             </span>
-            <p className="mt-2 text-xl font-bold text-gray-900 dark:text-ink-1">{value}</p>
+            <p className="mt-2 text-xl font-semibold text-gray-900 dark:text-ink-1">{value}</p>
             <p className="text-xs font-medium text-gray-400 dark:text-ink-3">{label}</p>
         </div>
     );

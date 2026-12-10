@@ -148,7 +148,7 @@ function TableTools({ chain }) {
 
     return (
         <div className="flex w-full flex-wrap items-center gap-0.5 border-t border-gray-200 pt-1 dark:border-edge-strong">
-            <span className="px-1 text-[11px] font-bold uppercase tracking-wide text-gray-400 dark:text-ink-3">Tabel</span>
+            <span className="px-1 text-[11px] font-medium text-gray-400 dark:text-ink-3">Tabel</span>
             {tools.map((t) => (
                 <ToolButton key={t.label} label={t.title} onClick={t.run}>{t.label}</ToolButton>
             ))}

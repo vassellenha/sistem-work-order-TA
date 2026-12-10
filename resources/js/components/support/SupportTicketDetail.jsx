@@ -20,12 +20,12 @@ const CONFIRM_STYLE = {
 
 function ReopenNoteBanner({ reopenNote }) {
     return (
-        <div className="flex gap-3 rounded-2xl border border-amber-200 bg-amber-50 dark:bg-warn-soft p-4">
+        <div className="flex gap-3 rounded-lg border border-amber-200 bg-amber-50 dark:bg-warn-soft p-4">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-100 dark:bg-warn-soft text-amber-700 dark:text-warn-text">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21.5 12a9.5 9.5 0 1 1-2.8-6.7M21.5 3v6h-6" /></svg>
             </span>
             <div className="min-w-0">
-                <p className="text-[13px] font-bold text-amber-800">{trans('support.detail.reopened_banner')}</p>
+                <p className="text-[13px] font-semibold text-amber-800">{trans('support.detail.reopened_banner')}</p>
                 <p className="mt-1 text-[13px] leading-relaxed text-amber-900">{reopenNote.note}</p>
                 <p className="mt-1.5 text-[11px] text-amber-600 dark:text-warn-text">{reopenNote.at}</p>
             </div>
@@ -35,8 +35,8 @@ function ReopenNoteBanner({ reopenNote }) {
 
 function Card({ title, children, className = '' }) {
     return (
-        <div className={`rounded-2xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm ${className}`}>
-            {title && <h2 className="mb-3.5 text-[14px] font-bold text-gray-900 dark:text-ink-1">{title}</h2>}
+        <div className={`rounded-lg border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm ${className}`}>
+            {title && <h2 className="mb-3.5 text-[14px] font-semibold text-gray-900 dark:text-ink-1">{title}</h2>}
             {children}
         </div>
     );
@@ -45,7 +45,7 @@ function Card({ title, children, className = '' }) {
 function Field({ label, value }) {
     return (
         <div>
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-gray-400 dark:text-ink-3">{label}</p>
+            <p className="text-[11px] font-medium text-gray-400 dark:text-ink-3">{label}</p>
             <p className="mt-1 text-[13px] font-medium text-gray-900 dark:text-ink-1">{value || '—'}</p>
         </div>
     );
@@ -62,30 +62,30 @@ function ConfirmModal({ action, ticketId, note, submitting, error, onCancel, onC
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4" onClick={onCancel}>
-            <div className="liquid-glass-dense w-full max-w-md overflow-hidden rounded-2xl p-6 shadow-xl" onClick={(e) => e.stopPropagation()}>
+            <div className="liquid-glass-dense w-full max-w-md overflow-hidden rounded-lg p-6 shadow-md" onClick={(e) => e.stopPropagation()}>
                 <div className="flex items-start gap-3">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-50 dark:bg-warn-soft text-amber-600 dark:text-warn-text">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 9v4 M12 17h.01 M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" /></svg>
                     </span>
                     <div>
-                        <h2 className="text-[15px] font-bold text-gray-900 dark:text-ink-1">{copy.title}</h2>
+                        <h2 className="text-[15px] font-semibold text-gray-900 dark:text-ink-1">{copy.title}</h2>
                         <p className="mt-1 text-[13px] leading-relaxed text-gray-500 dark:text-ink-2">{copy.body}</p>
                     </div>
                 </div>
 
-                <label className="mb-1.5 mt-4 block text-[11px] font-semibold uppercase tracking-wide text-gray-400 dark:text-ink-3">{trans('support.detail.your_note')}</label>
+                <label className="mb-1.5 mt-4 block text-[11px] font-medium text-gray-400 dark:text-ink-3">{trans('support.detail.your_note')}</label>
                 <div className="rounded-xl bg-gray-50 dark:bg-panel-3 px-3.5 py-3 text-[13px] text-gray-700 dark:text-ink-2">{note}</div>
 
                 {error && <p className="mt-3 rounded-lg bg-red-50 dark:bg-bad-soft p-2.5 text-xs text-red-700 dark:text-bad-text">{error}</p>}
 
                 <div className="mt-5 flex justify-end gap-2.5">
-                    <button onClick={onCancel} className="rounded-full border border-gray-200 dark:border-edge-strong px-4 py-2.5 text-[13px] font-bold text-gray-600 dark:text-ink-2 hover:bg-gray-50 dark:hover:bg-panel-hover dark:even:bg-white/[0.03]">
+                    <button onClick={onCancel} className="rounded-full border border-gray-200 dark:border-edge-strong px-4 py-2.5 text-[13px] font-semibold text-gray-600 dark:text-ink-2 hover:bg-gray-50 dark:hover:bg-panel-hover dark:even:bg-white/[0.03]">
                         {trans('support.confirm.no')}
                     </button>
                     <button
                         onClick={onConfirm}
                         disabled={submitting}
-                        className={`rounded-full px-4 py-2.5 text-[13px] font-bold text-white disabled:cursor-not-allowed disabled:opacity-50 ${copy.color}`}
+                        className={`rounded-full px-4 py-2.5 text-[13px] font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50 ${copy.color}`}
                     >
                         {submitting ? trans('support.confirm.sending') : copy.button}
                     </button>
@@ -111,20 +111,20 @@ function StartWorkModal({ ticketId, starting, error, onDismiss, onLater, onStart
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4" onClick={onDismiss}>
-            <div className="liquid-glass-dense w-full max-w-sm rounded-2xl p-6 text-center shadow-xl" onClick={(e) => e.stopPropagation()}>
+            <div className="liquid-glass-dense w-full max-w-sm rounded-lg p-6 text-center shadow-md" onClick={(e) => e.stopPropagation()}>
                 <span className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-blue-50 dark:bg-accent-soft text-blue-600 dark:text-accent-text">
                     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M6 3 20 12 6 21Z" /></svg>
                 </span>
-                <h2 className="text-[16px] font-bold text-gray-900 dark:text-ink-1">{trans('support.start_modal.title')}</h2>
+                <h2 className="text-[16px] font-semibold text-gray-900 dark:text-ink-1">{trans('support.start_modal.title')}</h2>
                 <p className="mt-2 text-[13px] leading-relaxed text-gray-500 dark:text-ink-2">{trans('support.start_modal.body', { id: ticketId })}</p>
 
                 {error && <p className="mt-3 rounded-lg bg-red-50 dark:bg-bad-soft p-2.5 text-xs text-red-700 dark:text-bad-text">{error}</p>}
 
                 <div className="mt-5 flex gap-3">
-                    <button onClick={onLater} disabled={starting} className="flex-1 rounded-full border border-gray-200 dark:border-edge-strong px-4 py-2.5 text-[13px] font-bold text-gray-600 dark:text-ink-2 hover:bg-gray-50 dark:hover:bg-panel-hover dark:even:bg-white/[0.03] disabled:cursor-not-allowed disabled:opacity-50">
+                    <button onClick={onLater} disabled={starting} className="flex-1 rounded-full border border-gray-200 dark:border-edge-strong px-4 py-2.5 text-[13px] font-semibold text-gray-600 dark:text-ink-2 hover:bg-gray-50 dark:hover:bg-panel-hover dark:even:bg-white/[0.03] disabled:cursor-not-allowed disabled:opacity-50">
                         {trans('support.start_modal.later')}
                     </button>
-                    <button onClick={onStart} disabled={starting} className="flex-1 rounded-full bg-blue-600 dark:bg-blue-500 px-4 py-2.5 text-[13px] font-bold text-white hover:bg-blue-700 dark:hover:bg-blue-400 disabled:cursor-not-allowed disabled:opacity-50">
+                    <button onClick={onStart} disabled={starting} className="flex-1 rounded-full bg-blue-600 dark:bg-blue-500 px-4 py-2.5 text-[13px] font-semibold text-white hover:bg-blue-700 dark:hover:bg-blue-400 disabled:cursor-not-allowed disabled:opacity-50">
                         {starting ? trans('support.start_modal.starting') : trans('support.start_modal.now')}
                     </button>
                 </div>
@@ -222,12 +222,12 @@ export default function SupportTicketDetail({ ticket: initialTicket, viewer = nu
 
             <Card>
                 <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="rounded-full bg-blue-50 dark:bg-accent-soft px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-blue-700 dark:text-accent-text">{trans('support.detail.mode')}</span>
+                    <span className="rounded-full bg-blue-50 dark:bg-accent-soft px-2.5 py-1 text-[11px] font-medium text-blue-700 dark:text-accent-text">{trans('support.detail.mode')}</span>
                     <StatusBadge status={ticket.status} />
                     <PriorityBadge priority={ticket.priority} />
                 </div>
-                <p className="mt-3 text-[14px] font-bold text-blue-600 dark:text-accent-text">{ticket.id}</p>
-                <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-gray-900 dark:text-ink-1">{ticket.title}</h1>
+                <p className="mt-3 text-[14px] font-semibold text-blue-600 dark:text-accent-text">{ticket.id}</p>
+                <h1 className="mt-1 text-2xl font-semibold tracking-tight text-gray-900 dark:text-ink-1">{ticket.title}</h1>
                 <div className="mt-2.5 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[13px] text-gray-500 dark:text-ink-2">
                     <span className="flex items-center gap-1.5">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-gray-400 dark:text-ink-3"><path d="M12 2H2v10l9.29 9.29a1 1 0 0 0 1.42 0l8.58-8.58a1 1 0 0 0 0-1.42L12 2Z" /><path d="M7 7h.01" /></svg>
@@ -260,7 +260,7 @@ export default function SupportTicketDetail({ ticket: initialTicket, viewer = nu
                         </div>
                         {ticket.attachments?.length > 0 && (
                             <div className="mt-4 border-t border-gray-100 dark:border-edge pt-4">
-                                <p className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-gray-400 dark:text-ink-3">{trans('support.detail.attachments')}</p>
+                                <p className="mb-2 text-[11px] font-medium text-gray-400 dark:text-ink-3">{trans('support.detail.attachments')}</p>
                                 <AttachmentViewer attachments={ticket.attachments} />
                             </div>
                         )}
@@ -276,7 +276,7 @@ export default function SupportTicketDetail({ ticket: initialTicket, viewer = nu
                                 const mine = isMine(c, viewer, 'Support');
 
                                 return (
-                                    <div key={c.id} className={`max-w-[85%] rounded-2xl px-4 py-3 ${mine ? 'ml-auto bg-blue-600 dark:bg-blue-500 text-white' : 'bg-gray-50 dark:bg-panel-3 text-gray-800 dark:text-ink-1'}`}>
+                                    <div key={c.id} className={`max-w-[85%] rounded-lg px-4 py-3 ${mine ? 'ml-auto bg-blue-600 dark:bg-blue-500 text-white' : 'bg-gray-50 dark:bg-panel-3 text-gray-800 dark:text-ink-1'}`}>
                                         <div className={`mb-1 flex items-center gap-2 text-[11px] font-semibold ${mine ? 'text-blue-100' : 'text-gray-500 dark:text-ink-2'}`}>
                                             <span>{c.authorName}</span>
                                             <span className="opacity-70">· {c.authorRole}</span>
@@ -327,7 +327,7 @@ export default function SupportTicketDetail({ ticket: initialTicket, viewer = nu
 
                         {ticket.canAct && ticket.canManage !== false ? (
                             <>
-                                <label className="mb-1.5 mt-4 block text-[13px] font-bold text-gray-800 dark:text-ink-1">{trans('support.detail.note_label')}</label>
+                                <label className="mb-1.5 mt-4 block text-[13px] font-semibold text-gray-800 dark:text-ink-1">{trans('support.detail.note_label')}</label>
                                 <textarea
                                     value={note}
                                     onChange={(e) => setNote(e.target.value)}
@@ -341,7 +341,7 @@ export default function SupportTicketDetail({ ticket: initialTicket, viewer = nu
                                     <button
                                         onClick={() => setConfirmAction('resolve')}
                                         disabled={!noteFilled}
-                                        className="flex items-center justify-center gap-2 rounded-xl bg-gray-100 dark:bg-panel-3 px-4 py-2.5 text-[13px] font-bold text-gray-500 dark:text-ink-2 enabled:bg-blue-600 enabled:text-white enabled:hover:bg-blue-700 disabled:cursor-not-allowed"
+                                        className="flex items-center justify-center gap-2 rounded-xl bg-gray-100 dark:bg-panel-3 px-4 py-2.5 text-[13px] font-semibold text-gray-500 dark:text-ink-2 enabled:bg-blue-600 enabled:text-white enabled:hover:bg-blue-700 disabled:cursor-not-allowed"
                                     >
                                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
                                         {trans('support.detail.btn_resolve')}
@@ -349,7 +349,7 @@ export default function SupportTicketDetail({ ticket: initialTicket, viewer = nu
                                     <button
                                         onClick={() => setConfirmAction('return')}
                                         disabled={!noteFilled}
-                                        className="flex items-center justify-center gap-2 rounded-xl border border-gray-200 dark:border-edge-strong bg-gray-100 dark:bg-panel-3 px-4 py-2.5 text-[13px] font-bold text-gray-500 dark:text-ink-2 enabled:border-red-200 enabled:bg-red-50 enabled:text-red-700 enabled:hover:bg-red-100 disabled:cursor-not-allowed"
+                                        className="flex items-center justify-center gap-2 rounded-xl border border-gray-200 dark:border-edge-strong bg-gray-100 dark:bg-panel-3 px-4 py-2.5 text-[13px] font-semibold text-gray-500 dark:text-ink-2 enabled:border-red-200 enabled:bg-red-50 enabled:text-red-700 enabled:hover:bg-red-100 disabled:cursor-not-allowed"
                                     >
                                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 14 4 9l5-5 M4 9h10.5a5.5 5.5 0 0 1 0 11H11" /></svg>
                                         {trans('support.detail.btn_return')}
@@ -378,7 +378,7 @@ export default function SupportTicketDetail({ ticket: initialTicket, viewer = nu
                         <div className="flex flex-col gap-3">
                             {[ticket.people?.requester, ticket.people?.verificator, ticket.people?.approver, ...(ticket.people?.support ?? [])].filter(Boolean).map((p, i) => (
                                 <div key={`${p.name}-${i}`} className="flex items-center gap-2.5">
-                                    <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold ${p.role?.startsWith('Support') ? 'bg-blue-100 text-blue-700 dark:text-accent-text' : 'bg-gray-100 dark:bg-panel-3 text-gray-600 dark:text-ink-2'}`}>
+                                    <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${p.role?.startsWith('Support') ? 'bg-blue-100 text-blue-700 dark:text-accent-text' : 'bg-gray-100 dark:bg-panel-3 text-gray-600 dark:text-ink-2'}`}>
                                         {p.name.split(' ').map((x) => x[0]).slice(0, 2).join('')}
                                     </span>
                                     <span className="min-w-0">

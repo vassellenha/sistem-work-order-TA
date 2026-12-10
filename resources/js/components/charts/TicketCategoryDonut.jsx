@@ -13,7 +13,7 @@ export default function TicketCategoryDonut({ data = [], total = 0 }) {
                 formatValue={(slice) => `${slice.value}% dari total tiket`}
                 center={
                     <>
-                        <span className="text-2xl font-bold text-gray-900 dark:text-ink-1">{total.toLocaleString('id-ID')}</span>
+                        <span className="text-2xl font-semibold text-gray-900 dark:text-ink-1">{total.toLocaleString('id-ID')}</span>
                         <span className="text-xs text-gray-400 dark:text-ink-3">TOTAL TIKET</span>
                     </>
                 }

@@ -92,7 +92,7 @@ export default function AddRoleWizard({ onClose, onSave, unitOrganisasi = [], mo
                         <div className="overflow-x-auto rounded-xl border border-gray-200 dark:border-edge-strong">
                             <table className="min-w-full divide-y divide-gray-100 dark:divide-transparent text-sm">
                                 <thead>
-                                    <tr className="bg-gray-50 dark:bg-panel-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-ink-3">
+                                    <tr className="bg-gray-50 dark:bg-panel-3 text-left text-xs font-medium text-gray-400 dark:text-ink-3">
                                         <th className="px-4 py-2.5">{trans('admin.roles.module')}</th>
                                         {actions.map((a) => (
                                             <th key={a} className="px-3 py-2.5 text-center">{a}</th>
@@ -120,7 +120,7 @@ export default function AddRoleWizard({ onClose, onSave, unitOrganisasi = [], mo
                         </div>
 
                         <div className="mt-4 rounded-lg bg-blue-50 dark:bg-accent-soft p-4 text-sm">
-                            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-blue-900 dark:text-accent-text">{trans('admin.roles.summary')}</p>
+                            <p className="mb-2 text-xs font-medium text-blue-900 dark:text-accent-text">{trans('admin.roles.summary')}</p>
                             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                                 <div>
                                     <p className="text-xs text-gray-500 dark:text-ink-2">{trans('admin.roles.name')}</p>
