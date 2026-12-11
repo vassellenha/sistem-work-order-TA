@@ -20,7 +20,7 @@
 </head>
 <body data-approval-stage="{{ $desk === 'verificator' ? 'verification' : 'approval' }}" class="app-backdrop min-h-screen bg-gray-50 dark:bg-panel-0 font-sans text-gray-900 dark:text-ink-1 antialiased">
     <div class="flex min-h-screen flex-col">
-        <header class="sticky top-0 z-20 flex min-h-[56px] items-center gap-3 sm:gap-6 border-b border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-1 px-3 sm:px-6">
+        <header class="sticky top-0 z-20 flex min-h-[56px] items-center gap-3 sm:gap-6 border-b border-gray-200 dark:border-edge-strong app-header px-3 sm:px-6">
             @include('partials.brand-lockup')
 
             <nav class="flex min-w-0 items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">

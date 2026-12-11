@@ -32,7 +32,7 @@ export default function RequesterDashboard({ user = {}, stats, chart = [], perio
             key: 'active',
             label: trans('requester.dashboard.active_tickets'),
             value: stats.active.count,
-            hint: stats.active.breakdown,
+            hint: stats.active.breakdown || trans('requester.dashboard.hint_in_progress'),
             href: cardHref(ticketsUrl, active, trans('requester.dashboard.active_tickets')),
         },
         {

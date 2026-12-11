@@ -74,6 +74,7 @@ return [
         'hint_last_6_months' => 'Last 6 months',
         'hint_waiting_response' => 'Waiting for your response',
         'hint_all_caught_up' => 'All caught up',
+        'hint_in_progress' => 'In progress',
         'greeting' => 'Good morning, :name',
         'subtitle' => 'Your ticket summary and SLA status as of today, :date.',
     ],

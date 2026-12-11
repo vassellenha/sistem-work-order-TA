@@ -51,7 +51,7 @@ class DashboardController extends Controller
             'notifications' => $this->notifications($requester, $tickets),
             'stats' => [
                 'active' => ['count' => $active->count(), 'breakdown' => $this->statusBreakdown($active)],
-                'awaitingApproval' => ['count' => $awaitingApproval->count(), 'breakdown' => $approvalBreakdown ?: 'No pending approvals'],
+                'awaitingApproval' => ['count' => $awaitingApproval->count(), 'breakdown' => $approvalBreakdown ?: 'Tidak ada antrean'],
                 'needsResponse' => ['count' => $needsResponse->count()],
                 'resolved' => ['count' => $resolved->count()],
                 'closed' => ['count' => $closedLast6Months->count()],

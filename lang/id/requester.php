@@ -77,6 +77,7 @@ return [
         'hint_last_6_months' => '6 bulan terakhir',
         'hint_waiting_response' => 'Menunggu respons Anda',
         'hint_all_caught_up' => 'Semua sudah ditangani',
+        'hint_in_progress' => 'Sedang berjalan',
         'greeting' => 'Selamat datang, :name',
         'subtitle' => 'Ringkasan tiket dan status SLA Anda per hari ini, :date.',
     ],
@@ -85,7 +86,7 @@ return [
         'title' => 'Tiket Mendekati Batas SLA',
         'subtitle' => 'Diurutkan dari sisa waktu paling sedikit',
         'search' => 'Cari tiket…',
-        'empty' => 'Tidak ada tiket yang mendekati batas SLA.',
+        'empty' => 'Semua tiket aman dari batas SLA.',
         'view_all' => 'Lihat semua tiket →',
     ],
 

@@ -89,7 +89,7 @@ return [
         'requester' => [
             'key' => 'requester',
             'role' => 'Requester',
-            'initials' => 'R',
+            'initials' => 'RQ',
             'label' => 'Requester',
             'description' => 'Membuat tiket baru, memantau status permintaan, dan melihat riwayat tiket sendiri.',
             'links' => [
@@ -101,7 +101,7 @@ return [
         'verificator' => [
             'key' => 'verificator',
             'role' => 'Verificator',
-            'initials' => 'V',
+            'initials' => 'VF',
             'label' => 'Verificator',
             'description' => 'Manajer divisi dan departemen. Memverifikasi permintaan pada tahap pertama persetujuan.',
             'links' => [
@@ -113,7 +113,7 @@ return [
         'approver' => [
             'key' => 'approver',
             'role' => 'Approver',
-            'initials' => 'A',
+            'initials' => 'AP',
             'label' => 'Approver',
             'description' => 'Manajer TI. Memberi persetujuan tahap kedua atas permintaan yang sudah diverifikasi.',
             'links' => [
@@ -137,7 +137,7 @@ return [
         'admin' => [
             'key' => 'admin',
             'role' => 'Administrator',
-            'initials' => 'Ad',
+            'initials' => 'AD',
             'label' => 'Admin',
             'description' => 'Konfigurasi user dan role, SLA, katalog layanan beserta kewajiban approval, dan audit trail.',
             'links' => [

@@ -22,40 +22,44 @@ export default function RoleSwitcher({ roles = [], current = null, portalUrl = '
         // paling sering tombol "berikutnya" pada daftar berhalaman.
         <div ref={ref} className="group fixed bottom-6 right-6 z-50 flex flex-col items-end">
             {open && (
-                <div className="mb-2 w-72 overflow-hidden rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-md">
-                    <div className="border-b border-gray-100 dark:border-edge px-4 py-3">
-                        <p className="text-xs font-medium text-gray-400 dark:text-ink-3">Pilih Role</p>
-                    </div>
-                    <ul className="max-h-80 overflow-y-auto py-1">
-                        {roles.map((role) => (
-                            <li key={role.key}>
-                                <a
-                                    href={role.url}
-                                    className={`flex items-center gap-3 px-4 py-2.5 text-sm hover:bg-gray-50 dark:hover:bg-panel-hover dark:even:bg-white/[0.03] ${
-                                        role.key === current ? 'bg-blue-50/60 dark:bg-accent-soft' : ''
-                                    }`}
-                                >
-                                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-50 dark:bg-accent-soft text-xs font-semibold text-blue-700 dark:text-accent-text">
-                                        {role.initials}
-                                    </span>
-                                    <span className="flex-1">
-                                        <span className="block font-medium text-gray-900 dark:text-ink-1">{role.label}</span>
-                                    </span>
-                                    {role.key === current && (
-                                        <span className="text-xs font-medium text-blue-600 dark:text-accent-text">Aktif</span>
-                                    )}
-                                </a>
-                            </li>
-                        ))}
-                        <li>
-                            <a
-                                href={portalUrl}
-                                className="flex items-center gap-3 border-t border-gray-100 dark:border-edge px-4 py-2.5 text-sm font-medium text-gray-500 dark:text-ink-2 hover:bg-gray-50 dark:hover:bg-panel-hover dark:even:bg-white/[0.03]"
-                            >
-                                ← Kembali ke Mockup Review
-                            </a>
-                        </li>
+                /* Muncul dari pojok kanan bawah, tempat tombolnya berada: skala
+                   0.96 ke 1 dan pudar masuk ~180ms (enter-pop). */
+                <div className="enter-pop mb-2 w-72 origin-bottom-right overflow-hidden rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-lg">
+                    <p className="px-4 pb-1.5 pt-3 text-[11px] font-medium text-gray-400 dark:text-ink-3">Pilih role</p>
+                    <ul className="max-h-80 overflow-y-auto pb-1.5">
+                        {roles.map((role) => {
+                            const isCurrent = role.key === current;
+                            return (
+                                <li key={role.key}>
+                                    <a
+                                        href={role.url}
+                                        aria-current={isCurrent ? 'true' : undefined}
+                                        className={`mx-1.5 flex h-[38px] items-center gap-2.5 rounded-lg px-2 text-[13px] transition-colors duration-150 ease-out active:scale-[0.99] ${
+                                            isCurrent
+                                                ? 'bg-orange-50 text-orange-900 dark:bg-accent-soft dark:text-accent-text'
+                                                : 'text-gray-900 hover:bg-gray-100 dark:text-ink-1 dark:hover:bg-panel-hover'
+                                        }`}
+                                    >
+                                        <span className={`flex size-6 shrink-0 items-center justify-center rounded-md text-[10px] font-semibold ${
+                                            isCurrent ? 'bg-[#f26b21] text-white' : 'bg-gray-100 text-gray-600 dark:bg-panel-3 dark:text-ink-2'
+                                        }`}>
+                                            {role.initials}
+                                        </span>
+                                        <span className="flex-1 truncate font-medium">{role.label}</span>
+                                        {isCurrent && (
+                                            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 5 5 9-10" /></svg>
+                                        )}
+                                    </a>
+                                </li>
+                            );
+                        })}
                     </ul>
+                    <a
+                        href={portalUrl}
+                        className="flex items-center border-t border-gray-100 px-4 py-2.5 text-xs font-medium text-gray-500 transition-colors duration-150 ease-out hover:bg-gray-50 dark:border-edge dark:text-ink-2 dark:hover:bg-panel-hover"
+                    >
+                        ← Kembali ke portal
+                    </a>
                 </div>
             )}
             <button

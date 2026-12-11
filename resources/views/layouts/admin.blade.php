@@ -13,7 +13,7 @@
     @include('partials.priority-registry')
 </head>
 <body class="app-backdrop min-h-screen bg-gray-50 dark:bg-panel-0 font-sans text-gray-900 dark:text-ink-1 antialiased">
-    <header class="sticky top-0 z-30 border-b border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-1">
+    <header class="sticky top-0 z-30 border-b border-gray-200 dark:border-edge-strong app-header">
         <div class="flex items-center justify-between gap-3 px-3 py-3 sm:px-4 md:px-5">
             {{-- min-w-0 lets this cluster shrink instead of forcing the row wider
                  than the header, which is what pushed the nav labels onto a

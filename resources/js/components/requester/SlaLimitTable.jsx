@@ -7,11 +7,11 @@ const SLA_COLOR = { ontrack: '#10b981', warning: '#d97706', breach: '#dc2626', n
 
 const COLUMNS = [
     { key: 'id', label: 'No. Tiket' },
-    { key: 'title', label: 'Subject' },
-    { key: 'category', label: 'Category' },
-    { key: 'priority', label: 'Priority' },
+    { key: 'title', label: 'Subjek' },
+    { key: 'category', label: 'Kategori' },
+    { key: 'priority', label: 'Prioritas' },
     { key: 'status', label: 'Status' },
-    { key: 'slaMinutes', label: 'SLA Remaining' },
+    { key: 'slaMinutes', label: 'SLA Tersisa' },
 ];
 
 function sortValue(row, key) {
@@ -76,10 +76,10 @@ export default function SlaLimitTable({ rows = [], ticketsUrl = '/' }) {
                                     <button
                                         type="button"
                                         onClick={() => toggleSort(col.key)}
-                                        className="flex items-center gap-1 text-gray-400 dark:text-ink-3 hover:text-gray-700 dark:hover:text-ink-1"
+                                        className="group flex items-center gap-1 text-gray-400 dark:text-ink-3 hover:text-gray-700 dark:hover:text-ink-1"
                                     >
                                         {col.label}
-                                        <span aria-hidden="true" className={sortKey === col.key ? 'text-gray-600 dark:text-ink-2' : 'text-gray-300'}>
+                                        <span aria-hidden="true" className={sortKey === col.key ? 'text-gray-600 dark:text-ink-2' : 'text-gray-300 opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100'}>
                                             {sortKey === col.key ? (dir === 'asc' ? '↑' : '↓') : '↕'}
                                         </span>
                                     </button>

@@ -22,7 +22,7 @@ export default function StatStrip({ items }) {
                         className={`flex flex-col bg-white px-5 py-4 dark:bg-panel-2 [&:last-child:nth-child(odd)]:col-span-2 lg:[&:last-child:nth-child(odd)]:col-span-1 ${item.href ? 'hover:bg-gray-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-600 dark:hover:bg-panel-3 dark:focus-visible:outline-accent' : ''}`}
                     >
                         <span className="text-[13px] font-medium text-gray-500 dark:text-ink-2">{item.label}</span>
-                        <span className="mt-2.5 text-[28px] font-semibold leading-none tabular-nums text-gray-900 dark:text-ink-1">{item.value}</span>
+                        <span className={`mt-2.5 text-[28px] font-semibold leading-none tabular-nums ${Number(item.value) === 0 ? 'text-gray-400 dark:text-ink-3' : 'text-gray-900 dark:text-ink-1'}`}>{item.value}</span>
                         {item.hint && (
                             <span className={`mt-2.5 flex items-center gap-1.5 text-xs ${item.tone === 'accent' ? 'font-medium text-gray-800 dark:text-ink-1' : 'text-gray-500 dark:text-ink-3'}`}>
                                 {item.tone === 'accent' && <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-[#f26b21]" />}

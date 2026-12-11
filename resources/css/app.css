@@ -625,3 +625,25 @@
 @media print {
     .app-backdrop { background-image: none; background-color: #fff; }
 }
+
+/*
+ * Header aplikasi: sedikit transparan dengan blur ringan, jadi cahaya latar dan
+ * kartu yang lewat saat scroll terlihat samar di bawahnya. Latar tetap sekitar
+ * 65 persen pekat supaya kontras teks aman. Browser tanpa backdrop-filter
+ * jatuh ke warna solid.
+ */
+.app-header { background-color: #fff; }
+:root.dark .app-header { background-color: var(--color-panel-1); }
+
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .app-header {
+        background-color: rgba(255, 255, 255, 0.66);
+        -webkit-backdrop-filter: blur(14px) saturate(1.4);
+        backdrop-filter: blur(14px) saturate(1.4);
+    }
+    :root.dark .app-header {
+        background-color: rgba(19, 23, 25, 0.64);
+        -webkit-backdrop-filter: blur(14px) saturate(1.3);
+        backdrop-filter: blur(14px) saturate(1.3);
+    }
+}
