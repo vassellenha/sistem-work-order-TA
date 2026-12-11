@@ -159,11 +159,11 @@ export default function SelectMenu({ value, onChange, options, searchable = fals
                                     key={o.value}
                                     type="button"
                                     onClick={() => { onChange(o.value); setOpen(false); }}
-                                    className={`flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] hover:bg-gray-50 dark:hover:bg-panel-hover dark:even:bg-white/[0.03] ${o.value === value ? 'bg-blue-50 dark:bg-accent-soft font-semibold text-blue-700 dark:text-accent-text' : 'text-gray-700 dark:text-ink-2'}`}
+                                    className={`flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-[13px] hover:bg-gray-50 dark:hover:bg-panel-hover ${o.value === value ? 'bg-gray-50 dark:bg-panel-3 font-medium text-gray-900 dark:text-ink-1' : 'text-gray-700 dark:text-ink-2'}`}
                                 >
                                     {o.label}
                                     {o.value === value && (
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="shrink-0"><path d="M20 6 9 17l-5-5" /></svg>
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-[#f26b21] dark:text-accent"><path d="M20 6 9 17l-5-5" /></svg>
                                     )}
                                 </button>
                             ))}

@@ -241,7 +241,7 @@ export default function UserManagementConsole({ users: initialUsers, usersMeta, 
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
                                 <path d={ICON_ROLES} />
                             </svg>
-                            Kelola Role
+                            Kelola role
                         </ToolbarButton>
                         <ToolbarButton onClick={() => setModal('export')}>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
@@ -264,6 +264,9 @@ export default function UserManagementConsole({ users: initialUsers, usersMeta, 
                             onClick={() => setModal('addUser')}
                             className={`flex items-center justify-center rounded-lg bg-blue-700 dark:bg-blue-500 px-4 py-2 text-sm font-medium text-white hover:bg-blue-800 dark:hover:bg-blue-400 ${importUrl ? 'col-span-2 sm:col-span-1' : ''}`}
                         >
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-2 h-4 w-4" aria-hidden="true">
+                                <path d="M12 5v14 M5 12h14" />
+                            </svg>
                             {trans('admin.users.add_user')}
                         </button>
                     </div>
@@ -359,13 +362,15 @@ export default function UserManagementConsole({ users: initialUsers, usersMeta, 
                 </div>
             )}
 
-            <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
                 {/* Angka dari COUNT di database, bukan dari daftar di layar —
-                    yang di layar cuma satu halaman berisi 25 baris. */}
-                <Stat icon="users" label={trans('admin.users.stat_total_user')} value={stats.total} color="text-blue-600 dark:text-accent-text" bg="bg-blue-50 dark:bg-accent-soft" />
-                <Stat icon="check" label={trans('admin.users.stat_active')} value={stats.active} color="text-emerald-600 dark:text-ok-text" bg="bg-emerald-50 dark:bg-ok-soft" />
-                <Stat icon="userMinus" label={trans('admin.users.stat_inactive')} value={stats.inactive} color="text-gray-500 dark:text-ink-2" bg="bg-gray-100 dark:bg-panel-3" />
-                <Stat icon="key" label={trans('admin.users.stat_total_role')} value={roles.length} color="text-amber-600 dark:text-warn-text" bg="bg-amber-50 dark:bg-warn-soft" />
+                    yang di layar cuma satu halaman berisi 25 baris. Kartu
+                    pertama sampai ketiga bekerja sebagai filter status;
+                    kartu role membuka Kelola role. */}
+                <Stat icon="users" label={trans('admin.users.stat_total_user')} value={stats.total} color="text-blue-600 dark:text-accent-text" bg="bg-blue-50 dark:bg-accent-soft" pressed={statusFilter === ALL_STATUS} onClick={() => { setStatusFilter(ALL_STATUS); setPage(1); }} />
+                <Stat icon="check" label={trans('admin.users.stat_active')} value={stats.active} color="text-emerald-600 dark:text-ok-text" bg="bg-emerald-50 dark:bg-ok-soft" pressed={statusFilter === 'Aktif'} onClick={() => { setStatusFilter(statusFilter === 'Aktif' ? ALL_STATUS : 'Aktif'); setPage(1); }} />
+                <Stat icon="userMinus" label={trans('admin.users.stat_inactive')} value={stats.inactive} color="text-gray-500 dark:text-ink-2" bg="bg-gray-100 dark:bg-panel-3" pressed={statusFilter === 'Nonaktif'} onClick={() => { setStatusFilter(statusFilter === 'Nonaktif' ? ALL_STATUS : 'Nonaktif'); setPage(1); }} />
+                <Stat icon="key" label={trans('admin.users.stat_total_role')} value={roles.length} color="text-amber-600 dark:text-warn-text" bg="bg-amber-50 dark:bg-warn-soft" chevron onClick={() => setModal('role')} />
             </div>
 
             <div className="rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-sm">
@@ -384,7 +389,7 @@ export default function UserManagementConsole({ users: initialUsers, usersMeta, 
                             onClick={() => { setSearch(''); setStatusFilter(ALL_STATUS); setRoleFilter(ALL_ROLE); setUnitFilter(ALL_UNIT); setPage(1); }}
                             className="text-sm font-medium text-blue-700 dark:text-accent-text hover:text-blue-800 dark:hover:text-blue-300"
                         >
-                            Reset Filter
+                            {trans('admin.common.reset_filter')}
                         </button>
                     </div>
                 </div>
@@ -446,7 +451,7 @@ export default function UserManagementConsole({ users: initialUsers, usersMeta, 
                                     <td className="px-4 py-3">
                                         <div className="flex flex-wrap gap-1">
                                             {u.roles.map((r) => (
-                                                <span key={r} className="rounded-full bg-blue-50 dark:bg-accent-soft px-2 py-0.5 text-xs font-medium text-blue-700 dark:text-accent-text">{r}</span>
+                                                <span key={r} className="rounded-full bg-gray-100 dark:bg-panel-3 px-2 py-0.5 text-xs font-medium text-gray-700 dark:text-ink-2">{r}</span>
                                             ))}
                                         </div>
                                     </td>
@@ -470,7 +475,7 @@ export default function UserManagementConsole({ users: initialUsers, usersMeta, 
                                             </p>
                                         )}
                                     </td>
-                                    <td className="px-4 py-3 text-gray-500 dark:text-ink-2">{u.last_login}</td>
+                                    <td className="whitespace-nowrap px-4 py-3 text-gray-500 dark:text-ink-2">{u.last_login}</td>
                                     <td className="px-4 py-3 text-right">
                                         <button
                                             onClick={(e) => openMenu(e, u)}
@@ -595,14 +600,30 @@ function PageButton({ disabled, onClick, label }) {
     );
 }
 
-function Stat({ label, value, color, bg, icon }) {
+function Stat({ label, value, color, bg, icon, onClick, pressed, chevron = false }) {
     return (
-        <div className="rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-4 shadow-sm">
-            <span className={`flex h-10 w-10 items-center justify-center rounded-xl ${bg} ${color}`}>
-                <StatIcon name={icon} />
+        <button
+            type="button"
+            onClick={onClick}
+            aria-pressed={chevron ? undefined : pressed}
+            className={`group relative flex items-center gap-3 rounded-xl border p-3 text-left shadow-sm transition-[transform,border-color,background-color] duration-150 ease-out active:scale-[0.98] ${
+                pressed
+                    ? 'border-[#f26b21] bg-orange-50/60 dark:border-accent dark:bg-accent-soft'
+                    : 'border-gray-200 bg-white hover:border-gray-300 dark:border-edge-strong dark:bg-panel-2 dark:hover:border-ink-3'
+            }`}
+        >
+            <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${bg} ${color}`}>
+                <StatIcon name={icon} className="h-5 w-5" />
             </span>
-            <p className="mt-2 text-xl font-semibold text-gray-900 dark:text-ink-1">{value}</p>
-            <p className="text-xs font-medium text-gray-400 dark:text-ink-3">{label}</p>
-        </div>
+            <span className="min-w-0">
+                <span className="block text-xl font-semibold leading-tight text-gray-900 dark:text-ink-1">{value}</span>
+                <span className="block truncate text-xs text-gray-500 dark:text-ink-3">{label}</span>
+            </span>
+            {chevron && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="absolute right-3 h-4 w-4 text-gray-400 opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true">
+                    <path d="m9 6 6 6-6 6" />
+                </svg>
+            )}
+        </button>
     );
 }

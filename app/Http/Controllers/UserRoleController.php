@@ -735,7 +735,7 @@ class UserRoleController extends Controller
             'status_reason' => $u->inactiveReason(),
             'employment_status' => $u->status === 'active' ? 'Aktif' : 'Nonaktif',
             'helpdesk_access' => $u->helpdesk_access,
-            'last_login' => $u->last_login_at?->format('d M Y, H:i') ?? '-',
+            'last_login' => $u->last_login_at?->locale('id')->translatedFormat('d M Y, H.i') ?? '-',
             'joined_at' => $u->created_at->format('d F Y'),
             // Asal-usul akun. Setelah sync pertama tabel ini bercampur antara
             // ribuan pegawai sungguhan dan sisa akun seed, dan bedanya menentukan
