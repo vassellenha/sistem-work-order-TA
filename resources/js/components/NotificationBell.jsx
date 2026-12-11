@@ -20,21 +20,21 @@ export default function NotificationBell({ notifications = [], unreadCount = 0 }
                 type="button"
                 onClick={() => setOpen((v) => !v)}
                 className="relative flex h-9 w-9 items-center justify-center rounded-full text-gray-500 dark:text-ink-2 hover:bg-gray-100 dark:hover:bg-panel-hover"
-                aria-label="Notifikasi"
+                aria-label={unreadCount > 0 ? `Notifikasi, ${unreadCount} belum dibaca` : 'Notifikasi'}
             >
-                <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5">
-                    <path
-                        d="M15 17h5l-1.4-1.4A2 2 0 0 1 18 14.2V11a6 6 0 0 0-4-5.65V5a2 2 0 1 0-4 0v.35A6 6 0 0 0 6 11v3.2a2 2 0 0 1-.6 1.4L4 17h5m6 0v1a3 3 0 1 1-6 0v-1m6 0H9"
-                        stroke="currentColor"
-                        strokeWidth="1.6"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                    />
+                {/*
+                    Lonceng pejal, senada cakram matahari di ThemeToggle: badan
+                    terisi, pelatuknya bergaris. Tanda belum dibaca berupa titik
+                    oranye, bukan angka: jumlahnya sudah ada di judul panel, dan
+                    titik tidak menutupi bentuk lonceng. Ring seukuran latar
+                    header memisahkan titik dari badan lonceng.
+                */}
+                <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" className="h-5 w-5" aria-hidden="true">
+                    <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2-3v-3a7 7 0 0 1 4-6" />
+                    <path d="M9.5 20a2.5 2.5 0 0 0 5 0" fill="none" strokeWidth="2" />
                 </svg>
                 {unreadCount > 0 && (
-                    <span className="absolute -top-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-red-600 text-[10px] font-semibold text-white">
-                        {unreadCount}
-                    </span>
+                    <span className="absolute right-2 top-[7px] h-2 w-2 rounded-full bg-[#f26b21] ring-2 ring-white dark:bg-accent dark:ring-panel-1" aria-hidden="true" />
                 )}
             </button>
 
