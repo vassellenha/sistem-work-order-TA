@@ -250,9 +250,9 @@
 .brand-lockup__w {
     display: block;
     flex: none;
-    width: 1.24em;
-    height: 0.952em;
-    margin-right: -0.14em;
+    width: 1.076em;
+    height: 0.84em;
+    margin-right: -0.12em;
     color: var(--brand-word);
 }
 .brand-mark__chord {
