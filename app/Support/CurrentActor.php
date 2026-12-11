@@ -109,7 +109,7 @@ class CurrentActor
         }
 
         throw new AccountInactive(
-            "Akun {$user->name} tidak dapat mengakses Helpdesk: "
+            "Akun {$user->name} tidak dapat mengakses Work Order: "
             // lcfirst, BUKAN strtolower: alasannya memuat kata "Admin" yang harus
             // tetap berhuruf besar.
             .lcfirst((string) $user->inactiveReason()).'.'

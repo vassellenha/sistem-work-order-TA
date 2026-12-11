@@ -37,7 +37,7 @@ final class InactiveUserIsLockedOutTest extends TestCase
 
         $this->get(route('dashboard.requester'))
             ->assertForbidden()
-            ->assertSee('akses helpdesk dinonaktifkan Admin', escape: false);
+            ->assertSee('akses Work Order dinonaktifkan Admin', escape: false);
     }
 
     public function test_persona_yang_nonaktif_kepegawaian_juga_terkunci(): void

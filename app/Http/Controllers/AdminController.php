@@ -67,7 +67,7 @@ class AdminController extends Controller
      */
     private function categoryDistribution(Collection $tickets): array
     {
-        $colors = ['Incident' => '#2563eb', 'Service Request' => '#f59e0b', 'Access Request' => '#10b981'];
+        $colors = ['Incident' => '#f26b21', 'Service Request' => '#5d6b78', 'Access Request' => '#98a1ab'];
         $total = max($tickets->count(), 1);
 
         return collect($colors)->map(fn ($color, $label) => [

@@ -284,7 +284,7 @@ export async function apiFetch(url, options = {}) {
         throw new Error(
             'Server tidak membalas dengan data (status '.concat(res.status, ', ')
             + (res.headers.get('content-type') || 'tanpa tipe konten')
-            + '). Sesi Anda mungkin sudah berakhir, atau permintaan ini tidak sampai ke helpdesk. '
+            + '). Sesi Anda mungkin sudah berakhir, atau permintaan ini tidak sampai ke Work Order. '
             + 'Muat ulang halaman lalu coba lagi.',
         );
     }

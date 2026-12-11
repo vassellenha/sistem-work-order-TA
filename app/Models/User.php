@@ -115,7 +115,7 @@ class User extends Authenticatable
         }
 
         if ($this->helpdesk_access !== 'enabled') {
-            $reasons[] = 'akses helpdesk dinonaktifkan Admin';
+            $reasons[] = 'akses Work Order dinonaktifkan Admin';
         }
 
         return $reasons === [] ? null : ucfirst(implode(' dan ', $reasons));

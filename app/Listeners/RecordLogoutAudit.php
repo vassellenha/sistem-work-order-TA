@@ -43,7 +43,7 @@ final class RecordLogoutAudit
             'target_type' => 'user',
             'target_id' => $user->id,
             'target_name' => $user->name,
-            'description' => "{$user->name} keluar dari helpdesk.",
+            'description' => "{$user->name} keluar dari Work Order.",
         ]);
     }
 }

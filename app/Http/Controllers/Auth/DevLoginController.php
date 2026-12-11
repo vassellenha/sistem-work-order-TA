@@ -135,7 +135,7 @@ class DevLoginController extends Controller
             RefusedLoginAudit::record($user, $isAdminPortal ? 'admin_login' : 'login');
 
             throw ValidationException::withMessages([
-                'email' => "Akun {$user->name} tidak dapat mengakses Helpdesk: "
+                'email' => "Akun {$user->name} tidak dapat mengakses Work Order: "
                     .lcfirst((string) $user->inactiveReason()).'.',
             ]);
         }

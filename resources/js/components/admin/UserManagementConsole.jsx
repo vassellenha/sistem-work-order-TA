@@ -147,7 +147,7 @@ export default function UserManagementConsole({ users: initialUsers, usersMeta, 
             // the row just stays "Nonaktif" and the click looks broken.
             if (updated.helpdesk_access === 'enabled' && updated.status === 'Nonaktif') {
                 setNotice(
-                    `Akses helpdesk ${updated.name} sudah diaktifkan, tetapi akunnya tetap nonaktif karena ${updated.status_reason.toLowerCase()}. ` +
+                    `Akses Work Order ${updated.name} sudah diaktifkan, tetapi akunnya tetap nonaktif karena ${updated.status_reason.toLowerCase()}. ` +
                     'Status kepegawaian hanya bisa berubah dari API perusahaan.'
                 );
             }
@@ -339,7 +339,7 @@ export default function UserManagementConsole({ users: initialUsers, usersMeta, 
                     {(syncResult.key_mismatch ?? []).length > 0 && (
                         <div className="mt-2 rounded-lg bg-amber-50 dark:bg-warn-soft p-2.5 text-xs text-amber-800 dark:text-warn-text">
                             <p className="font-semibold">
-                                {syncResult.key_mismatch.length} pegawai NPP-nya berbeda antara API dan helpdesk.
+                                {syncResult.key_mismatch.length} pegawai NPP-nya berbeda antara API dan Work Order.
                             </p>
                             <ul className="mt-1 list-inside list-disc space-y-0.5">
                                 {syncResult.key_mismatch.map((m) => <li key={m}>{m}</li>)}

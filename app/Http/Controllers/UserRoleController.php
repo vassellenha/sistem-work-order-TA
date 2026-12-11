@@ -37,7 +37,7 @@ class UserRoleController extends Controller
         'kode_divisi' => 'Kode Divisi',
         'kode_proyek' => 'Kode Proyek',
         'status' => 'Status Kepegawaian',
-        'helpdesk_access' => 'Akses Helpdesk',
+        'helpdesk_access' => 'Akses Work Order',
     ];
 
     /**
@@ -529,7 +529,7 @@ class UserRoleController extends Controller
                 'target_name' => $user->name,
                 'old_value' => ['helpdesk_access' => $wasEnabled ? 'enabled' : 'disabled'],
                 'new_value' => ['helpdesk_access' => $user->helpdesk_access],
-                'description' => "{$actor->name} {$verb} akses helpdesk user \"{$user->name}\".",
+                'description' => "{$actor->name} {$verb} akses Work Order user \"{$user->name}\".",
             ]);
 
             return $user;

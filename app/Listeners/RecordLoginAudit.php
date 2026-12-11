@@ -50,7 +50,7 @@ final class RecordLoginAudit
             'target_id' => $user->id,
             'target_name' => $user->name,
             'new_value' => ['roles' => $user->roles->pluck('name')->values()->all()],
-            'description' => "{$user->name} login ke helpdesk.",
+            'description' => "{$user->name} login ke Work Order.",
         ]);
     }
 }

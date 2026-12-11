@@ -112,7 +112,7 @@ class EmployeeSync
 
                 if ($user) {
                     $summary['key_mismatch'][] = sprintf(
-                        '%s: %s di API "%s", di helpdesk "%s" — dicocokkan lewat %s, %s tidak diubah.',
+                        '%s: %s di API "%s", di Work Order "%s" — dicocokkan lewat %s, %s tidak diubah.',
                         $user->name, $matchBy, $key, $user->{$matchBy}, $fallbackBy, $matchBy
                     );
 
