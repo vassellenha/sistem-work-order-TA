@@ -30,7 +30,7 @@ class SupportController extends Controller
     // tetap mana pun, dan mengambil kuncinya langsung akan melempar
     // "Undefined array key" begitu satu tiket "Urgent" masuk ke donat SLA.
 
-    private const CATEGORY_COLOR = ['Incident' => '#f26b21', 'Service Request' => '#5d6b78', 'Access Request' => '#98a1ab'];
+    private const CATEGORY_COLOR = ['Incident' => '#f26b21', 'Service Request' => '#5b7c99', 'Access Request' => '#e0c7a8'];
 
     /**
      * Support Dashboard — my active queue, this period's ticket mix, and

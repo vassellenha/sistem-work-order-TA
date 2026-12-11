@@ -28,8 +28,8 @@
 <div class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
     @foreach ($stats as $s)
         <a href="{{ $s['href'] }}" class="rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm transition-shadow hover:shadow-md hover:border-blue-200 dark:hover:border-accent-text">
-            <span class="flex h-9 w-9 items-center justify-center rounded-lg {{ $s['bg'] }} {{ $s['color'] }}">
-                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $statIcons[$s['icon']] }}" /></svg>
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl {{ $s['bg'] }} {{ $s['color'] }}">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $statIcons[$s['icon']] }}" /></svg>
             </span>
             <p class="mt-3 text-2xl font-semibold text-gray-900 dark:text-ink-1">{{ number_format($s['value'], 0, ',', '.') }}</p>
             <p class="text-xs font-medium text-gray-400 dark:text-ink-3">{{ $s['label'] }}</p>

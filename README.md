@@ -2,7 +2,7 @@
 
 Aplikasi web untuk mengelola permintaan layanan TI (work order) dengan alur persetujuan dua tahap. Dibangun sebagai artefak Tugas Akhir, dengan Laravel 13 di sisi server dan React 19 (islands) di sisi tampilan.
 
-Semua nama pegawai, email, dan nama aplikasi internal di repositori ini adalah data dummy. Nama perusahaan dan logo dipertahankan.
+Semua nama pegawai, email, dan nama aplikasi internal di repositori ini adalah data dummy.
 
 ## Peran
 
@@ -39,9 +39,11 @@ Requester -> Verificator -> Approver -> Support IT -> Selesai
 
 ## Sistem desain
 
-Palet mengikuti warna Adhi Karya: merah `#EB212A` sebagai aksen, charcoal `#1E1E22` untuk teks dan mode gelap, abu-abu netral untuk permukaan. Token ada di `resources/css/app.css`.
+Palet netral: graphite `#20262c` sebagai warna utama, steel `#5d6b78` untuk elemen sekunder, dan oranye `#f26b21` (`#ff8a4c` di mode gelap) sebagai aksen. Token ada di `resources/css/app.css`.
 
-- Skala `blue-*` Tailwind dipetakan ulang ke merah merek, sehingga tombol utama, status terpilih, dan tautan berubah di semua layar sekaligus. Merah bahaya memakai `red-*` yang lebih gelap.
+- Skala `blue-*` Tailwind dipetakan ulang ke graphite, sehingga tombol utama, status terpilih, dan tautan berubah di semua layar sekaligus. Merah bahaya memakai `red-*`.
+- Donut kategori tiket mengikuti warna tema. Warna status SLA (hijau, kuning, merah) dan prioritas tetap karena membawa arti.
+- Logo berupa wordmark "Work Order" dengan huruf W berbentuk rangka batang, dibuat sendiri untuk proyek ini.
 - Radius dan bayangan dirapatkan: bayangan berupa garis tipis berlapis, tidak lagi kabut abu-abu lebar.
 - Gerak memakai kurva `--ease-out` dan `--ease-in-out` buatan sendiri. Setiap tombol mengecil ke 0,97 saat ditekan, modal masuk dari skala 0,96 dengan fade, dan tidak ada `transition: all`.
 - Pengguna dengan `prefers-reduced-motion` tidak mendapat animasi gerak.
