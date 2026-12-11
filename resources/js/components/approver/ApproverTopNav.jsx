@@ -65,14 +65,18 @@ export default function ApproverTopNav({ notifications = [], unreadCount: unread
                         setNotifOpen((v) => !v);
                         setProfileOpen(false);
                     }}
-                    aria-label={trans('common.notifications.title')}
-                    className={`relative flex h-9 w-9 items-center justify-center rounded-md text-gray-600 dark:text-ink-2 hover:bg-gray-100 dark:hover:bg-panel-hover ${notifOpen ? 'bg-gray-100 dark:bg-panel-3' : ''}`}
+                    aria-label={unreadCount > 0 ? `${trans('common.notifications.title')}, ${unreadCount}` : trans('common.notifications.title')}
+                    className={`relative flex h-9 w-9 items-center justify-center rounded-full text-gray-500 dark:text-ink-2 hover:bg-gray-100 dark:hover:bg-panel-hover ${notifOpen ? 'bg-gray-100 dark:bg-panel-3' : ''}`}
                 >
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18.4 5.6a8 8 0 0 1 1.9 8.9c-.5 1.2-.3 2.6.5 3.6l.2.3H3l.2-.3c.8-1 1-2.4.5-3.6a8 8 0 0 1 14.7-8.9Z"/><path d="M10 21h4"/></svg>
+                    {/* Lonceng pejal, senada cakram matahari di ThemeToggle. Tanda belum
+                        dibaca berupa titik oranye (jumlahnya ada di judul panel); ring
+                        seukuran latar header memisahkannya dari badan lonceng. */}
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
+                        <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2-3v-3a7 7 0 0 1 4-6" />
+                        <path d="M9.5 20a2.5 2.5 0 0 0 5 0" fill="none" strokeWidth="2" />
+                    </svg>
                     {unreadCount > 0 && (
-                        <span className="absolute -right-0.5 -top-0.5 flex h-[15px] min-w-[15px] items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-semibold text-white">
-                            {unreadCount}
-                        </span>
+                        <span className="absolute right-2 top-[7px] h-2 w-2 rounded-full bg-[#f26b21] ring-2 ring-white dark:bg-accent dark:ring-panel-1" aria-hidden="true" />
                     )}
                 </button>
 
