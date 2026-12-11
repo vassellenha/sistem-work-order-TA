@@ -35,4 +35,7 @@ ENV PORT=80 \
     QUEUE_CONNECTION=sync
 
 USER www-data
-CMD ["frankenphp", "run", "--config", "/etc/frankenphp/Caddyfile", "--adapter", "caddyfile"]
+# Cache config, route, dan event saat container menyala (bukan saat build),
+# karena env produksi baru tersedia saat runtime. Gagal cache tidak boleh
+# menjatuhkan server, jadi diikuti titik koma, bukan &&.
+CMD ["sh", "-c", "php artisan config:cache; php artisan route:cache; php artisan event:cache; exec frankenphp run --config /etc/frankenphp/Caddyfile --adapter caddyfile"]
