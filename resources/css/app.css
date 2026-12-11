@@ -239,41 +239,28 @@
 :root {
     --brand-dot: #f26b21;
     --brand-word: #20262c;
-    --brand-node: #ffffff;
 }
 :root.dark {
     --brand-dot: #f26b21;
     --brand-word: #f3f4f2;
-    --brand-node: #131719;
 }
 
 .brand-lockup__w {
     display: block;
     flex: none;
-    width: 1.076em;
-    height: 0.84em;
-    margin-right: -0.12em;
+    width: 1em;
+    height: 0.78em;
+    margin-right: -0.03em;
     color: var(--brand-word);
-}
-.brand-mark__chord {
-    fill: none;
-    stroke: currentColor;
-    stroke-opacity: 0.28;
-    stroke-width: 3;
-    stroke-linecap: round;
 }
 .brand-mark__web {
     fill: none;
     stroke: currentColor;
-    stroke-width: 6;
+    stroke-width: 8;
     stroke-linecap: round;
     stroke-linejoin: round;
 }
-.brand-mark__node {
-    fill: var(--brand-node);
-    stroke: currentColor;
-    stroke-width: 3.5;
-}
+.brand-mark__node { fill: currentColor; }
 .brand-mark__dot { fill: var(--brand-dot); }
 
 /*
