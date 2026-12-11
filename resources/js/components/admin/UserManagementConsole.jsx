@@ -417,7 +417,7 @@ export default function UserManagementConsole({ users: initialUsers, usersMeta, 
                                             ternyata murni angka, persis seperti NIP hasil seed. */}
                                         {u.from_directory ? (
                                             <span
-                                                title={`Dari direktori pegawai ADHI · disinkronkan ${u.synced_at}`}
+                                                title={`Dari direktori pegawai · disinkronkan ${u.synced_at}`}
                                                 className="ml-2 rounded px-1.5 py-0.5 align-middle text-[10px] font-medium text-emerald-700 ring-1 ring-emerald-200 dark:text-emerald-300 dark:ring-emerald-500/40"
                                             >
                                                 Direktori

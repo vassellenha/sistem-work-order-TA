@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'company' => 'Adhi Karya',
+    'company' => 'Work Order',
     'product' => 'Sistem Work Order',
 
     /*
