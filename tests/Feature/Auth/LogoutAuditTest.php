@@ -29,7 +29,7 @@ final class LogoutAuditTest extends TestCase
 {
     use RefreshDatabase;
 
-    private function pegawai(string $email = 'andi@adhi.co.id'): User
+    private function pegawai(string $email = 'andi@example.com'): User
     {
         $user = User::factory()->create([
             'name' => 'Andika Saputra',

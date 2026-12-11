@@ -42,12 +42,12 @@ class NotificationEmailTest extends TestCase
 
     public function test_tipe_dalam_allowlist_dikirim_ke_alamat_penerima(): void
     {
-        $user = $this->activeUser('penerima@adhi.co.id');
+        $user = $this->activeUser('penerima@example.com');
         $ticket = $this->ticket();
 
         NotificationService::notify($user, 'requester', $ticket, 'ticket_resolved', 'Tiket Diselesaikan', 'Tiket sudah selesai.');
 
-        Mail::assertSent(TicketNotificationMail::class, fn (TicketNotificationMail $mail) => $mail->hasTo('penerima@adhi.co.id')
+        Mail::assertSent(TicketNotificationMail::class, fn (TicketNotificationMail $mail) => $mail->hasTo('penerima@example.com')
             && $mail->ticket->is($ticket)
             && $mail->body === 'Tiket sudah selesai.');
     }
@@ -80,7 +80,7 @@ class NotificationEmailTest extends TestCase
      */
     public function test_user_nonaktif_tidak_dikirimi_email_tapi_lonceng_tetap_tercatat(): void
     {
-        $user = $this->activeUser('keluar@adhi.co.id');
+        $user = $this->activeUser('keluar@example.com');
         $user->update(['status' => 'inactive']);
 
         NotificationService::notify($user, 'requester', $this->ticket(), 'ticket_resolved', 'Tiket Diselesaikan', 'Selesai.');
@@ -108,9 +108,9 @@ class NotificationEmailTest extends TestCase
 
     public function test_tautan_mengarah_ke_halaman_sesuai_peran_penerima_pada_tiket(): void
     {
-        $requester = $this->activeUser('requester@adhi.co.id');
-        $approver = $this->activeUser('approver@adhi.co.id');
-        $agentUser = $this->activeUser('agent@adhi.co.id');
+        $requester = $this->activeUser('requester@example.com');
+        $approver = $this->activeUser('approver@example.com');
+        $agentUser = $this->activeUser('agent@example.com');
         $agent = SupportAgent::create([
             'name' => 'Agent BPO', 'type' => 'it', 'is_active' => true, 'user_id' => $agentUser->id,
         ]);
@@ -139,7 +139,7 @@ class NotificationEmailTest extends TestCase
      */
     public function test_penerima_tanpa_peran_pada_tiket_diarahkan_ke_portal(): void
     {
-        $outsider = $this->activeUser('orang-lain@adhi.co.id');
+        $outsider = $this->activeUser('orang-lain@example.com');
 
         NotificationService::notify($outsider, 'requester', $this->ticket(), 'ticket_resolved', 'Tiket Diselesaikan', 'Selesai.');
 
@@ -156,7 +156,7 @@ class NotificationEmailTest extends TestCase
     {
         config(['helpdesk.public_url' => 'https://portal-sso.example.com/index.php/remote/new_remote/72//']);
 
-        $requester = $this->activeUser('requester@adhi.co.id');
+        $requester = $this->activeUser('requester@example.com');
         $ticket = $this->ticket(['requester_id' => $requester->id]);
 
         NotificationService::notify($requester, 'requester', $ticket, 'ticket_resolved', 'Tiket Diselesaikan', 'Selesai.');
@@ -169,7 +169,7 @@ class NotificationEmailTest extends TestCase
     {
         config(['helpdesk.public_url' => 'https://portal-sso.example.com/index.php/remote/new_remote/72//']);
 
-        NotificationService::notify($this->activeUser('orang-lain@adhi.co.id'), 'requester', $this->ticket(), 'ticket_resolved', 'Tiket Diselesaikan', 'Selesai.');
+        NotificationService::notify($this->activeUser('orang-lain@example.com'), 'requester', $this->ticket(), 'ticket_resolved', 'Tiket Diselesaikan', 'Selesai.');
 
         Mail::assertSent(TicketNotificationMail::class, fn (TicketNotificationMail $mail) => str_starts_with($mail->actionUrl, 'https://portal-sso.example.com/index.php/remote/new_remote/72//')
             && ! str_contains($mail->actionUrl, '192.168.'));
@@ -177,15 +177,15 @@ class NotificationEmailTest extends TestCase
 
     public function test_alamat_publik_tanpa_garis_miring_penutup_tetap_tersambung_benar(): void
     {
-        config(['helpdesk.public_url' => 'https://helpdesk.adhi.co.id']);
+        config(['helpdesk.public_url' => 'https://helpdesk.example.com']);
 
-        $requester = $this->activeUser('requester@adhi.co.id');
+        $requester = $this->activeUser('requester@example.com');
         $ticket = $this->ticket(['requester_id' => $requester->id]);
 
         NotificationService::notify($requester, 'requester', $ticket, 'ticket_resolved', 'Tiket Diselesaikan', 'Selesai.');
 
         Mail::assertSent(TicketNotificationMail::class, fn (TicketNotificationMail $mail) => $mail->actionUrl
-            === "https://helpdesk.adhi.co.id/requester/tickets/{$ticket->ticket_no}");
+            === "https://helpdesk.example.com/requester/tickets/{$ticket->ticket_no}");
     }
 
     public function test_subjek_email_memuat_nomor_tiket(): void
@@ -213,12 +213,12 @@ class NotificationEmailTest extends TestCase
             title: 'Tiket Diselesaikan',
             body: 'Tiket sudah selesai.',
             ticket: $ticket,
-            actionUrl: 'https://helpdesk.adhi.co.id/requester/tickets/1',
+            actionUrl: 'https://helpdesk.example.com/requester/tickets/1',
         ))->render();
 
         $this->assertStringContainsString('Andika Saputra', $html);
         $this->assertStringContainsString($ticket->ticket_no, $html);
-        $this->assertStringContainsString('https://helpdesk.adhi.co.id/requester/tickets/1', $html);
+        $this->assertStringContainsString('https://helpdesk.example.com/requester/tickets/1', $html);
         $this->assertStringContainsString('Buka Tiket', $html);
     }
 
@@ -229,7 +229,7 @@ class NotificationEmailTest extends TestCase
             title: 'Pengingat Sistem',
             body: 'Ada pembaruan untuk Anda.',
             ticket: null,
-            actionUrl: 'https://helpdesk.adhi.co.id',
+            actionUrl: 'https://helpdesk.example.com',
         ))->render();
 
         $this->assertStringContainsString('Ada pembaruan untuk Anda.', $html);
@@ -240,7 +240,7 @@ class NotificationEmailTest extends TestCase
     private function activeUser(?string $email = null): User
     {
         return User::factory()->create([
-            'email' => $email ?? 'uji'.random_int(1000, 9999).'@adhi.co.id',
+            'email' => $email ?? 'uji'.random_int(1000, 9999).'@example.com',
             'status' => 'active',
             'helpdesk_access' => 'enabled',
         ]);

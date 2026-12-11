@@ -82,7 +82,7 @@ export default function UserManagementConsole({ users: initialUsers, usersMeta, 
     }
 
     // Filter dan paginasi dikerjakan server. Daftar lengkapnya tidak pernah ada
-    // di browser — dengan 3.847 pegawai, memuatnya sekali saja sudah beberapa
+    // di browser — dengan ribuan pegawai, memuatnya sekali saja sudah beberapa
     // megabyte JSON tiap halaman dibuka.
     //
     // Dua hal yang dijaga di sini:
@@ -410,7 +410,7 @@ export default function UserManagementConsole({ users: initialUsers, usersMeta, 
                                     <td className="px-4 py-3 font-semibold text-gray-900 dark:text-ink-1">{u.name}</td>
                                     <td className="px-4 py-3 text-gray-600 dark:text-ink-2">
                                         <span>{u.nip || '—'}</span>
-                                        {/* Asal-usul akun. Sesudah sinkronisasi pertama, 3.847 pegawai
+                                        {/* Asal-usul akun. Sesudah sinkronisasi pertama, ribuan pegawai
                                             sungguhan berbaur dengan sisa akun seed, dan tanpa penanda ini
                                             tidak ada cara membedakannya saat bersih-bersih. Dibaca dari
                                             kolom synced_at, bukan ditebak dari bentuk NPP — satu NPP asli

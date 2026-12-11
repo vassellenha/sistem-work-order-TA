@@ -9,8 +9,8 @@ use Illuminate\Support\Facades\Schema;
  * `users.email` menjadi nullable — tetap unique.
  *
  * Bukan pelonggaran validasi, melainkan pengakuan atas bentuk data sumbernya:
- * dari 3.847 pegawai yang dikirim API perusahaan
- * (mobile.adhi.co.id/api/index.php/v2/kms2/karyawan/all), 1.278 orang (33%)
+ * dari ribuan pegawai yang dikirim API perusahaan
+ * (endpoint karyawan), sebagian
  * memang tidak punya alamat surel korporat. NULL menyatakan "tidak diketahui";
  * string kosong menyatakan "alamatnya adalah kekosongan" — dan yang kedua itu
  * bohong sekaligus mustahil disimpan, karena unique index hanya sanggup memuat

@@ -169,15 +169,15 @@ class DevLoginController extends Controller
      *
      * LOWER() di kedua sisi supaya perilakunya sama di MySQL (collation-nya
      * umumnya sudah case-insensitive) dan SQLite (yang `=`-nya tidak) — tanpa
-     * ini, "Andika@adhi.co.id" gagal di tes tapi berhasil di server, atau
+     * ini, "Andika@example.com" gagal di tes tapi berhasil di server, atau
      * sebaliknya.
      *
      * Lebih dari satu akun cocok = DITOLAK, bukan diambil yang pertama.
      *
      * Ada indeks unik `users_email_unique`, tapi itu TIDAK menutup celahnya:
      * keunikan diperiksa apa adanya, sedangkan pencarian di sini lewat LOWER().
-     * Di basis data yang perbandingannya peka huruf besar-kecil, "A@adhi.co.id"
-     * dan "a@adhi.co.id" adalah dua baris yang sah menurut indeks — dan
+     * Di basis data yang perbandingannya peka huruf besar-kecil, "A@example.com"
+     * dan "a@example.com" adalah dua baris yang sah menurut indeks — dan
      * keduanya cocok dengan satu pencarian yang sama. Mengambil yang pertama
      * diam-diam berarti kadang masuk sebagai orang yang salah, persis kekeliruan
      * yang paling sulit disadari saat sedang menguji hak akses.

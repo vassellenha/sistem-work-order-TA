@@ -45,7 +45,7 @@ class UserRoleController extends Controller
      *
      * Sebelum ada paginasi, layar ini memuat SELURUH tabel `users` sekaligus.
      * Dengan 28 akun seed itu tak terasa; begitu sinkronisasi direktori masuk
-     * angkanya jadi 3.847, dan tiap kali halaman dibuka seluruhnya ditarik ke
+     * angkanya jadi ribuan, dan tiap kali halaman dibuka seluruhnya ditarik ke
      * memori lalu dikirim ke React sebagai satu blok JSON berukuran megabyte.
      * Batasnya di sini, bukan di komponen, karena yang mahal adalah query dan
      * payload-nya — memotong di sisi klien tidak menghemat apa pun.
@@ -63,7 +63,7 @@ class UserRoleController extends Controller
             'usersMeta' => $this->pageMeta($page),
             // Statistik dihitung dengan COUNT di database, bukan dari daftar yang
             // dikirim. Sejak daftarnya cuma satu halaman, menghitungnya di React
-            // akan melaporkan "25 user" untuk perusahaan berisi 3.847 orang.
+            // akan melaporkan "25 user" untuk perusahaan berisi ribuan orang.
             'userStats' => $this->userStats(),
             'roles' => $roles->map($this->presentRole(...)),
             'permissionModules' => PermissionCatalog::modules(),
@@ -240,7 +240,7 @@ class UserRoleController extends Controller
      * memakai kata yang sama.
      *
      * Begitu data pegawai ditarik dari API perusahaan, `unit` diisi `dept_name`
-     * milik ADHI (lihat claim map di config/integrations.php) — nama departemen
+     * milik perusahaan (lihat claim map di config/integrations.php) — nama departemen
      * sungguhan yang tidak satu pun ada di daftar karangan itu. Hasilnya:
      * setiap pilihan mengembalikan nol baris, dan filternya tampak "tidak
      * berfungsi" padahal justru bekerja dengan benar atas nilai yang memang tidak
@@ -702,11 +702,11 @@ class UserRoleController extends Controller
             'last_login' => $u->last_login_at?->format('d M Y, H:i') ?? '-',
             'joined_at' => $u->created_at->format('d F Y'),
             // Asal-usul akun. Setelah sync pertama tabel ini bercampur antara
-            // 3.847 pegawai sungguhan dan sisa akun seed, dan bedanya menentukan
+            // ribuan pegawai sungguhan dan sisa akun seed, dan bedanya menentukan
             // keputusan nyata — siapa yang aman dihapus saat bersih-bersih, dan
             // siapa yang akan ikut dinonaktifkan kalau deactivate_missing
             // dinyalakan. Dibaca dari kolom, bukan ditebak dari bentuk NPP:
-            // satu dari 3.847 NPP asli ternyata murni angka seperti NIP seed.
+            // satu dari ribuan NPP asli ternyata murni angka seperti NIP seed.
             'from_directory' => $u->synced_at !== null,
             'synced_at' => $u->synced_at?->format('d M Y, H:i'),
         ];

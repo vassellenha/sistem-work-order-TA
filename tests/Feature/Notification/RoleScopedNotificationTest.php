@@ -33,7 +33,7 @@ final class RoleScopedNotificationTest extends TestCase
     {
         $user = User::factory()->create([
             'name' => 'Hana Pertiwi',
-            'email' => 'marcell.duaperan@adhi.co.id',
+            'email' => 'marcell.duaperan@example.com',
             'status' => 'active',
             'helpdesk_access' => 'enabled',
         ]);

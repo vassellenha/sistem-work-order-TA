@@ -107,14 +107,14 @@ final class TicketAttachmentAccessTest extends TestCase
 
     public function test_pengunjung_yang_belum_login_tidak_bisa_mengunduh_lampiran(): void
     {
-        [$ticket, $attachment] = $this->ticketWithAttachment($this->user('pemilik@adhi.co.id'));
+        [$ticket, $attachment] = $this->ticketWithAttachment($this->user('pemilik@example.com'));
 
         $this->get($this->url($ticket, $attachment))->assertRedirect(route('login'));
     }
 
     public function test_pemilik_tiket_bisa_mengunduh_lampirannya(): void
     {
-        $pemilik = $this->user('pemilik@adhi.co.id');
+        $pemilik = $this->user('pemilik@example.com');
         [$ticket, $attachment] = $this->ticketWithAttachment($pemilik);
 
         $response = $this->actingAs($pemilik)->get($this->url($ticket, $attachment));
@@ -125,16 +125,16 @@ final class TicketAttachmentAccessTest extends TestCase
 
     public function test_requester_lain_ditolak(): void
     {
-        [$ticket, $attachment] = $this->ticketWithAttachment($this->user('pemilik@adhi.co.id'));
-        $orangLain = $this->user('orang.lain@adhi.co.id');
+        [$ticket, $attachment] = $this->ticketWithAttachment($this->user('pemilik@example.com'));
+        $orangLain = $this->user('orang.lain@example.com');
 
         $this->actingAs($orangLain)->get($this->url($ticket, $attachment))->assertForbidden();
     }
 
     public function test_approver_tiket_boleh_melihat(): void
     {
-        $pemilik = $this->user('pemilik@adhi.co.id');
-        $approver = $this->user('approver@adhi.co.id', 'approver');
+        $pemilik = $this->user('pemilik@example.com');
+        $approver = $this->user('approver@example.com', 'approver');
         [$ticket, $attachment] = $this->ticketWithAttachment($pemilik, $approver);
 
         $this->actingAs($approver)->get($this->url($ticket, $attachment))->assertOk();
@@ -142,8 +142,8 @@ final class TicketAttachmentAccessTest extends TestCase
 
     public function test_administrator_boleh_melihat(): void
     {
-        [$ticket, $attachment] = $this->ticketWithAttachment($this->user('pemilik@adhi.co.id'));
-        $admin = $this->user('admin@adhi.co.id', 'admin');
+        [$ticket, $attachment] = $this->ticketWithAttachment($this->user('pemilik@example.com'));
+        $admin = $this->user('admin@example.com', 'admin');
 
         $this->actingAs($admin)->get($this->url($ticket, $attachment))->assertOk();
     }
@@ -156,10 +156,10 @@ final class TicketAttachmentAccessTest extends TestCase
      */
     public function test_lampiran_milik_tiket_lain_tidak_bisa_diambil_lewat_tiket_sendiri(): void
     {
-        $korban = $this->user('korban@adhi.co.id');
+        $korban = $this->user('korban@example.com');
         [, $attachmentKorban] = $this->ticketWithAttachment($korban);
 
-        $penyerang = $this->user('penyerang@adhi.co.id');
+        $penyerang = $this->user('penyerang@example.com');
         [$ticketPenyerang] = $this->ticketWithAttachment($penyerang);
 
         $this->actingAs($penyerang)
@@ -169,7 +169,7 @@ final class TicketAttachmentAccessTest extends TestCase
 
     public function test_berkas_tidak_lagi_disimpan_di_disk_publik(): void
     {
-        $pemilik = $this->user('pemilik@adhi.co.id');
+        $pemilik = $this->user('pemilik@example.com');
         [, $attachment] = $this->ticketWithAttachment($pemilik);
 
         $this->assertStringNotContainsString('/storage/', route('tickets.attachment.show', [$attachment->ticket, $attachment]));

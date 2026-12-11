@@ -102,14 +102,14 @@ final class CommentAttachmentAccessTest extends TestCase
 
     public function test_pengunjung_yang_belum_login_ditolak(): void
     {
-        [$ticket, $comment] = $this->ticketWithComment($this->user('pemilik@adhi.co.id'));
+        [$ticket, $comment] = $this->ticketWithComment($this->user('pemilik@example.com'));
 
         $this->get($this->url($ticket, $comment))->assertRedirect(route('login'));
     }
 
     public function test_pemilik_tiket_bisa_membuka_lampiran_komentar(): void
     {
-        $pemilik = $this->user('pemilik@adhi.co.id');
+        $pemilik = $this->user('pemilik@example.com');
         [$ticket, $comment] = $this->ticketWithComment($pemilik);
 
         $response = $this->actingAs($pemilik)->get($this->url($ticket, $comment));
@@ -120,18 +120,18 @@ final class CommentAttachmentAccessTest extends TestCase
 
     public function test_requester_lain_ditolak(): void
     {
-        [$ticket, $comment] = $this->ticketWithComment($this->user('pemilik@adhi.co.id'));
+        [$ticket, $comment] = $this->ticketWithComment($this->user('pemilik@example.com'));
 
-        $this->actingAs($this->user('orang.lain@adhi.co.id'))
+        $this->actingAs($this->user('orang.lain@example.com'))
             ->get($this->url($ticket, $comment))
             ->assertForbidden();
     }
 
     public function test_komentar_milik_tiket_lain_tidak_bisa_diambil_lewat_tiket_sendiri(): void
     {
-        [, $komentarKorban] = $this->ticketWithComment($this->user('korban@adhi.co.id'));
+        [, $komentarKorban] = $this->ticketWithComment($this->user('korban@example.com'));
 
-        $penyerang = $this->user('penyerang@adhi.co.id');
+        $penyerang = $this->user('penyerang@example.com');
         [$ticketPenyerang] = $this->ticketWithComment($penyerang);
 
         $this->actingAs($penyerang)
@@ -141,7 +141,7 @@ final class CommentAttachmentAccessTest extends TestCase
 
     public function test_komentar_tanpa_lampiran_menjawab_404(): void
     {
-        $pemilik = $this->user('pemilik@adhi.co.id');
+        $pemilik = $this->user('pemilik@example.com');
         [$ticket] = $this->ticketWithComment($pemilik);
 
         $kosong = $ticket->comments()->create([

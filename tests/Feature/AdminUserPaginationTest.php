@@ -11,7 +11,7 @@ use Tests\TestCase;
 /**
  * Layar User Management dulu memuat SELURUH tabel `users` tiap kali dibuka.
  * Dengan 28 akun seed itu tidak terasa; setelah sinkronisasi direktori
- * perusahaan angkanya jadi 3.847, dan seluruhnya ditarik ke memori lalu dikirim
+ * perusahaan angkanya jadi ribuan, dan seluruhnya ditarik ke memori lalu dikirim
  * ke React sebagai satu blok JSON megabyte-an.
  *
  * Tes ini menjaga dua hal yang mudah rusak diam-diam saat filter dipindah dari
@@ -48,7 +48,7 @@ class AdminUserPaginationTest extends TestCase
 
     /**
      * Angka kartu statistik dihitung COUNT di database. Kalau dihitung dari
-     * daftar yang dikirim, perusahaan berisi 3.847 orang akan dilaporkan sebagai
+     * daftar yang dikirim, perusahaan berisi ribuan orang akan dilaporkan sebagai
      * "25 user" — salah, dan salahnya tidak kelihatan seperti bug.
      */
     public function test_statistik_dihitung_dari_seluruh_tabel_bukan_satu_halaman(): void

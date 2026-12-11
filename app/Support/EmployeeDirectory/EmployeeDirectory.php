@@ -3,7 +3,7 @@
 namespace App\Support\EmployeeDirectory;
 
 /**
- * One method, one contract: every source of employee master data (the ADHI
+ * One method, one contract: every source of employee master data (the company
  * portal API, a CSV drop, a local fixture) is wrapped behind this so the sync
  * never knows which one is active. Swapping sources is a one-line config change.
  */

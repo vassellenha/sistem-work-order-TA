@@ -43,10 +43,10 @@ class RichTextTest extends TestCase
 
     public function test_tautan_javascript_dibuang_dan_tautan_sah_dibuka_di_tab_baru(): void
     {
-        $bersih = RichText::sanitize('<p><a href="javascript:alert(1)">jahat</a> <a href="https://adhi.co.id">sah</a></p>');
+        $bersih = RichText::sanitize('<p><a href="javascript:alert(1)">jahat</a> <a href="https://example.com">sah</a></p>');
 
         $this->assertStringNotContainsString('javascript', $bersih);
-        $this->assertStringContainsString('href="https://adhi.co.id"', $bersih);
+        $this->assertStringContainsString('href="https://example.com"', $bersih);
         $this->assertStringContainsString('target="_blank"', $bersih);
         $this->assertStringContainsString('rel="noopener noreferrer nofollow"', $bersih);
     }

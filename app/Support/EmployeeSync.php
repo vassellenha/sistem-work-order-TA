@@ -230,7 +230,7 @@ class EmployeeSync
          |
          | `users.email` unique: string kosong hanya boleh ada SATU baris, jadi
          | menuliskan "" akan meloloskan pegawai pertama tanpa email lalu
-         | menabrakkan 1.277 sisanya ke unique index — mematikan sync di tengah
+         | menabrakkan sisanya sisanya ke unique index — mematikan sync di tengah
          | jalan setelah sebagian orang sudah dibuat. NULL boleh berulang.
          |
          | Diletakkan di sini, bukan di createUser(), supaya diffRow() ikut

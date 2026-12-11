@@ -13,11 +13,11 @@ use Tests\TestCase;
 /**
  * `users.synced_at` membedakan pegawai dari direktori perusahaan dengan akun
  * lokal (seed, buatan Admin, sisa uji coba). Sesudah sinkronisasi pertama tabel
- * ini bercampur — 3.847 orang sungguhan di antara puluhan akun lokal — dan
+ * ini bercampur — ribuan orang sungguhan di antara puluhan akun lokal — dan
  * bedanya menentukan siapa yang aman dihapus saat bersih-bersih.
  *
  * Sempat dipertimbangkan menebaknya dari bentuk NPP (asli berhuruf, seed murni
- * angka). Ditolak: dari 3.847 NPP sungguhan ada 168 pola dan satu di antaranya
+ * angka). Ditolak: dari ribuan NPP sungguhan ada banyak pola dan satu di antaranya
  * murni angka, jadi tebakan itu akan salah menandai seorang pegawai sungguhan
  * sebagai sampah — tepat pada keputusan yang paling tidak boleh salah.
  */
@@ -96,7 +96,7 @@ class EmployeeSyncOriginMarkerTest extends TestCase
     }
 
     /**
-     * NPP murni angka memang ada di data sungguhan — satu dari 3.847. Ia harus
+     * NPP murni angka memang ada di data sungguhan — satu dari ribuan. Ia harus
      * ditandai seperti pegawai lain, bukan disangka akun seed karena bentuknya.
      */
     public function test_npp_yang_murni_angka_tetap_ditandai_sebagai_direktori(): void
@@ -114,7 +114,7 @@ class EmployeeSyncOriginMarkerTest extends TestCase
         return [
             'npp' => $npp,
             'name' => $name,
-            'email' => strtolower(str_replace(' ', '.', $name)).'@adhi.test',
+            'email' => strtolower(str_replace(' ', '.', $name)).'@example.test',
             'active' => 'Y',
             'job_position' => 'Staff',
         ];

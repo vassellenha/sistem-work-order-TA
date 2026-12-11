@@ -11,9 +11,9 @@ use Illuminate\Support\Facades\Config;
 use Tests\TestCase;
 
 /**
- * 1.278 of the 3.847 employees the ADHI API sends have no corporate email
+ * Many of the employees the employee API sends have no corporate email
  * (verified 2026-08-10). `users.email` is unique, so writing them as "" lets the
- * first one through and collides the other 1.277 — aborting the sync partway,
+ * first one through and collides the other sisanya — aborting the sync partway,
  * after some employees have already been created. Blank now becomes NULL, which
  * a unique index accepts any number of times.
  *
@@ -71,11 +71,11 @@ class EmployeeSyncBlankEmailTest extends TestCase
 
     public function test_email_yang_terisi_tetap_ditulis_apa_adanya(): void
     {
-        $this->writeFixture([$this->row('B/22/07/2410/82', 'Punya Email', 'punya.email@adhi.co.id')]);
+        $this->writeFixture([$this->row('B/22/07/2410/82', 'Punya Email', 'punya.email@example.com')]);
 
         EmployeeSync::run();
 
-        $this->assertSame('punya.email@adhi.co.id', User::where('nip', 'B/22/07/2410/82')->firstOrFail()->email);
+        $this->assertSame('punya.email@example.com', User::where('nip', 'B/22/07/2410/82')->firstOrFail()->email);
     }
 
     /**
@@ -88,7 +88,7 @@ class EmployeeSyncBlankEmailTest extends TestCase
     {
         User::factory()->create([
             'nip' => 'B/22/07/2410/83',
-            'email' => 'sudah.ada@adhi.co.id',
+            'email' => 'sudah.ada@example.com',
             'status' => 'active',
             'helpdesk_access' => 'enabled',
         ]);
@@ -97,7 +97,7 @@ class EmployeeSyncBlankEmailTest extends TestCase
 
         EmployeeSync::run();
 
-        $this->assertSame('sudah.ada@adhi.co.id', User::where('nip', 'B/22/07/2410/83')->firstOrFail()->email);
+        $this->assertSame('sudah.ada@example.com', User::where('nip', 'B/22/07/2410/83')->firstOrFail()->email);
     }
 
     /** @return array<string,mixed> */

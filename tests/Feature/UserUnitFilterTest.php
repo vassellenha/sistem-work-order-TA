@@ -15,7 +15,7 @@ use Tests\TestCase;
  * Pilihan dropdown-nya harus datang dari isi tabel, bukan dari daftar tetap.
  * Dulu daftarnya daftar statis — delapan nama karangan dari masa
  * mockup — sementara penyaringnya mencocokkan persis ke `users.unit`. Begitu
- * data pegawai ditarik dari API perusahaan, `unit` berisi nama departemen ADHI
+ * data pegawai ditarik dari API perusahaan, `unit` berisi nama departemen perusahaan
  * yang sungguhan dan tak satu pun cocok, jadi setiap pilihan mengembalikan nol
  * baris.
  *

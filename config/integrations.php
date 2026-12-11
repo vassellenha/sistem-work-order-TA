@@ -4,7 +4,7 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | ADHI Employee Directory
+    | Employee Directory
     |--------------------------------------------------------------------------
     |
     | Hanya driver "mock" yang tersedia: membaca fixture lokal (data karangan)
@@ -24,7 +24,7 @@ return [
         | (storage/app/private/ diabaikan seluruhnya) lalu arahkan ke situ untuk
         | mengembangkan dengan data sungguhan tanpa menyentuh jaringan.
         |
-        | JANGAN pernah menimpa fixture bawaan dengan tarikan asli: 3.847 nama,
+        | JANGAN pernah menimpa fixture bawaan dengan tarikan asli: ribuan nama,
         | nomor telepon, dan surel karyawan akan masuk ke riwayat git secara
         | permanen, dan riwayat git tidak bisa benar-benar dibersihkan setelah
         | ter-push.

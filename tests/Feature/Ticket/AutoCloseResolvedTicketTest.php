@@ -40,7 +40,7 @@ final class AutoCloseResolvedTicketTest extends TestCase
 
         $user = User::factory()->create([
             'name' => 'Andika Saputra',
-            'email' => 'andi.autoclose@adhi.co.id',
+            'email' => 'andi.autoclose@example.com',
             'status' => 'active',
             'helpdesk_access' => 'enabled',
         ]);
@@ -178,7 +178,7 @@ final class AutoCloseResolvedTicketTest extends TestCase
 
     public function test_penutupan_otomatis_meninggalkan_jejak_audit(): void
     {
-        User::factory()->create(['email' => 'admin.autoclose@adhi.co.id'])
+        User::factory()->create(['email' => 'admin.autoclose@example.com'])
             ->roles()->attach(Role::firstOrCreate(
                 ['name' => 'Administrator'],
                 ['type' => 'system', 'status' => 'active'],

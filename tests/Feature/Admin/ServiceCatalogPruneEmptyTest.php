@@ -155,7 +155,7 @@ final class ServiceCatalogPruneEmptyTest extends TestCase
     public function test_layanan_hanya_dihapus_kalau_id_nya_disebut(): void
     {
         $sampah = ServiceCatalogService::create(['name' => 'Vito Pemay']);
-        $sengaja = ServiceCatalogService::create(['name' => 'ADHISEHAT']);
+        $sengaja = ServiceCatalogService::create(['name' => 'LAYANANSEHAT']);
 
         $this->artisan("catalog:prune-empty --drop-service={$sampah->id}")->assertExitCode(0);
 

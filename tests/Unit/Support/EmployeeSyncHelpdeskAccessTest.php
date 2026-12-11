@@ -70,7 +70,7 @@ class EmployeeSyncHelpdeskAccessTest extends TestCase
     }
 
     /**
-     * Shaped like the real ADHI payload (verified 2026-08-10): `npp` not `nip`,
+     * Shaped like the real employee payload: `npp` not `nip`,
      * `name` not `nama_lengkap`, and `active` carrying "Y"/"N" rather than
      * "AKTIF"/"NONAKTIF". Reads the field map from the app config on purpose —
      * that makes this test a canary: change config/integrations.php without
@@ -84,7 +84,7 @@ class EmployeeSyncHelpdeskAccessTest extends TestCase
         return [
             'npp' => $npp,
             'name' => $name,
-            'email' => $email ?? strtolower(str_replace(' ', '.', $name)).'@adhi.test',
+            'email' => $email ?? strtolower(str_replace(' ', '.', $name)).'@example.test',
             'active' => $activeCode,
             'job_position' => 'Staff',
         ];

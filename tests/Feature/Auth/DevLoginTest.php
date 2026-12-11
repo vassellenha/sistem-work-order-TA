@@ -48,27 +48,27 @@ final class DevLoginTest extends TestCase
 
     public function test_masuk_dengan_email(): void
     {
-        $user = $this->user(['email' => 'andi@adhi.co.id'], ['requester']);
+        $user = $this->user(['email' => 'andi@example.com'], ['requester']);
 
-        $this->masuk('andi@adhi.co.id')->assertRedirect(route('dashboard.requester'));
+        $this->masuk('andi@example.com')->assertRedirect(route('dashboard.requester'));
 
         $this->assertAuthenticatedAs($user);
     }
 
     public function test_email_tidak_peduli_besar_kecil_huruf(): void
     {
-        $user = $this->user(['email' => 'andi@adhi.co.id'], ['requester']);
+        $user = $this->user(['email' => 'andi@example.com'], ['requester']);
 
-        $this->masuk('ANDI@ADHI.co.id')->assertRedirect(route('dashboard.requester'));
+        $this->masuk('ANDI@example.com')->assertRedirect(route('dashboard.requester'));
 
         $this->assertAuthenticatedAs($user);
     }
 
     public function test_identitas_tak_dikenal_ditolak(): void
     {
-        $this->user(['email' => 'andi@adhi.co.id'], ['requester']);
+        $this->user(['email' => 'andi@example.com'], ['requester']);
 
-        $this->masuk('bukan.siapa.siapa@adhi.co.id')->assertSessionHasErrors('email');
+        $this->masuk('bukan.siapa.siapa@example.com')->assertSessionHasErrors('email');
 
         $this->assertGuest();
     }
@@ -102,28 +102,28 @@ final class DevLoginTest extends TestCase
      */
     public function test_email_yang_hanya_beda_kapitalisasi_ditolak_bukan_ditebak(): void
     {
-        $this->user(['email' => 'kembar@adhi.co.id'], ['requester']);
-        $this->user(['email' => 'Kembar@adhi.co.id'], ['approver']);
+        $this->user(['email' => 'kembar@example.com'], ['requester']);
+        $this->user(['email' => 'Kembar@example.com'], ['approver']);
 
-        $this->masuk('kembar@adhi.co.id')->assertSessionHasErrors('email');
+        $this->masuk('kembar@example.com')->assertSessionHasErrors('email');
 
         $this->assertGuest();
     }
 
     public function test_akun_nonaktif_ditolak(): void
     {
-        $this->user(['email' => 'resign@adhi.co.id', 'status' => 'inactive'], ['requester']);
+        $this->user(['email' => 'resign@example.com', 'status' => 'inactive'], ['requester']);
 
-        $this->masuk('resign@adhi.co.id')->assertSessionHasErrors('email');
+        $this->masuk('resign@example.com')->assertSessionHasErrors('email');
 
         $this->assertGuest();
     }
 
     public function test_administrator_masuk_lewat_pintu_admin(): void
     {
-        $admin = $this->user(['email' => 'marcell@adhi.co.id'], ['requester', 'admin']);
+        $admin = $this->user(['email' => 'marcell@example.com'], ['requester', 'admin']);
 
-        $this->masuk('marcell@adhi.co.id', admin: true)->assertRedirect(route('admin.dashboard'));
+        $this->masuk('marcell@example.com', admin: true)->assertRedirect(route('admin.dashboard'));
 
         $this->assertAuthenticatedAs($admin);
     }
@@ -135,16 +135,16 @@ final class DevLoginTest extends TestCase
      */
     public function test_administrator_lewat_pintu_biasa_mendarat_di_layar_pegawai(): void
     {
-        $this->user(['email' => 'marcell@adhi.co.id'], ['requester', 'admin']);
+        $this->user(['email' => 'marcell@example.com'], ['requester', 'admin']);
 
-        $this->masuk('marcell@adhi.co.id')->assertRedirect(route('dashboard.requester'));
+        $this->masuk('marcell@example.com')->assertRedirect(route('dashboard.requester'));
     }
 
     public function test_pintu_admin_menolak_akun_tanpa_role_administrator(): void
     {
-        $this->user(['email' => 'andi@adhi.co.id'], ['requester']);
+        $this->user(['email' => 'andi@example.com'], ['requester']);
 
-        $this->masuk('andi@adhi.co.id', admin: true)->assertSessionHasErrors('email');
+        $this->masuk('andi@example.com', admin: true)->assertSessionHasErrors('email');
 
         // Ditolak DAN tidak ditinggalkan setengah masuk.
         $this->assertGuest();
@@ -153,11 +153,11 @@ final class DevLoginTest extends TestCase
     /** Tautan dalam (mis. dari email notifikasi) tetap dituju — bila berhak. */
     public function test_tujuan_semula_dihormati_bila_berhak(): void
     {
-        $this->user(['email' => 'karina@adhi.co.id'], ['requester', 'approver']);
+        $this->user(['email' => 'karina@example.com'], ['requester', 'approver']);
 
         $this->get(route('dashboard.approver'))->assertRedirect(route('login'));
 
-        $this->masuk('karina@adhi.co.id')->assertRedirect(route('dashboard.approver'));
+        $this->masuk('karina@example.com')->assertRedirect(route('dashboard.approver'));
     }
 
     /**
@@ -167,16 +167,16 @@ final class DevLoginTest extends TestCase
      */
     public function test_tujuan_semula_diabaikan_bila_tidak_berhak(): void
     {
-        $this->user(['email' => 'andi@adhi.co.id'], ['requester']);
+        $this->user(['email' => 'andi@example.com'], ['requester']);
 
         $this->get(route('dashboard.support'))->assertRedirect(route('login'));
 
-        $this->masuk('andi@adhi.co.id')->assertRedirect(route('dashboard.requester'));
+        $this->masuk('andi@example.com')->assertRedirect(route('dashboard.requester'));
     }
 
     public function test_keluar_memutus_sesi(): void
     {
-        $user = $this->user(['email' => 'andi@adhi.co.id'], ['requester']);
+        $user = $this->user(['email' => 'andi@example.com'], ['requester']);
         $this->actingAs($user);
 
         $this->post(route('logout'))->assertRedirect(route('login'));
@@ -186,9 +186,9 @@ final class DevLoginTest extends TestCase
 
     public function test_user_tanpa_role_diantar_ke_portal_yang_menjelaskan(): void
     {
-        $this->user(['email' => 'baru@adhi.co.id']);
+        $this->user(['email' => 'baru@example.com']);
 
-        $this->masuk('baru@adhi.co.id')->assertRedirect(route('portal.index'));
+        $this->masuk('baru@example.com')->assertRedirect(route('portal.index'));
 
         $this->get(route('portal.index'))
             ->assertOk()
@@ -213,11 +213,11 @@ final class DevLoginTest extends TestCase
     public function test_di_produksi_pengiriman_identitas_ditolak_mentah(): void
     {
         config(['helpdesk.dev_login' => false]);
-        $this->user(['email' => 'andi@adhi.co.id'], ['requester']);
+        $this->user(['email' => 'andi@example.com'], ['requester']);
 
         // 404, bukan sekadar gagal masuk: rutenya memang tidak ada di sana.
-        $this->masuk('andi@adhi.co.id')->assertNotFound();
-        $this->masuk('andi@adhi.co.id', admin: true)->assertNotFound();
+        $this->masuk('andi@example.com')->assertNotFound();
+        $this->masuk('andi@example.com', admin: true)->assertNotFound();
 
         $this->assertGuest();
     }

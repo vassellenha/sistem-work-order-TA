@@ -27,7 +27,7 @@ final class LoginAuditTest extends TestCase
 {
     use RefreshDatabase;
 
-    private function pegawai(string $email = 'andi@adhi.co.id'): User
+    private function pegawai(string $email = 'andi@example.com'): User
     {
         $user = User::factory()->create([
             'name' => 'Andika Saputra',
@@ -53,7 +53,7 @@ final class LoginAuditTest extends TestCase
     {
         $user = $this->pegawai();
 
-        $this->post(route('login.attempt'), ['email' => 'andi@adhi.co.id'])
+        $this->post(route('login.attempt'), ['email' => 'andi@example.com'])
             ->assertRedirect(route('dashboard.requester'));
 
         $baris = $this->barisLogin();
@@ -65,13 +65,13 @@ final class LoginAuditTest extends TestCase
 
     public function test_login_lewat_pintu_admin_juga_tercatat(): void
     {
-        $admin = $this->pegawai('marcell@adhi.co.id');
+        $admin = $this->pegawai('marcell@example.com');
         $admin->roles()->attach(Role::firstOrCreate(
             ['name' => RoleRegistry::roleNameFor('admin')],
             ['type' => 'system', 'status' => 'active'],
         )->id);
 
-        $this->post(route('admin.login.attempt'), ['email' => 'marcell@adhi.co.id'])
+        $this->post(route('admin.login.attempt'), ['email' => 'marcell@example.com'])
             ->assertRedirect(route('admin.dashboard'));
 
         $this->assertCount(1, $this->barisLogin());
@@ -81,7 +81,7 @@ final class LoginAuditTest extends TestCase
     {
         $this->pegawai();
 
-        $this->post(route('login.attempt'), ['email' => 'bukan.siapa.siapa@adhi.co.id'])
+        $this->post(route('login.attempt'), ['email' => 'bukan.siapa.siapa@example.com'])
             ->assertSessionHasErrors('email');
 
         $this->assertCount(0, $this->barisLogin());
@@ -89,10 +89,10 @@ final class LoginAuditTest extends TestCase
 
     public function test_akun_nonaktif_ditolak_tanpa_dicatat_sebagai_login(): void
     {
-        $user = $this->pegawai('resign@adhi.co.id');
+        $user = $this->pegawai('resign@example.com');
         $user->update(['status' => 'inactive']);
 
-        $this->post(route('login.attempt'), ['email' => 'resign@adhi.co.id'])
+        $this->post(route('login.attempt'), ['email' => 'resign@example.com'])
             ->assertSessionHasErrors('email');
 
         $this->assertCount(0, $this->barisLogin());
@@ -118,7 +118,7 @@ final class LoginAuditTest extends TestCase
     {
         $this->pegawai();
 
-        $this->post(route('login.attempt'), ['email' => 'andi@adhi.co.id']);
+        $this->post(route('login.attempt'), ['email' => 'andi@example.com']);
 
         $this->assertSame(
             ['Requester'],

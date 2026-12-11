@@ -60,11 +60,11 @@ final class RefusedLoginAuditTest extends TestCase
     public function test_akses_helpdesk_dimatikan_admin_tercatat_saat_ditolak_di_pintu_email(): void
     {
         $user = $this->user([
-            'email' => 'dimatikan@adhi.co.id',
+            'email' => 'dimatikan@example.com',
             'helpdesk_access' => 'disabled',
         ]);
 
-        $this->post(route('login.attempt'), ['email' => 'dimatikan@adhi.co.id'])
+        $this->post(route('login.attempt'), ['email' => 'dimatikan@example.com'])
             ->assertSessionHasErrors('email');
 
         $this->assertGuest();
@@ -87,12 +87,12 @@ final class RefusedLoginAuditTest extends TestCase
     public function test_alasan_penolakan_ikut_dicatat(): void
     {
         $user = $this->user([
-            'email' => 'duaalasan@adhi.co.id',
+            'email' => 'duaalasan@example.com',
             'status' => 'inactive',
             'helpdesk_access' => 'disabled',
         ]);
 
-        $this->post(route('login.attempt'), ['email' => 'duaalasan@adhi.co.id']);
+        $this->post(route('login.attempt'), ['email' => 'duaalasan@example.com']);
 
         $entry = $this->refusedEntries()->first();
 
@@ -103,9 +103,9 @@ final class RefusedLoginAuditTest extends TestCase
 
     public function test_login_yang_berhasil_tidak_menulis_baris_penolakan(): void
     {
-        $this->user(['email' => 'sehat@adhi.co.id']);
+        $this->user(['email' => 'sehat@example.com']);
 
-        $this->post(route('login.attempt'), ['email' => 'sehat@adhi.co.id'])
+        $this->post(route('login.attempt'), ['email' => 'sehat@example.com'])
             ->assertRedirect(route('dashboard.requester'));
 
         $this->assertCount(0, $this->refusedEntries());
@@ -120,7 +120,7 @@ final class RefusedLoginAuditTest extends TestCase
      */
     public function test_email_tanpa_akun_tidak_menulis_baris_audit(): void
     {
-        $this->post(route('login.attempt'), ['email' => 'bukan.siapa-siapa@adhi.co.id'])
+        $this->post(route('login.attempt'), ['email' => 'bukan.siapa-siapa@example.com'])
             ->assertSessionHasErrors('email');
 
         $this->assertCount(0, $this->refusedEntries());

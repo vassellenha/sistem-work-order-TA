@@ -5,7 +5,7 @@ namespace App\Support\EmployeeDirectory;
 use Illuminate\Support\Facades\Log;
 
 /**
- * Offline stand-in for the ADHI employee API: reads a JSON fixture shaped like
+ * Offline stand-in for the company employee API: reads a JSON fixture shaped like
  * the payload we expect. Lets the whole sync — mapping, matching, create,
  * update, audit — run and be tested before any credential exists.
  *
