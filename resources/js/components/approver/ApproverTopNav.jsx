@@ -134,11 +134,11 @@ export default function ApproverTopNav({ notifications = [], unreadCount: unread
                         <span className="block text-[13px] font-semibold text-gray-900 dark:text-ink-1">{user.name ?? 'User'}</span>
                         <span className="block text-[11px] text-gray-400 dark:text-ink-3">{user.title ?? ''}</span>
                     </span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-gray-400 dark:text-ink-3"><path d="m6 9 6 6 6-6"/></svg>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={`text-gray-400 dark:text-ink-3 transition-transform duration-200 ease-out ${profileOpen ? 'rotate-180' : ''}`}><path d="m6 9 6 6 6-6"/></svg>
                 </button>
 
                 {profileOpen && (
-                    <div className="absolute right-0 top-[54px] z-50 w-[250px] overflow-hidden rounded-lg border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-1.5 shadow-md">
+                    <div className="enter-pop absolute right-0 top-[54px] z-50 w-[290px] origin-top-right overflow-hidden rounded-lg border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-1.5 shadow-md">
                         <div className="mb-1.5 flex items-center gap-2.5 border-b border-gray-50 dark:border-edge px-3 py-2.5">
                             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-100 dark:bg-accent-soft text-sm font-semibold text-blue-700 dark:text-accent-text">
                                 {user.initials ?? 'U'}
@@ -156,10 +156,10 @@ export default function ApproverTopNav({ notifications = [], unreadCount: unread
                             }}
                             className="flex w-full items-center gap-2.5 rounded-md px-3 py-2.5 text-left text-[13px] font-medium text-gray-700 dark:text-ink-2 hover:bg-gray-50 dark:hover:bg-panel-hover dark:even:bg-white/[0.03] hover:text-gray-900 dark:hover:text-ink-1"
                         >
-                            My Profile
+                            Profil Saya
                         </button>
                         <a href={ticketsUrl} className="flex items-center gap-2.5 rounded-md px-3 py-2.5 text-[13px] font-medium text-gray-700 dark:text-ink-2 hover:bg-gray-50 dark:hover:bg-panel-hover dark:even:bg-white/[0.03] hover:text-gray-900 dark:hover:text-ink-1">
-                            My Tickets
+                            Tiket Saya
                         </a>
                         <div className="mt-1.5 border-t border-gray-50 dark:border-edge pt-1.5">
                             <LogoutButton />

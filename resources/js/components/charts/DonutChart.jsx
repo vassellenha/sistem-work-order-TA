@@ -1,4 +1,3 @@
-import { useId } from 'react';
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts';
 
 /**
@@ -10,10 +9,7 @@ import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts';
  * tampilan cukup ditulis sekali dan tidak ada donat yang tertinggal.
  *
  * Yang membuatnya tidak lagi terlihat rata:
- * - gradien per segmen (warna penuh -> lebih redup ke bawah), memberi kesan
- *   cahaya dari atas tanpa perlu menghitung warna terang/gelap sendiri — penting
- *   karena palet grafik datang dari CSS custom property yang nilainya tidak bisa
- *   dibaca JavaScript;
+ * - warna datar per segmen (gradien dibuang agar tampil rapi dan korporat);
  * - sudut segmen dibulatkan dan diberi jarak, jadi tiap potongan terbaca sebagai
  *   objek terpisah, bukan satu cakram yang dipotong-potong;
  * - bayangan halus di bawah cincin;
@@ -33,12 +29,14 @@ export default function DonutChart({
     center = null,
     emptyLabel = '—',
     formatValue = null,
+    // Dipakai bila legenda di luar donat ikut bereaksi: `activeKey` menyorot satu
+    // segmen (sisanya meredup), `onActiveChange` melaporkan segmen yang disentuh
+    // kursor, dan `tooltip={false}` mematikan tooltip Recharts karena infonya
+    // sudah ditampilkan di luar cincin.
+    activeKey = null,
+    onActiveChange = null,
+    tooltip = true,
 }) {
-    // useId() menyisipkan tanda baca yang tidak sah di dalam url(#...) SVG, dan
-    // formatnya sudah berubah beberapa kali antar versi React (":r0:", "«r0»",
-    // "_R_0_"). Buang semua yang bukan huruf/angka, bukan cuma titik dua.
-    const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
-
     const total = data.reduce((sum, d) => sum + (d.value ?? 0), 0);
     const isEmpty = total <= 0;
     const slices = isEmpty
@@ -65,16 +63,7 @@ export default function DonutChart({
             <div className="donut-chart h-full w-full">
                 <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
-                        <defs>
-                            {slices.map((d, i) => (
-                                <linearGradient key={d.key ?? d.label} id={`${uid}-${i}`} x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stopColor={d.color} stopOpacity={1} />
-                                    <stop offset="100%" stopColor={d.color} stopOpacity={0.62} />
-                                </linearGradient>
-                            ))}
-                        </defs>
-
-                        {!isEmpty && (
+                        {!isEmpty && tooltip && (
                             <Tooltip
                                 cursor={false}
                                 /*
@@ -122,10 +111,15 @@ export default function DonutChart({
                             paddingAngle={slices.length > 1 ? 3 : 0}
                             cornerRadius={slices.length > 1 ? 5 : 0}
                             strokeWidth={0}
+                            onMouseEnter={(_, i) => onActiveChange?.(slices[i]?.key ?? slices[i]?.label ?? null)}
+                            onMouseLeave={() => onActiveChange?.(null)}
                         >
-                            {slices.map((d, i) => (
-                                <Cell key={d.key ?? d.label} fill={`url(#${uid}-${i})`} />
-                            ))}
+                            {/* Warna datar: gradien per segmen dibuang supaya cincin
+                                tampil rapi dan korporat, bukan mengilap. */}
+                            {slices.map((d) => {
+                                const k = d.key ?? d.label;
+                                return <Cell key={k} fill={d.color} fillOpacity={activeKey && activeKey !== k ? 0.35 : 1} />;
+                            })}
                         </Pie>
                     </PieChart>
                 </ResponsiveContainer>

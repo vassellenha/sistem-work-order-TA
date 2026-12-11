@@ -35,13 +35,13 @@ export default function UserMenu({ name, title, initials, profileUrl, dashboardU
                     <span className="block text-sm font-semibold text-gray-900 dark:text-ink-1">{name}</span>
                     <span className="block text-xs text-gray-400 dark:text-ink-3">{title}</span>
                 </span>
-                <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4 text-gray-400 dark:text-ink-3">
+                <svg viewBox="0 0 24 24" fill="none" className={`h-4 w-4 text-gray-400 dark:text-ink-3 transition-transform duration-200 ease-out ${open ? 'rotate-180' : ''}`}>
                     <path d="m6 9 6 6 6-6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
             </button>
 
             {open && (
-                <div className="absolute right-0 z-40 mt-2 w-[250px] overflow-hidden rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 py-1 shadow-md">
+                <div className="enter-pop absolute right-0 z-40 mt-2 w-[290px] origin-top-right overflow-hidden rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 py-1 shadow-md">
                     {/*
                         Kepala menu: siapa yang sedang masuk.
                         Bukan hiasan — di layar lebar nama itu memang sudah
@@ -67,12 +67,12 @@ export default function UserMenu({ name, title, initials, profileUrl, dashboardU
                             setProfileModalOpen(true);
                             setOpen(false);
                         }}
-                        className="block px-4 py-2.5 text-sm text-gray-700 dark:text-ink-2 hover:bg-gray-50 dark:hover:bg-panel-hover dark:even:bg-white/[0.03]"
+                        className="block px-4 py-2.5 text-sm text-gray-700 dark:text-ink-2 transition-colors duration-150 ease-out hover:bg-gray-50 hover:text-gray-900 dark:hover:bg-panel-hover dark:hover:text-ink-1 dark:even:bg-white/[0.03]"
                     >
-                        My Profile
+                        Profil Saya
                     </a>
                     {dashboardUrl && (
-                        <a href={dashboardUrl} className="block px-4 py-2.5 text-sm text-gray-700 dark:text-ink-2 hover:bg-gray-50 dark:hover:bg-panel-hover dark:even:bg-white/[0.03]">
+                        <a href={dashboardUrl} className="block px-4 py-2.5 text-sm text-gray-700 dark:text-ink-2 transition-colors duration-150 ease-out hover:bg-gray-50 hover:text-gray-900 dark:hover:bg-panel-hover dark:hover:text-ink-1 dark:even:bg-white/[0.03]">
                             Dashboard
                         </a>
                     )}

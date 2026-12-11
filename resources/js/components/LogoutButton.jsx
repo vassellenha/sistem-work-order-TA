@@ -9,7 +9,7 @@
  * apa pun yang memuat URL — sebuah <img> di halaman lain sudah cukup untuk
  * mengeluarkan orang dari sesinya.
  */
-export default function LogoutButton({ className = '', label = 'Log out' }) {
+export default function LogoutButton({ className = '', label = 'Keluar' }) {
     const csrf = document.querySelector('meta[name="csrf-token"]')?.content ?? '';
 
     return (
