@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 
 /** Jarak minimal panel ke tepi layar, supaya tidak menempel mepet. */
 const VIEWPORT_MARGIN = 8;
@@ -110,11 +111,16 @@ export default function AnchoredMenu({ anchorEl, onClose, className = '', width 
         };
     }, [anchorEl, onClose]);
 
-    return (
+    // Dirender lewat portal ke <body>. Panel `position: fixed` yang ada di dalam
+    // Modal ikut terpotong: animasi masuk Modal (.enter-pop, fill-mode both)
+    // membuat panelnya menjadi containing block untuk elemen fixed, ditambah
+    // overflow-hidden, sehingga menu "..." di Manajemen Role tidak pernah tampak.
+    return createPortal(
         <div
             ref={ref}
             style={{
                 position: 'fixed',
+                zIndex: 70,
                 width,
                 top: position?.top ?? 0,
                 left: position?.left ?? 0,
@@ -127,6 +133,7 @@ export default function AnchoredMenu({ anchorEl, onClose, className = '', width 
             className={className}
         >
             {children}
-        </div>
+        </div>,
+        document.body,
     );
 }
