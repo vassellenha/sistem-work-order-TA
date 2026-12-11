@@ -14,7 +14,7 @@
 </head>
 <body class="app-backdrop min-h-screen bg-gray-50 dark:bg-panel-0 font-sans text-gray-900 dark:text-ink-1 antialiased">
     <header class="sticky top-0 z-30 border-b border-gray-200 dark:border-edge-strong app-header">
-        <div class="flex items-center justify-between gap-3 px-3 py-3 sm:px-4 md:px-5">
+        <div class="flex min-h-14 items-center justify-between gap-3 px-3 sm:px-4 md:px-5">
             {{-- min-w-0 lets this cluster shrink instead of forcing the row wider
                  than the header, which is what pushed the nav labels onto a
                  second line at 100% zoom. --}}
@@ -22,7 +22,7 @@
                 <a href="{{ route('admin.dashboard') }}" class="flex shrink-0 items-center">
                     @include('partials.brand-lockup')
                 </a>
-                @include('partials.admin-nav', ['navClass' => 'hidden min-w-0 items-center gap-0.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:flex'])
+                @include('partials.admin-nav', ['navClass' => 'hidden min-w-0 items-center gap-0.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:flex', 'linkClass' => 'h-14'])
             </div>
             <div class="flex shrink-0 items-center gap-2 sm:gap-3">
                 {{-- Layar Admin tidak punya lonceng, jadi posisinya disamakan
@@ -36,7 +36,7 @@
              menyamping. Tujuh menu tidak muat berdampingan dengan logo di layar
              HP, tapi menyembunyikannya sama saja membuat Admin terkurung di satu
              halaman — itu keadaan sebelumnya. --}}
-        @include('partials.admin-nav', ['navClass' => 'flex items-center gap-0.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border-t border-gray-200 dark:border-edge px-3 py-2 sm:px-4 lg:hidden'])
+        @include('partials.admin-nav', ['navClass' => 'flex items-center gap-0.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border-t border-gray-200 dark:border-edge px-3 sm:px-4 lg:hidden', 'linkClass' => 'h-11'])
     </header>
 
     <main class="px-4 py-5 sm:px-6 sm:py-8">

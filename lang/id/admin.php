@@ -17,10 +17,10 @@
 return [
     'nav' => [
         'dashboard' => 'Dashboard',
-        'users' => 'User & Role Management',
+        'users' => 'Pengguna dan Role',
         'sla' => 'Konfigurasi SLA',
-        'audit' => 'Audit Trail Viewer',
-        'catalog' => 'Service Catalog & Kategori Tiket',
+        'audit' => 'Jejak Audit',
+        'catalog' => 'Katalog Layanan',
         'tickets' => 'Manajemen Tiket',
     ],
 
@@ -64,7 +64,7 @@ return [
     ],
 
     'users' => [
-        'title' => 'User & Role Management',
+        'title' => 'Pengguna dan Role',
         'subtitle' => 'Kelola pengguna aplikasi, multi-role, akses autentikasi, dan penugasan support.',
         'add_user' => '+ Tambah User',
         'export' => 'Export User',
@@ -287,7 +287,7 @@ return [
     ],
 
     'audit' => [
-        'title' => 'Audit Trail Viewer',
+        'title' => 'Jejak Audit',
         'subtitle' => 'Riwayat aktivitas seluruh pengguna: konfigurasi, tiket dari sisi Requester sampai Support, catatan & komentar, dan keputusan Verificator maupun Approver.',
         'showing' => 'Menampilkan :from–:to dari :total aktivitas',
         'prev' => '← Sebelumnya',
@@ -344,7 +344,7 @@ return [
         ],
 
         'module_name' => [
-            'users' => 'User & Role Management',
+            'users' => 'Pengguna dan Role',
             'catalog' => 'Service Catalog',
             'sla' => 'Konfigurasi SLA',
             'tickets' => 'Manajemen Tiket',

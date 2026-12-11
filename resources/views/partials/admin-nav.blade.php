@@ -8,13 +8,17 @@
     ini navnya hanya ada satu dan ditulis `hidden lg:flex`, jadi di bawah 1024px
     Admin sama sekali tidak punya jalan pindah halaman.
 
-    Pemakaian: @include('partials.admin-nav', ['navClass' => '...'])
+    Gaya: teks polos, tab aktif bergaris bawah oranye setinggi baris header.
+    `linkClass` mengatur tinggi tab (default h-14; baris layar sempit h-11).
+
+    Pemakaian: @include('partials.admin-nav', ['navClass' => '...', 'linkClass' => '...'])
 --}}
 <nav class="{{ $navClass }}">
     @foreach (config('helpdesk.admin_nav') as $item)
         <a
             href="{{ route($item['route']) }}"
-            class="shrink-0 whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-medium transition-all duration-200 ease-out {{ request()->routeIs($item['route']) ? 'bg-blue-50 dark:bg-accent-soft text-blue-700 dark:text-accent-text' : 'text-gray-600 dark:text-ink-2 hover:bg-gray-100 dark:hover:bg-panel-hover' }}"
+            @if (request()->routeIs($item['route'])) aria-current="page" @endif
+            class="relative inline-flex shrink-0 items-center whitespace-nowrap px-2.5 text-sm transition-colors duration-150 ease-out active:scale-[0.98] {{ $linkClass ?? 'h-14' }} {{ request()->routeIs($item['route']) ? 'font-medium text-gray-900 dark:text-ink-1 after:absolute after:inset-x-2.5 after:bottom-0 after:h-0.5 after:rounded-t-full after:bg-[#f26b21] dark:after:bg-accent' : 'text-gray-500 dark:text-ink-2 hover:text-gray-900 dark:hover:text-ink-1' }}"
         >
             {{ __('admin.nav.'.$item['key']) }}
         </a>

@@ -30,7 +30,7 @@ class AdminController extends Controller
                     'modul' => match ($a->module) {
                         'service_catalog' => 'Service Catalog',
                         'sla_configuration' => 'Konfigurasi SLA',
-                        'user_role_management' => 'User & Role Management',
+                        'user_role_management' => 'Pengguna dan Role',
                         default => $a->module,
                     },
                 ]),
