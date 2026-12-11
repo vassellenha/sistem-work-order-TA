@@ -87,7 +87,7 @@ return [
         'subtitle' => 'Diurutkan dari sisa waktu paling sedikit',
         'search' => 'Cari tiket…',
         'empty' => 'Semua tiket aman dari batas SLA.',
-        'view_all' => 'Lihat semua tiket →',
+        'view_all' => 'Lihat semua tiket',
     ],
 
     'charts' => [

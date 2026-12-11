@@ -22,7 +22,7 @@
                 <a href="{{ route('admin.dashboard') }}" class="flex shrink-0 items-center">
                     @include('partials.brand-lockup')
                 </a>
-                @include('partials.admin-nav', ['navClass' => 'hidden min-w-0 items-center gap-0.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:flex', 'linkClass' => 'h-14'])
+                @include('partials.admin-nav', ['navClass' => 'hidden min-w-0 items-center gap-0.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:flex'])
             </div>
             <div class="flex shrink-0 items-center gap-2 sm:gap-3">
                 {{-- Layar Admin tidak punya lonceng, jadi posisinya disamakan
@@ -36,7 +36,7 @@
              menyamping. Tujuh menu tidak muat berdampingan dengan logo di layar
              HP, tapi menyembunyikannya sama saja membuat Admin terkurung di satu
              halaman — itu keadaan sebelumnya. --}}
-        @include('partials.admin-nav', ['navClass' => 'flex items-center gap-0.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border-t border-gray-200 dark:border-edge px-3 sm:px-4 lg:hidden', 'linkClass' => 'h-11'])
+        @include('partials.admin-nav', ['navClass' => 'flex items-center gap-0.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border-t border-gray-200 dark:border-edge px-3 py-1.5 sm:px-4 lg:hidden'])
     </header>
 
     <main class="px-4 py-5 sm:px-6 sm:py-8">

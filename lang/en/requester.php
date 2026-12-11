@@ -84,7 +84,7 @@ return [
         'subtitle' => 'Sorted by least time remaining',
         'search' => 'Search tickets…',
         'empty' => 'No tickets are approaching their SLA limit.',
-        'view_all' => 'View all tickets →',
+        'view_all' => 'View all tickets',
     ],
 
     'charts' => [

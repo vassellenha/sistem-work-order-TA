@@ -18,20 +18,8 @@
             @include('partials.brand-lockup')
 
             <nav class="flex min-w-0 items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                <a
-                    href="{{ route('dashboard.requester') }}"
-                    class="flex shrink-0 items-center gap-2 whitespace-nowrap rounded-md px-2.5 py-2 text-[13px] font-semibold sm:px-3.5 transition-all duration-200 ease-out {{ request()->routeIs('dashboard.requester') ? 'bg-blue-50 dark:bg-accent-soft text-blue-700 dark:text-accent-text' : 'text-gray-600 dark:text-ink-2 hover:bg-gray-100 dark:hover:bg-panel-hover hover:text-gray-900 dark:hover:text-ink-1' }}"
-                >
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
-                    <span class="hidden sm:inline">Dashboards</span>
-                </a>
-                <a
-                    href="{{ route('requester.tickets') }}"
-                    class="flex shrink-0 items-center gap-2 whitespace-nowrap rounded-md px-2.5 py-2 text-[13px] font-semibold sm:px-3.5 transition-all duration-200 ease-out {{ request()->routeIs('requester.tickets') ? 'bg-blue-50 dark:bg-accent-soft text-blue-700 dark:text-accent-text' : 'text-gray-600 dark:text-ink-2 hover:bg-gray-100 dark:hover:bg-panel-hover hover:text-gray-900 dark:hover:text-ink-1' }}"
-                >
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4Z"/><path d="M14 5v14"/></svg>
-                    <span class="hidden sm:inline">My Tickets</span>
-                </a>
+                <x-nav-tab :href="route('dashboard.requester')" :active="request()->routeIs('dashboard.requester')" icon="dashboard" label="Dashboard" collapse />
+                <x-nav-tab :href="route('requester.tickets')" :active="request()->routeIs('requester.tickets*')" icon="ticket" label="Tiket Saya" collapse />
             </nav>
 
             <div class="flex-1"></div>

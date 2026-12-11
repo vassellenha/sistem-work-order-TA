@@ -91,12 +91,11 @@ return [
             'role' => 'Requester',
             'initials' => 'RQ',
             'label' => 'Requester',
-            'description' => 'Membuat tiket baru, memantau status permintaan, dan melihat riwayat tiket sendiri.',
+            'description' => 'Buat tiket baru, pantau status, dan lihat riwayat tiket Anda.',
             'links' => [
                 ['label' => 'Dashboard', 'route' => 'dashboard.requester'],
                 ['label' => 'My Tickets', 'route' => 'requester.tickets'],
             ],
-            'cta' => 'Dashboard · My Tickets →',
         ],
         'verificator' => [
             'key' => 'verificator',
@@ -108,7 +107,6 @@ return [
                 ['label' => 'Verification Inbox', 'route' => 'dashboard.verificator'],
                 ['label' => 'My Tickets', 'route' => 'verificator.tickets'],
             ],
-            'cta' => 'Verification Inbox · My Tickets →',
         ],
         'approver' => [
             'key' => 'approver',
@@ -120,30 +118,27 @@ return [
                 ['label' => 'Approval Inbox', 'route' => 'dashboard.approver'],
                 ['label' => 'My Tickets', 'route' => 'approver.tickets'],
             ],
-            'cta' => 'Approval Inbox · My Tickets →',
         ],
         'support' => [
             'key' => 'support',
             'role' => 'Support IT',
             'initials' => 'SI',
             'label' => 'Support IT',
-            'description' => 'Menangani tiket yang ditugaskan sesuai Service Catalog dan mengelola progres penyelesaian.',
+            'description' => 'Tangani tiket yang ditugaskan dan perbarui progres penyelesaian.',
             'links' => [
                 ['label' => 'Dashboard', 'route' => 'dashboard.support'],
                 ['label' => 'My Tickets', 'route' => 'support.tickets'],
             ],
-            'cta' => 'Dashboard · My Tickets →',
         ],
         'admin' => [
             'key' => 'admin',
             'role' => 'Administrator',
             'initials' => 'AD',
             'label' => 'Admin',
-            'description' => 'Konfigurasi user dan role, SLA, katalog layanan beserta kewajiban approval, dan audit trail.',
+            'description' => 'Atur pengguna, role, SLA, katalog layanan, dan jejak audit.',
             'links' => [
                 ['label' => 'Admin Console', 'route' => 'admin.dashboard'],
             ],
-            'cta' => 'Admin Console →',
         ],
     ],
 
@@ -152,12 +147,12 @@ return [
     // in the view, not here: config is cached by `config:cache`, so calling __()
     // at this point would freeze one language into the cache file.
     'admin_nav' => [
-        ['key' => 'dashboard', 'route' => 'admin.dashboard'],
-        ['key' => 'users', 'route' => 'admin.users'],
-        ['key' => 'sla', 'route' => 'admin.sla'],
-        ['key' => 'audit', 'route' => 'admin.audit-trail'],
-        ['key' => 'catalog', 'route' => 'admin.service-catalog'],
-        ['key' => 'tickets', 'route' => 'admin.ticket-management'],
+        ['key' => 'dashboard', 'icon' => 'dashboard', 'route' => 'admin.dashboard'],
+        ['key' => 'users', 'icon' => 'users', 'route' => 'admin.users'],
+        ['key' => 'sla', 'icon' => 'sla', 'route' => 'admin.sla'],
+        ['key' => 'audit', 'icon' => 'audit', 'route' => 'admin.audit-trail'],
+        ['key' => 'catalog', 'icon' => 'catalog', 'route' => 'admin.service-catalog'],
+        ['key' => 'tickets', 'icon' => 'ticket', 'route' => 'admin.ticket-management'],
     ],
 
     /*

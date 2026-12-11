@@ -15,7 +15,7 @@
         // Layout ini dipakai dua desk persetujuan: Verificator (tahap 1) dan
         // Approver (tahap 2). $role dari controller menentukan rute mana yang dipakai.
         $desk = in_array($role ?? 'approver', ['verificator', 'approver'], true) ? ($role ?? 'approver') : 'approver';
-        $inboxLabel = $desk === 'verificator' ? 'Verification Inbox' : 'Approval Inbox';
+        $inboxLabel = $desk === 'verificator' ? 'Kotak Verifikasi' : 'Kotak Persetujuan';
     @endphp
 </head>
 <body data-approval-stage="{{ $desk === 'verificator' ? 'verification' : 'approval' }}" class="app-backdrop min-h-screen bg-gray-50 dark:bg-panel-0 font-sans text-gray-900 dark:text-ink-1 antialiased">
@@ -24,20 +24,8 @@
             @include('partials.brand-lockup')
 
             <nav class="flex min-w-0 items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                <a
-                    href="{{ route('dashboard.'.$desk) }}"
-                    class="flex shrink-0 items-center gap-2 whitespace-nowrap rounded-md px-2.5 py-2 text-[13px] font-semibold sm:px-3.5 transition-all duration-200 ease-out {{ request()->routeIs('dashboard.'.$desk) ? 'bg-blue-50 dark:bg-accent-soft text-blue-700 dark:text-accent-text' : 'text-gray-600 dark:text-ink-2 hover:bg-gray-100 dark:hover:bg-panel-hover hover:text-gray-900 dark:hover:text-ink-1' }}"
-                >
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="18" rx="2"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>
-                    <span class="hidden sm:inline">{{ $inboxLabel }}</span>
-                </a>
-                <a
-                    href="{{ route($desk.'.tickets') }}"
-                    class="flex shrink-0 items-center gap-2 whitespace-nowrap rounded-md px-2.5 py-2 text-[13px] font-semibold sm:px-3.5 transition-all duration-200 ease-out {{ request()->routeIs($desk.'.tickets*') ? 'bg-blue-50 dark:bg-accent-soft text-blue-700 dark:text-accent-text' : 'text-gray-600 dark:text-ink-2 hover:bg-gray-100 dark:hover:bg-panel-hover hover:text-gray-900 dark:hover:text-ink-1' }}"
-                >
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4Z"/><path d="M14 5v14"/></svg>
-                    <span class="hidden sm:inline">My Tickets</span>
-                </a>
+                <x-nav-tab :href="route('dashboard.'.$desk)" :active="request()->routeIs('dashboard.'.$desk)" icon="inbox" :label="$inboxLabel" collapse />
+                <x-nav-tab :href="route($desk.'.tickets')" :active="request()->routeIs($desk.'.tickets*')" icon="ticket" label="Tiket Saya" collapse />
             </nav>
 
             <div class="flex-1"></div>

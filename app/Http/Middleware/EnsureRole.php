@@ -43,8 +43,16 @@ final class EnsureRole
             $keys,
         );
 
-        foreach ($allowed as $roleName) {
-            if ($user->roles->contains('name', $roleName)) {
+        foreach ($keys as $i => $key) {
+            if ($user->roles->contains('name', $allowed[$i])) {
+                // Catat role yang terakhir dibuka lewat halaman biasa, untuk
+                // label "Terakhir dipakai" di portal. Permintaan API/JSON dan
+                // non-GET tidak dihitung: itu bukan orangnya pindah layar.
+                if ($request->hasSession() && $request->isMethod('GET') && ! $request->expectsJson()
+                    && $request->session()->get('last_role') !== $key) {
+                    $request->session()->put('last_role', $key);
+                }
+
                 return $next($request);
             }
         }

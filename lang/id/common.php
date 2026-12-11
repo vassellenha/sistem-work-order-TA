@@ -29,8 +29,8 @@ return [
 
     // Dipakai komponen Pagination bersama pada daftar tiket tiap peran.
     'pagination' => [
-        'prev' => '← Sebelumnya',
-        'next' => 'Berikutnya →',
+        'prev' => 'Sebelumnya',
+        'next' => 'Berikutnya',
         'page' => 'Halaman :page dari :total',
         'showing' => 'Menampilkan :from–:to dari :total tiket',
         'empty' => 'Menampilkan 0 dari 0 tiket',
