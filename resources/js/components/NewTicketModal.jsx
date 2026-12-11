@@ -6,6 +6,7 @@ import { apiFetch, uploadFile } from '../lib/api';
 import { attachmentFailureNotice } from '../lib/attachmentUpload';
 import { t as trans } from '../lib/i18n';
 import { priorityGlyph, priorityList } from '../lib/priority';
+import { CloseIcon } from './Icons';
 
 /*
  * Permukaan seragam untuk SEMUA kolom isian di formulir tiket.
@@ -56,7 +57,7 @@ function AttachmentPreviewModal({ file, onClose }) {
             <div className="liquid-glass-dense flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-lg shadow-md" onClick={(e) => e.stopPropagation()}>
                 <div className="flex items-center justify-between border-b border-gray-100 dark:border-edge px-5 py-3.5">
                     <p className="truncate pr-4 text-sm font-semibold text-gray-900 dark:text-ink-1">{file.name}</p>
-                    <button type="button" onClick={onClose} className="shrink-0 rounded-full p-1.5 text-gray-400 dark:text-ink-3 hover:bg-gray-100 dark:hover:bg-panel-hover hover:text-gray-600">✕</button>
+                    <button type="button" onClick={onClose} className="shrink-0 rounded-full p-1.5 text-gray-400 dark:text-ink-3 hover:bg-gray-100 dark:hover:bg-panel-hover hover:text-gray-600" aria-label="Tutup"><CloseIcon /></button>
                 </div>
                 <div className="flex-1 overflow-auto bg-gray-50 dark:bg-panel-3 p-4">
                     {isImage ? (

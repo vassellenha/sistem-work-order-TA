@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { isImage, isVideo } from './AttachmentViewer';
 import useLockBodyScroll from '../lib/useLockBodyScroll';
 import RichTextEditor from './richtext/RichTextEditor';
+import { CloseIcon } from './Icons';
 
 /*
  | Batas ukuran disamakan dengan TicketDiscussion::MAX_ATTACHMENT_KB di server.
@@ -107,7 +108,7 @@ export default function CommentComposer({ value, onChange, onSend, sending, plac
                         <button type="button" onClick={openPreview} className="truncate text-left hover:underline" title="Lihat pratinjau">
                             {file.name}
                         </button>
-                        <button type="button" onClick={() => setFile(null)} className="ml-auto shrink-0 text-gray-400 hover:text-gray-600 dark:hover:text-ink-1">✕</button>
+                        <button type="button" onClick={() => setFile(null)} className="ml-auto shrink-0 text-gray-400 hover:text-gray-600 dark:hover:text-ink-1" aria-label="Tutup"><CloseIcon /></button>
                     </div>
                 )}
                 {error && <p className="mb-2 text-[12px] text-red-600 dark:text-bad-text">{error}</p>}

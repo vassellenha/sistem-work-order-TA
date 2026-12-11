@@ -47,10 +47,10 @@
     @else
         <div class="mt-8 flex items-center gap-3">
             <a href="{{ url()->previous() !== url()->current() ? url()->previous() : route('portal.index') }}" class="rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 px-5 py-2.5 text-sm font-semibold text-gray-700 dark:text-ink-2 hover:bg-gray-50 dark:hover:bg-panel-hover">
-                ← Kembali
+                Kembali
             </a>
             <a href="{{ route('portal.index') }}" class="rounded-xl bg-blue-700 dark:bg-blue-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 dark:hover:bg-blue-400">
-                Pilih Role
+                Pilih role
             </a>
         </div>
     @endif

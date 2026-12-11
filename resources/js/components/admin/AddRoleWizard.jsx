@@ -3,6 +3,7 @@ import Modal, { ModalFooter, ModalHeader } from './Modal';
 import SelectMenu from '../SelectMenu';
 import { apiFetch } from '../../lib/api';
 import { t as trans } from '../../lib/i18n';
+import { CheckIcon } from '../Icons';
 
 export default function AddRoleWizard({ onClose, onSave, unitOrganisasi = [], modules = [], actions = [] }) {
     const [step, setStep] = useState(1);
@@ -168,7 +169,7 @@ function StepBadge({ active, done, number, label }) {
                     active || done ? 'bg-blue-700 dark:bg-blue-500 text-white' : 'bg-gray-200 dark:bg-panel-3 text-gray-500 dark:text-ink-2'
                 }`}
             >
-                {done ? '✓' : number}
+                {done ? <CheckIcon /> : number}
             </span>
             <span className={`text-sm font-medium ${active ? 'text-gray-900 dark:text-ink-1' : 'text-gray-400 dark:text-ink-3'}`}>{label}</span>
         </div>

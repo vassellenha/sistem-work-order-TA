@@ -58,7 +58,7 @@ export default function RoleSwitcher({ roles = [], current = null, portalUrl = '
                         href={portalUrl}
                         className="flex items-center border-t border-gray-100 px-4 py-2.5 text-xs font-medium text-gray-500 transition-colors duration-150 ease-out hover:bg-gray-50 dark:border-edge dark:text-ink-2 dark:hover:bg-panel-hover"
                     >
-                        ← Kembali ke portal
+                        Kembali ke portal
                     </a>
                 </div>
             )}
@@ -66,7 +66,7 @@ export default function RoleSwitcher({ roles = [], current = null, portalUrl = '
                 type="button"
                 onClick={() => setOpen((v) => !v)}
                 aria-expanded={open}
-                title="Switch Role"
+                title="Pindah role"
                 /*
                     Kaca bertint biru.
 
@@ -95,7 +95,10 @@ export default function RoleSwitcher({ roles = [], current = null, portalUrl = '
                         : 'translate-x-3 opacity-80 group-hover:translate-x-0 group-hover:opacity-100 group-focus-within:translate-x-0 group-focus-within:opacity-100'
                 }`}
             >
-                <span aria-hidden="true">⇄</span>
+                <svg className="h-4 w-4 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M3 5.5h9.5M10 3l2.5 2.5L10 8" />
+                    <path d="M13 10.5H3.5M6 8l-2.5 2.5L6 13" />
+                </svg>
                 {/*
                     Labelnya diciutkan lewat max-width + overflow-hidden, BUKAN
                     dilepas dari DOM: teksnya tetap terbaca pembaca layar dalam
@@ -110,7 +113,7 @@ export default function RoleSwitcher({ roles = [], current = null, portalUrl = '
                             : 'max-w-0 pl-0 group-hover:max-w-[8rem] group-hover:pl-2 group-focus-within:max-w-[8rem] group-focus-within:pl-2'
                     }`}
                 >
-                    Switch Role
+                    Pindah role
                 </span>
             </button>
         </div>

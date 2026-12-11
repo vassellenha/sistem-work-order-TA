@@ -1,5 +1,6 @@
 import useLockBodyScroll from '../../lib/useLockBodyScroll';
 import { t as trans } from '../../lib/i18n';
+import { CloseIcon } from '../Icons';
 
 /**
  * Defaultnya `dense`, varian kaca yang nyaris solid (lihat `.liquid-glass-dense`
@@ -37,7 +38,7 @@ export function ModalHeader({ title, subtitle, onClose }) {
                 {subtitle && <p className="mt-0.5 text-sm text-gray-500 dark:text-ink-2">{subtitle}</p>}
             </div>
             <button onClick={onClose} className="rounded-lg p-1.5 text-gray-400 dark:text-ink-3 hover:bg-gray-100 dark:hover:bg-panel-hover hover:text-gray-600" aria-label={trans('common.close')}>
-                ✕
+                <CloseIcon />
             </button>
         </div>
     );

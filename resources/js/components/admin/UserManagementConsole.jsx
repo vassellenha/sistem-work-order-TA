@@ -9,6 +9,7 @@ import RowActionMenu from '../RowActionMenu';
 import SelectMenu from '../SelectMenu';
 import { apiFetch, uploadFile } from '../../lib/api';
 import { t as trans } from '../../lib/i18n';
+import { CloseIcon } from '../Icons';
 
 const ICON_EDIT = 'M12 20h9 M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z';
 const ICON_DEACTIVATE = 'M12 2v10 M18.4 5.6a8 8 0 1 1-12.8 0';
@@ -284,7 +285,7 @@ export default function UserManagementConsole({ users: initialUsers, usersMeta, 
                         className="shrink-0 rounded p-0.5 text-amber-600 dark:text-warn-text hover:bg-amber-100 dark:hover:bg-panel-hover"
                         aria-label={trans('admin.common.close')}
                     >
-                        ✕
+                        <CloseIcon className="h-3.5 w-3.5" />
                     </button>
                 </div>
             )}
@@ -304,7 +305,7 @@ export default function UserManagementConsole({ users: initialUsers, usersMeta, 
                             className="shrink-0 rounded p-0.5 text-emerald-600 dark:text-ok-text hover:bg-emerald-100 dark:hover:bg-panel-hover"
                             aria-label={trans('admin.common.close')}
                         >
-                            ✕
+                            <CloseIcon className="h-3.5 w-3.5" />
                         </button>
                     </div>
                     {syncResult.changes.length > 0 && (

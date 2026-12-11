@@ -3,6 +3,7 @@ import { apiFetch } from '../lib/api';
 import useLockBodyScroll from '../lib/useLockBodyScroll';
 import { SkeletonBar } from './Spinner';
 import Portal from './Portal';
+import { CloseIcon } from './Icons';
 
 /**
  * Read-only "My Profile" popup, reused by every role's top nav. Mirrors the
@@ -36,7 +37,7 @@ export default function MyProfileModal({ profileUrl, onClose }) {
                     <div className="flex items-center justify-between border-b border-gray-200 dark:border-edge px-6 py-3.5">
                         <h2 className="text-base font-semibold text-gray-900 dark:text-ink-1">Profil Saya</h2>
                         <button onClick={onClose} className="rounded-md p-1.5 text-gray-400 hover:bg-gray-100 hover:text-gray-600 dark:text-ink-3 dark:hover:bg-panel-hover dark:hover:text-ink-1" aria-label="Tutup">
-                            ✕
+                            <CloseIcon />
                         </button>
                     </div>
 

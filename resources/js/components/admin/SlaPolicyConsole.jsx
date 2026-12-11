@@ -6,6 +6,7 @@ import { PriorityBadge } from '../StatusBadge';
 import { apiFetch } from '../../lib/api';
 import { t as trans } from '../../lib/i18n';
 import useLockBodyScroll from '../../lib/useLockBodyScroll';
+import { CloseIcon } from '../Icons';
 
 // Always "Jam" — switching between Menit/Jam/Hari depending on how evenly a
 // value divides is exactly the inconsistency admins found confusing.
@@ -235,7 +236,7 @@ function PolicyDetailModal({ policy, onClose }) {
                         <h2 className="text-lg font-semibold text-gray-900 dark:text-ink-1">{trans('admin.sla.detail_title')}</h2>
                         <p className="mt-0.5 text-sm text-gray-500 dark:text-ink-2">{policy.policy_name}</p>
                     </div>
-                    <button onClick={onClose} className="rounded-full p-1.5 text-gray-400 dark:text-ink-3 hover:bg-gray-100 dark:hover:bg-panel-hover hover:text-gray-600">✕</button>
+                    <button onClick={onClose} className="rounded-full p-1.5 text-gray-400 dark:text-ink-3 hover:bg-gray-100 dark:hover:bg-panel-hover hover:text-gray-600" aria-label="Tutup"><CloseIcon /></button>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 px-6 py-5 text-sm">
                     <Detail label={trans('admin.sla.col_priority')} value={policy.priority} />

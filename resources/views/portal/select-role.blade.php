@@ -1,6 +1,6 @@
 @extends('layouts.portal')
 
-@section('title', 'Pilih Role')
+@section('title', 'Pilih role')
 
 @section('content')
 <div class="mx-auto max-w-6xl px-6 py-16">
@@ -26,9 +26,9 @@
 
     <p class="mt-4 max-w-3xl text-gray-500 dark:text-ink-3">
         @if (count($roles) > 1)
-            Kartu di bawah adalah role yang Anda pegang. Setelah masuk ke salah satu screen, gunakan tombol
-            <span class="font-semibold text-gray-700 dark:text-ink-2">"⇄ Switch Role"</span>
-            di pojok kanan bawah untuk berpindah kapan saja.
+            Pilih role untuk masuk. Pindah role kapan saja lewat tombol
+            <span class="font-medium text-gray-700 dark:text-ink-2">Pindah role</span>
+            di pojok kanan bawah.
         @elseif (count($roles) === 1)
             Anda memegang satu role. Kartu di bawah membuka layarnya.
         @else
@@ -39,15 +39,19 @@
 
     <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         @foreach ($roles as $role)
-            <a href="{{ route($role['links'][0]['route']) }}" class="flex flex-col rounded-lg border border-gray-100 dark:border-edge bg-white dark:bg-panel-2 p-6 shadow-sm transition hover:border-gray-300 hover:shadow-md">
+            <a href="{{ route($role['links'][0]['route']) }}" class="group relative flex flex-col rounded-xl border border-gray-100 dark:border-edge bg-white dark:bg-panel-2 p-6 shadow-sm transition-[border-color,box-shadow,transform] duration-150 ease-out hover:border-gray-300 dark:hover:border-edge-strong hover:shadow-md active:scale-[0.98]">
                 <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 dark:bg-accent-soft text-sm font-semibold text-blue-700 dark:text-accent-text">
                     {{ $role['initials'] }}
                 </span>
+                {{-- Penanda klik: chevron kecil yang baru muncul saat kartu di-hover.
+                     Label "Terakhir dipakai" menyingkir di saat yang sama supaya
+                     keduanya tidak bertumpuk. Dekoratif, jadi aria-hidden. --}}
+                @if (($lastRole ?? null) === $role['key'])
+                    <span class="absolute right-5 top-6 rounded-md bg-orange-50 dark:bg-accent-soft px-2 py-0.5 text-[11px] font-medium text-orange-900 dark:text-accent-text transition-opacity duration-150 ease-out group-hover:opacity-0 group-focus-visible:opacity-0">Terakhir dipakai</span>
+                @endif
+                <svg class="absolute right-5 top-[30px] h-4 w-4 -translate-x-1 text-gray-400 dark:text-ink-3 opacity-0 transition-[opacity,transform] duration-150 ease-out group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
                 <h2 class="mt-4 text-lg font-semibold text-gray-900 dark:text-ink-1">{{ $role['label'] }}</h2>
                 <p class="mt-2 flex-1 text-sm text-gray-500 dark:text-ink-3">{{ $role['description'] }}</p>
-                <span class="mt-5 text-sm font-semibold text-blue-700 dark:text-accent-text">
-                    {{ $role['cta'] }}
-                </span>
             </a>
         @endforeach
     </div>

@@ -8,6 +8,7 @@ import { t as trans } from '../../lib/i18n';
 import TicketFlow from '../TicketFlow';
 import RatingStars from '../RatingStars';
 import RichTextView from '../richtext/RichTextView';
+import { CloseIcon } from '../Icons';
 
 const ICON_EXPORT = 'M12 3v10 M7 9l5 5 5-5 M4 19h16';
 
@@ -345,7 +346,7 @@ function TicketDetailModal({ ticket: t, onClose, busy, onToggle }) {
                         <h2 className="text-lg font-semibold text-gray-900 dark:text-ink-1">{t.ticketNo}</h2>
                         <p className="mt-0.5 text-sm text-gray-500 dark:text-ink-2">{[t.service, t.subcategory, t.subject].filter(Boolean).join(' • ')}</p>
                     </div>
-                    <button onClick={onClose} className="rounded-full p-1.5 text-gray-400 dark:text-ink-3 hover:bg-gray-100 dark:hover:bg-panel-hover hover:text-gray-600">✕</button>
+                    <button onClick={onClose} className="rounded-full p-1.5 text-gray-400 dark:text-ink-3 hover:bg-gray-100 dark:hover:bg-panel-hover hover:text-gray-600" aria-label="Tutup"><CloseIcon /></button>
                 </div>
 
                 <div className="overflow-y-auto px-6 py-5">

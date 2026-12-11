@@ -4,6 +4,7 @@ import { humanizeKey, humanizeValue } from '../../lib/auditValues';
 import useLockBodyScroll from '../../lib/useLockBodyScroll';
 import SelectMenu from '../SelectMenu';
 import { t as trans } from '../../lib/i18n';
+import { CloseIcon } from '../Icons';
 
 // Language-independent sentinel — compared against real module/action codes.
 const ALL = '__all';
@@ -265,7 +266,7 @@ function DetailModal({ log, onClose }) {
                             {trans('admin.audit.col_ip')}: {log.ip_address || '—'} · {trans('admin.audit.col_url')}: {log.url || '—'}
                         </p>
                     </div>
-                    <button onClick={onClose} className="shrink-0 rounded-full p-1.5 text-gray-400 dark:text-ink-3 hover:bg-gray-100 dark:hover:bg-panel-hover hover:text-gray-600">✕</button>
+                    <button onClick={onClose} className="shrink-0 rounded-full p-1.5 text-gray-400 dark:text-ink-3 hover:bg-gray-100 dark:hover:bg-panel-hover hover:text-gray-600" aria-label="Tutup"><CloseIcon /></button>
                 </div>
 
                 <div className="flex-1 overflow-y-auto">
