@@ -234,7 +234,7 @@ export default function ApprovalTicketDetail({ ticket: initialTicket, viewer = n
                 <div className="flex flex-col gap-6">
                     {ticket.canDecide ? (
                         <Card title={st('detail.decision_panel')}>
-                            <p className="mb-3 text-[12px] leading-relaxed text-gray-400 dark:text-ink-3">Keputusan Anda sebagai {approvalStage() === 'verification' ? 'Verificator' : 'Approver'} — {ticket.requester?.unit ?? ''}.</p>
+                            <p className="mb-3 text-[12px] leading-relaxed text-gray-400 dark:text-ink-3">Keputusan Anda sebagai {approvalStage() === 'verification' ? 'Verificator' : 'Approver'}, {ticket.requester?.unit ?? ''}.</p>
                             <label className="mb-1.5 block text-[13px] font-semibold text-gray-800 dark:text-ink-1">{st('detail.note_label')}</label>
                             <textarea
                                 value={note}

@@ -1,9 +1,9 @@
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
 const SERIES = [
-    { key: 'Incident', color: 'var(--chart-blue)' },
-    { key: 'Service Request', color: 'var(--chart-amber)' },
-    { key: 'Access Request', color: 'var(--chart-green)' },
+    { key: 'Incident', color: '#f26b21' },
+    { key: 'Service Request', color: '#5b7c99' },
+    { key: 'Access Request', color: '#e0c7a8' },
 ];
 
 export default function TicketTrendChart({ data = [] }) {

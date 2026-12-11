@@ -227,7 +227,7 @@ export default function ApprovalInbox({ metrics, priorityDistribution = [], prio
                                     { value: 'Semua', label: 'Semua Kategori' },
                                     { value: 'Incident', label: 'Incident' },
                                     { value: 'Service Request', label: 'Service' },
-                                    { value: 'Access Request', label: 'Role Access' },
+                                    { value: 'Access Request', label: 'Access Request' },
                                 ]}
                             />
                         </label>

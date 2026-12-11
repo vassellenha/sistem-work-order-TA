@@ -176,7 +176,7 @@ function ConfirmCloseModal({ ticket, onClose, onDone, reopenUrl, closeUrl }) {
                                 value={note}
                                 onChange={(e) => setNote(e.target.value)}
                                 rows={4}
-                                placeholder="Ceritakan pengalaman Anda — apa yang sudah baik atau bisa ditingkatkan…"
+                                placeholder="Ceritakan pengalaman Anda: apa yang sudah baik atau bisa ditingkatkan…"
                                 className="w-full resize-none rounded-xl border border-gray-200 dark:border-edge-strong px-3.5 py-3 text-[13px] outline-none focus:border-blue-400"
                             />
                         </>
@@ -267,7 +267,7 @@ function ReopenNoteBanner({ reopenNote }) {
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21.5 12a9.5 9.5 0 1 1-2.8-6.7M21.5 3v6h-6" /></svg>
             </span>
             <div className="min-w-0">
-                <p className="text-[13px] font-semibold text-amber-800">Dibuka kembali — dikirim ke Tim Support</p>
+                <p className="text-[13px] font-semibold text-amber-800">Dibuka kembali, dikirim ke Tim Support</p>
                 <p className="mt-1 text-[13px] leading-relaxed text-amber-900">{reopenNote.note}</p>
                 <p className="mt-1.5 text-[11px] text-amber-600 dark:text-warn-text">{reopenNote.at}</p>
             </div>

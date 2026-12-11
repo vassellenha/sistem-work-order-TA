@@ -6,7 +6,7 @@ import { PriorityBadge, StatusBadge } from '../StatusBadge';
 const SLA_COLOR = { ontrack: '#10b981', warning: '#d97706', breach: '#dc2626', none: '#9ca3af' };
 
 const COLUMNS = [
-    { key: 'id', label: 'Ticket No.' },
+    { key: 'id', label: 'No. Tiket' },
     { key: 'title', label: 'Subject' },
     { key: 'category', label: 'Category' },
     { key: 'priority', label: 'Priority' },

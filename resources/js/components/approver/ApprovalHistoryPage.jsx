@@ -155,7 +155,7 @@ export default function ApprovalHistoryPage({ counts = {}, rows = [] }) {
         <div className="flex flex-col gap-7">
             <div>
                 <h1 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-ink-1">{st('history.title')}</h1>
-                <p className="mt-1 text-[13px] text-gray-400 dark:text-ink-3">{rows.length} tiket dipantau setahun terakhir — status penanganan diperbarui otomatis dari Support IT.</p>
+                <p className="mt-1 text-[13px] text-gray-400 dark:text-ink-3">{rows.length} tiket dipantau setahun terakhir. Status penanganan diperbarui otomatis dari Support IT.</p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5">

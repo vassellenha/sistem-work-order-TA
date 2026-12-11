@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import RoleManagerModal from './RoleManagerModal';
+import StatIcon from '../StatIcon';
 import AddRoleWizard from './AddRoleWizard';
 import AddUserModal from './AddUserModal';
 import ManageUserModal from './ManageUserModal';
@@ -289,7 +290,7 @@ export default function UserManagementConsole({ users: initialUsers, usersMeta, 
                     <div className="flex items-start justify-between gap-3">
                         <p>
                             <span className="font-semibold">{trans(syncKind === 'csv' ? 'admin.users.import_done' : 'admin.users.sync_done')}</span>{' '}
-                            {syncResult.fetched} data diterima — {syncResult.created} dibuat, {syncResult.updated} diperbarui,{' '}
+                            {syncResult.fetched} data diterima: {syncResult.created} dibuat, {syncResult.updated} diperbarui,{' '}
                             {syncResult.unchanged} tidak berubah
                             {syncResult.deactivated > 0 && <>, {syncResult.deactivated} dinonaktifkan</>}
                             {syncResult.skipped.length > 0 && <>, {syncResult.skipped.length} dilewati</>}.
@@ -306,7 +307,7 @@ export default function UserManagementConsole({ users: initialUsers, usersMeta, 
                         <ul className="mt-2 list-inside list-disc space-y-0.5 text-xs">
                             {syncResult.changes.map((c) => (
                                 <li key={c.name}>
-                                    <span className="font-medium">{c.name}</span> — {c.fields.join(', ')}
+                                    <span className="font-medium">{c.name}</span>: {c.fields.join(', ')}
                                 </li>
                             ))}
                         </ul>
@@ -326,7 +327,7 @@ export default function UserManagementConsole({ users: initialUsers, usersMeta, 
                     {syncResult.kept_admin_override > 0 && (
                         <p className="mt-2 text-xs opacity-80">
                             {syncResult.kept_admin_override} field dipertahankan karena pernah diedit manual lewat Edit
-                            Pengguna — sync tidak akan menimpanya lagi selama field itu masih ditandai sebagai perubahan Admin.
+                            Pengguna. Sync tidak akan menimpanya lagi selama field itu masih ditandai sebagai perubahan Admin.
                         </p>
                     )}
                     {(syncResult.not_in_source ?? []).length > 0 && (
@@ -345,7 +346,7 @@ export default function UserManagementConsole({ users: initialUsers, usersMeta, 
                                 {syncResult.key_mismatch.map((m) => <li key={m}>{m}</li>)}
                             </ul>
                             <p className="mt-1.5">
-                                Datanya tetap tersinkron lewat email, tapi NPP-nya sengaja tidak diubah — NPP adalah kunci
+                                Datanya tetap tersinkron lewat email, tapi NPP-nya sengaja tidak diubah; NPP adalah kunci
                                 identitas, jadi perbaikannya harus diputuskan manusia.
                             </p>
                         </div>
@@ -356,10 +357,10 @@ export default function UserManagementConsole({ users: initialUsers, usersMeta, 
             <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {/* Angka dari COUNT di database, bukan dari daftar di layar —
                     yang di layar cuma satu halaman berisi 25 baris. */}
-                <Stat label={trans('admin.users.stat_total_user')} value={stats.total} color="text-blue-600 dark:text-accent-text" bg="bg-blue-50 dark:bg-accent-soft" />
-                <Stat label={trans('admin.users.stat_active')} value={stats.active} color="text-emerald-600 dark:text-ok-text" bg="bg-emerald-50 dark:bg-ok-soft" />
-                <Stat label={trans('admin.users.stat_inactive')} value={stats.inactive} color="text-gray-500 dark:text-ink-2" bg="bg-gray-100 dark:bg-panel-3" />
-                <Stat label={trans('admin.users.stat_total_role')} value={roles.length} color="text-amber-600 dark:text-warn-text" bg="bg-amber-50 dark:bg-warn-soft" />
+                <Stat icon="users" label={trans('admin.users.stat_total_user')} value={stats.total} color="text-blue-600 dark:text-accent-text" bg="bg-blue-50 dark:bg-accent-soft" />
+                <Stat icon="check" label={trans('admin.users.stat_active')} value={stats.active} color="text-emerald-600 dark:text-ok-text" bg="bg-emerald-50 dark:bg-ok-soft" />
+                <Stat icon="userMinus" label={trans('admin.users.stat_inactive')} value={stats.inactive} color="text-gray-500 dark:text-ink-2" bg="bg-gray-100 dark:bg-panel-3" />
+                <Stat icon="key" label={trans('admin.users.stat_total_role')} value={roles.length} color="text-amber-600 dark:text-warn-text" bg="bg-amber-50 dark:bg-warn-soft" />
             </div>
 
             <div className="rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-sm">
@@ -424,7 +425,7 @@ export default function UserManagementConsole({ users: initialUsers, usersMeta, 
                                             </span>
                                         ) : (
                                             <span
-                                                title="Tidak ada di direktori pegawai — akun lokal, data seed, atau dibuat manual oleh Admin"
+                                                title="Tidak ada di direktori pegawai, akun lokal, data seed, atau dibuat manual oleh Admin"
                                                 className="ml-2 rounded px-1.5 py-0.5 align-middle text-[10px] font-medium text-amber-700 ring-1 ring-amber-200 dark:text-amber-300 dark:ring-amber-500/40"
                                             >
                                                 Lokal
@@ -589,11 +590,11 @@ function PageButton({ disabled, onClick, label }) {
     );
 }
 
-function Stat({ label, value, color, bg }) {
+function Stat({ label, value, color, bg, icon }) {
     return (
         <div className="rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-4 shadow-sm">
-            <span className={`flex h-8 w-8 items-center justify-center rounded-lg ${bg} ${color}`}>
-                <span className="h-2 w-2 rounded-full bg-current" />
+            <span className={`flex h-10 w-10 items-center justify-center rounded-xl ${bg} ${color}`}>
+                <StatIcon name={icon} />
             </span>
             <p className="mt-2 text-xl font-semibold text-gray-900 dark:text-ink-1">{value}</p>
             <p className="text-xs font-medium text-gray-400 dark:text-ink-3">{label}</p>

@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import SlaPolicyModal from './SlaPolicyModal';
+import StatIcon from '../StatIcon';
 import AnchoredMenu from '../AnchoredMenu';
 import { PriorityBadge } from '../StatusBadge';
 import { apiFetch } from '../../lib/api';
@@ -83,10 +84,10 @@ export default function SlaPolicyConsole({ policies: initialPolicies, ticketSlaB
             {error && <p className="mb-4 rounded-lg bg-red-50 dark:bg-bad-soft p-3 text-sm text-red-700 dark:text-bad-text">{error}</p>}
 
             <div className="mb-6 grid grid-cols-1 sm:grid-cols-2 gap-4 lg:grid-cols-4">
-                <Stat label={trans('admin.sla.stat_policy_active')} value={activeCount} bg="bg-blue-50 dark:bg-accent-soft" color="text-blue-600 dark:text-accent-text" />
-                <Stat label={trans('admin.sla.stat_within')} value={`${ticketSlaBreakdown[0]?.percent ?? 0}%`} bg="bg-emerald-50 dark:bg-ok-soft" color="text-emerald-600 dark:text-ok-text" />
-                <Stat label={trans('admin.sla.stat_warning')} value={`${ticketSlaBreakdown[1]?.percent ?? 0}%`} bg="bg-amber-50 dark:bg-warn-soft" color="text-amber-600 dark:text-warn-text" />
-                <Stat label={trans('admin.sla.stat_breach')} value={`${ticketSlaBreakdown[2]?.percent ?? 0}%`} bg="bg-red-50 dark:bg-bad-soft" color="text-red-600 dark:text-bad-text" />
+                <Stat icon="clock" label={trans('admin.sla.stat_policy_active')} value={activeCount} bg="bg-blue-50 dark:bg-accent-soft" color="text-blue-600 dark:text-accent-text" />
+                <Stat icon="check" label={trans('admin.sla.stat_within')} value={`${ticketSlaBreakdown[0]?.percent ?? 0}%`} bg="bg-emerald-50 dark:bg-ok-soft" color="text-emerald-600 dark:text-ok-text" />
+                <Stat icon="alert" label={trans('admin.sla.stat_warning')} value={`${ticketSlaBreakdown[1]?.percent ?? 0}%`} bg="bg-amber-50 dark:bg-warn-soft" color="text-amber-600 dark:text-warn-text" />
+                <Stat icon="xcircle" label={trans('admin.sla.stat_breach')} value={`${ticketSlaBreakdown[2]?.percent ?? 0}%`} bg="bg-red-50 dark:bg-bad-soft" color="text-red-600 dark:text-bad-text" />
             </div>
 
             <div className="overflow-hidden rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-sm">
@@ -211,11 +212,11 @@ function DeleteIcon() {
     );
 }
 
-function Stat({ label, value, bg, color }) {
+function Stat({ label, value, bg, color, icon }) {
     return (
         <div className="rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
-            <span className={`flex h-9 w-9 items-center justify-center rounded-lg ${bg} ${color}`}>
-                <span className="h-2.5 w-2.5 rounded-full bg-current" />
+            <span className={`flex h-11 w-11 items-center justify-center rounded-xl ${bg} ${color}`}>
+                <StatIcon name={icon} />
             </span>
             <p className="mt-3 text-2xl font-semibold text-gray-900 dark:text-ink-1">{value}</p>
             <p className="text-xs font-medium text-gray-400 dark:text-ink-3">{label}</p>

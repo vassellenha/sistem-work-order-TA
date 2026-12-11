@@ -195,7 +195,7 @@ export function useAttachmentPreview() {
                                     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="text-gray-400 dark:text-ink-3"><path d="M12 9v4" /><path d="M12 17h.01" /><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" /></svg>
                                     <p className="text-[13px] font-semibold text-gray-700 dark:text-ink-1">Berkas tidak bisa dibuka</p>
                                     <p className="max-w-xs text-[12px] leading-relaxed text-gray-500 dark:text-ink-2">
-                                        File “{preview.name}” tidak bisa diambil dari server. Datanya masih tercatat, tapi berkas fisiknya hilang — minta pengunggahnya mengirim ulang.
+                                        File “{preview.name}” tidak bisa diambil dari server. Datanya masih tercatat, tapi berkas fisiknya hilang, minta pengunggahnya mengirim ulang.
                                     </p>
                                 </div>
                             ) : gagalTampil ? (
@@ -203,7 +203,7 @@ export function useAttachmentPreview() {
                                     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="text-gray-400 dark:text-ink-3"><path d="M12 9v4" /><path d="M12 17h.01" /><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" /></svg>
                                     <p className="text-[13px] font-semibold text-gray-700 dark:text-ink-1">Browser tidak bisa menampilkan berkas ini</p>
                                     <p className="max-w-xs text-[12px] leading-relaxed text-gray-500 dark:text-ink-2">
-                                        Berkasnya berhasil diambil dari server — hanya tidak bisa dibuka di sini. Unduh lalu buka dengan aplikasi di komputer Anda.
+                                        Berkasnya berhasil diambil dari server, hanya tidak bisa dibuka di sini. Unduh lalu buka dengan aplikasi di komputer Anda.
                                     </p>
                                     <a href={preview.url} download={preview.name} className="rounded-lg bg-blue-600 px-4 py-2 text-[12.5px] font-semibold text-white hover:bg-blue-700">
                                         Unduh {preview.name}

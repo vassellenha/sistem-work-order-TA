@@ -20,9 +20,9 @@ export default function AvgResolutionBar({ data = [] }) {
                     </li>
                 ))}
             </ul>
-            <p className="mt-4 rounded-lg bg-amber-50 dark:bg-warn-soft p-3 text-xs text-amber-800">
+            <p className="mt-4 rounded-lg bg-amber-50 dark:bg-warn-soft p-3 text-xs text-amber-800 dark:text-warn-text">
                 {max > 0 ? (
-                    <><strong>{worst.label}</strong> memiliki rata-rata waktu penyelesaian tertinggi dan perlu ditinjau pada proses approval serta ketersediaan stok.</>
+                    <><strong>{worst.label}</strong> memiliki rata-rata waktu penyelesaian tertinggi dan perlu ditinjau pada proses approval dan beban kerja Support IT.</>
                 ) : (
                     'Belum ada tiket yang selesai (Resolved/Closed), sehingga rata-rata waktu penyelesaian belum dapat dihitung.'
                 )}

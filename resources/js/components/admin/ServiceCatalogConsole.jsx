@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import ServiceCatalogFormModal from './ServiceCatalogFormModal';
+import StatIcon from '../StatIcon';
 import ServiceCatalogDetailModal from './ServiceCatalogDetailModal';
 import { ALL, Select, SearchableSelect } from './CatalogFilterSelect';
 import AnchoredMenu from '../AnchoredMenu';
@@ -109,10 +110,10 @@ export default function ServiceCatalogConsole({ subjects: initialSubjects, issue
             {error && <p className="mb-4 rounded-lg bg-red-50 dark:bg-bad-soft p-3 text-sm text-red-700 dark:text-bad-text">{error}</p>}
 
             <div className="mb-6 grid grid-cols-1 sm:grid-cols-2 gap-4 lg:grid-cols-4">
-                <Stat label={trans('admin.catalog.stat_total_subject')} value={subjects.length} bg="bg-blue-50 dark:bg-accent-soft" color="text-blue-600 dark:text-accent-text" />
-                <Stat label={trans('admin.catalog.stat_active')} value={activeCount} bg="bg-emerald-50 dark:bg-ok-soft" color="text-emerald-600 dark:text-ok-text" />
-                <Stat label={trans('admin.catalog.stat_needs_approval')} value={approvalCount} bg="bg-amber-50 dark:bg-warn-soft" color="text-amber-600 dark:text-warn-text" />
-                <Stat label={trans('admin.catalog.stat_total_service')} value={layananOptions.length} bg="bg-gray-100 dark:bg-panel-3" color="text-gray-600 dark:text-ink-2" />
+                <Stat icon="list" label={trans('admin.catalog.stat_total_subject')} value={subjects.length} bg="bg-blue-50 dark:bg-accent-soft" color="text-blue-600 dark:text-accent-text" />
+                <Stat icon="check" label={trans('admin.catalog.stat_active')} value={activeCount} bg="bg-emerald-50 dark:bg-ok-soft" color="text-emerald-600 dark:text-ok-text" />
+                <Stat icon="shield" label={trans('admin.catalog.stat_needs_approval')} value={approvalCount} bg="bg-amber-50 dark:bg-warn-soft" color="text-amber-600 dark:text-warn-text" />
+                <Stat icon="layers" label={trans('admin.catalog.stat_total_service')} value={layananOptions.length} bg="bg-gray-100 dark:bg-panel-3" color="text-gray-600 dark:text-ink-2" />
             </div>
 
             <div className="rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-sm">
@@ -226,11 +227,11 @@ export default function ServiceCatalogConsole({ subjects: initialSubjects, issue
     );
 }
 
-function Stat({ label, value, bg, color }) {
+function Stat({ label, value, bg, color, icon }) {
     return (
         <div className="rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
-            <span className={`flex h-9 w-9 items-center justify-center rounded-lg ${bg} ${color}`}>
-                <span className="h-2.5 w-2.5 rounded-full bg-current" />
+            <span className={`flex h-11 w-11 items-center justify-center rounded-xl ${bg} ${color}`}>
+                <StatIcon name={icon} />
             </span>
             <p className="mt-3 text-2xl font-semibold text-gray-900 dark:text-ink-1">{value}</p>
             <p className="text-xs font-medium text-gray-400 dark:text-ink-3">{label}</p>

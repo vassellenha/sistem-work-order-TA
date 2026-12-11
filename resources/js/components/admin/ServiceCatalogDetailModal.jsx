@@ -4,7 +4,7 @@ import { t as trans } from '../../lib/i18n';
 export default function ServiceCatalogDetailModal({ subject, onClose }) {
     return (
         <Modal onClose={onClose} maxWidth="max-w-lg">
-            <ModalHeader title={trans('admin.catalog.detail_title')} subtitle={`${subject.layanan} — ${subject.subject}`} onClose={onClose} />
+            <ModalHeader title={trans('admin.catalog.detail_title')} subtitle={`${subject.layanan} · ${subject.subject}`} onClose={onClose} />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 px-6 py-5 text-sm">
                 <Detail label={trans('admin.catalog.col_issue')} value={subject.issue_category} />

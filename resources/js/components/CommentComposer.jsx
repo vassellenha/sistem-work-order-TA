@@ -72,7 +72,7 @@ export default function CommentComposer({ value, onChange, onSend, sending, plac
     function attachFromEditor(files) {
         const accepted = acceptFile(files[0]);
         if (accepted && files.length > 1) {
-            setError(`Satu pesan hanya bisa membawa satu lampiran — yang dipakai: ${files[0].name}.`);
+            setError(`Satu pesan hanya bisa membawa satu lampiran: yang dipakai: ${files[0].name}.`);
         }
     }
 
