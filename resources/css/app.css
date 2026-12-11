@@ -598,3 +598,30 @@
 @media (prefers-reduced-motion: reduce) {
     .login-field, .login-btn { transition: none; }
 }
+
+/*
+ * Latar halaman aplikasi: cahaya dari sudut kanan atas.
+ * Mode terang memakai cahaya matahari yang hangat, mode gelap memakai cahaya
+ * bulan yang dingin dan lebih redup. Hanya gradien statis di kanvas halaman;
+ * kartu, header, dan modal tetap solid di atasnya. Dipasang lewat kelas
+ * `app-backdrop` pada <body> layout aplikasi (bukan halaman login).
+ */
+.app-backdrop {
+    background-color: #f5f4f1;
+    background-image:
+        radial-gradient(ellipse 70% 60% at 92% -8%, rgba(255, 170, 70, 0.34) 0%, rgba(255, 196, 120, 0.16) 34%, transparent 68%),
+        radial-gradient(ellipse 120% 50% at 85% -15%, rgba(255, 225, 170, 0.28) 0%, transparent 70%);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+:root.dark .app-backdrop {
+    background-color: var(--color-panel-0);
+    background-image:
+        radial-gradient(ellipse 70% 60% at 92% -8%, rgba(150, 185, 235, 0.20) 0%, rgba(120, 150, 200, 0.09) 34%, transparent 68%),
+        radial-gradient(ellipse 120% 50% at 85% -15%, rgba(200, 220, 255, 0.08) 0%, transparent 70%);
+}
+
+@media print {
+    .app-backdrop { background-image: none; background-color: #fff; }
+}
