@@ -212,6 +212,10 @@ export default function UserManagementConsole({ users: initialUsers, usersMeta, 
         loadUsers(1);
     }
 
+    function removeRole(id) {
+        setRoles((prev) => prev.filter((r) => r.id !== id));
+    }
+
     function upsertRole(saved) {
         setRoles((prev) => (prev.some((r) => r.id === saved.id) ? prev.map((r) => (r.id === saved.id ? saved : r)) : [...prev, saved]));
     }
@@ -529,7 +533,7 @@ export default function UserManagementConsole({ users: initialUsers, usersMeta, 
             )}
 
             {modal === 'role' && (
-                <RoleManagerModal roles={roles} onClose={() => setModal(null)} onAddRole={() => setModal('addRole')} onRoleSaved={upsertRole} />
+                <RoleManagerModal roles={roles} onClose={() => setModal(null)} onAddRole={() => setModal('addRole')} onRoleSaved={upsertRole} onRoleDeleted={removeRole} />
             )}
             {modal === 'addRole' && (
                 <AddRoleWizard

@@ -52,6 +52,9 @@ class UserRoleController extends Controller
      */
     private const PER_PAGE = 25;
 
+    /** Role inti yang dipakai middleware dan alur tiket, tidak boleh dihapus. */
+    private const CORE_ROLES = ['Requester', 'Verificator', 'Approver', 'Support IT', 'Administrator'];
+
     public function index(Request $request): View
     {
         $page = $this->paginateUsers($request);
@@ -642,6 +645,39 @@ class UserRoleController extends Controller
         return response()->json($this->presentRole($role->loadCount('users')));
     }
 
+    public function destroyRole(Role $role): JsonResponse
+    {
+        if (in_array($role->name, self::CORE_ROLES, true)) {
+            return response()->json(['message' => "Role \"{$role->name}\" adalah role inti dan tidak bisa dihapus."], 422);
+        }
+
+        $users = $role->users()->count();
+        if ($users > 0) {
+            return response()->json([
+                'message' => "Role \"{$role->name}\" masih dipakai {$users} pengguna. Lepaskan dari pengguna dulu, atau nonaktifkan saja.",
+            ], 422);
+        }
+
+        $actor = CurrentActor::admin();
+
+        DB::transaction(function () use ($role, $actor) {
+            AuditTrail::record($actor, [
+                'module' => 'user_role_management',
+                'action' => 'delete',
+                'target_type' => 'role',
+                'target_id' => $role->id,
+                'target_name' => $role->name,
+                'old_value' => $role->only(['name', 'status']),
+                'new_value' => null,
+                'description' => "{$actor->name} menghapus role \"{$role->name}\".",
+            ]);
+
+            $role->delete();
+        });
+
+        return response()->json(['deleted' => true]);
+    }
+
     public function toggleRoleStatus(Role $role): JsonResponse
     {
         $actor = CurrentActor::admin();
@@ -722,6 +758,7 @@ class UserRoleController extends Controller
             'status' => $r->status === 'active' ? 'Aktif' : 'Nonaktif',
             'status_raw' => $r->status,
             'locked' => $r->locked,
+            'deletable' => ! in_array($r->name, self::CORE_ROLES, true),
             'user_count' => $r->users_count,
         ];
     }

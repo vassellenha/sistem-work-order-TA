@@ -8,8 +8,9 @@ import { t as trans } from '../../lib/i18n';
 const ICON_EDIT = 'M12 20h9 M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z';
 const ICON_DEACTIVATE = 'M12 2v10 M18.4 5.6a8 8 0 1 1-12.8 0';
 const ICON_ACTIVATE = 'M9 12l2 2 4-5 M21 12a9 9 0 1 1-9-9';
+const ICON_DELETE = 'M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6';
 
-export default function RoleManagerModal({ roles, onClose, onAddRole, onRoleSaved }) {
+export default function RoleManagerModal({ roles, onClose, onAddRole, onRoleSaved, onRoleDeleted }) {
     const [search, setSearch] = useState('');
     const [menu, setMenu] = useState(null); // { role, top, left }
     const [editingRole, setEditingRole] = useState(null);
@@ -36,6 +37,18 @@ export default function RoleManagerModal({ roles, onClose, onAddRole, onRoleSave
             onRoleSaved(updated);
         } catch (e) {
             setError(e.message || trans('admin.roles.status_failed'));
+        }
+    }
+
+    async function removeRole(role) {
+        setMenu(null);
+        if (! confirm(trans('admin.roles.delete_confirm', { name: role.name }))) return;
+        setError('');
+        try {
+            await apiFetch(`/admin/roles/${role.id}`, { method: 'DELETE' });
+            onRoleDeleted(role.id);
+        } catch (e) {
+            setError(e.message || trans('admin.roles.delete_failed'));
         }
     }
 
@@ -116,6 +129,9 @@ export default function RoleManagerModal({ roles, onClose, onAddRole, onRoleSave
                             divider: true,
                             onClick: () => toggleStatus(menu.role),
                         },
+                        ...(menu.role.deletable
+                            ? [{ label: trans('admin.roles.delete'), icon: ICON_DELETE, tone: 'danger', onClick: () => removeRole(menu.role) }]
+                            : []),
                     ]}
                 />
             )}

@@ -181,6 +181,9 @@ return [
         'edit' => 'Edit Role',
         'status_failed' => 'Failed to update the role status.',
         'save_failed' => 'Failed to save the role.',
+        'delete' => 'Delete Role',
+        'delete_confirm' => 'Delete role ":name"? A role still assigned to users cannot be deleted.',
+        'delete_failed' => 'Failed to delete role.',
 
         'add_title' => 'Add Role',
         'add_subtitle' => 'Define this role\'s information, service scope, and permissions.',

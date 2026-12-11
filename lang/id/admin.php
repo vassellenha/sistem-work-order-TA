@@ -185,6 +185,9 @@ return [
         'edit' => 'Edit Role',
         'status_failed' => 'Gagal memperbarui status role.',
         'save_failed' => 'Gagal menyimpan role.',
+        'delete' => 'Hapus Role',
+        'delete_confirm' => 'Hapus role ":name"? Role yang masih dipakai pengguna tidak bisa dihapus.',
+        'delete_failed' => 'Gagal menghapus role.',
 
         'add_title' => 'Tambah Role',
         'add_subtitle' => 'Definisikan informasi, cakupan layanan, dan hak akses role ini.',

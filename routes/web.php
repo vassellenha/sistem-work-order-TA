@@ -175,6 +175,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
         Route::post('/', [UserRoleController::class, 'storeRole'])->name('store');
         Route::put('/{role}', [UserRoleController::class, 'updateRole'])->name('update');
         Route::post('/{role}/toggle', [UserRoleController::class, 'toggleRoleStatus'])->name('toggle');
+        Route::delete('/{role}', [UserRoleController::class, 'destroyRole'])->name('destroy');
     });
 });
 
