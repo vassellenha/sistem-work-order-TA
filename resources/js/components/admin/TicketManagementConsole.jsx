@@ -26,6 +26,8 @@ const STATUS_STYLES = {
     Rejected: 'bg-red-50 dark:bg-bad-soft text-red-700 dark:text-bad-text ring-red-600/20',
 };
 
+const SLA_FILTER_LABELS = { ontrack: 'Dalam SLA', warning: 'SLA warning', breach: 'SLA breach' };
+
 const SLA_TEXT_STYLES = {
     ontrack: 'text-gray-700 dark:text-ink-2',
     warning: 'text-amber-600 dark:text-warn-text font-medium',
@@ -64,6 +66,12 @@ export default function TicketManagementConsole({ tickets: initialTickets, stats
         const wanted = new URLSearchParams(window.location.search).get('category');
         return wanted && (filterOptions.issueCategories ?? []).includes(wanted) ? wanted : ALL.category;
     });
+    // Dibuka dari kartu di Konfigurasi SLA (?sla=ontrack|warning|breach). Hanya
+    // nilai yang dikenal diterima, supaya tautan sembarang tidak mengosongkan tabel.
+    const [slaFilter, setSlaFilter] = useState(() => {
+        const wanted = new URLSearchParams(window.location.search).get('sla');
+        return SLA_FILTER_LABELS[wanted] ? wanted : null;
+    });
     const [requesterFilter, setRequesterFilter] = useState(ALL.requester);
     const [picFilter, setPicFilter] = useState(ALL.pic);
     const [menu, setMenu] = useState(null); // { ticket, anchorEl }
@@ -82,15 +90,16 @@ export default function TicketManagementConsole({ tickets: initialTickets, stats
             const matchesStatus = statusFilter === ALL.status || t.status === statusFilter;
             const matchesPriority = priorityFilter === ALL.priority || t.priority === priorityFilter;
             const matchesCategory = categoryFilter === ALL.category || t.issueCategory === categoryFilter;
+            const matchesSla = !slaFilter || t.sla.kind === slaFilter;
             const matchesRequester = requesterFilter === ALL.requester || t.requesterName === requesterFilter;
             const matchesPic =
                 picFilter === ALL.pic || (picFilter === UNASSIGNED ? !t.pic : (t.picNames ?? []).includes(picFilter));
 
             const matchesPeriod = period === 'Semua' || withinPeriod(new Date(t.createdAtIso), now, period);
 
-            return matchesSearch && matchesStatus && matchesPriority && matchesCategory && matchesRequester && matchesPic && matchesPeriod;
+            return matchesSearch && matchesStatus && matchesPriority && matchesCategory && matchesSla && matchesRequester && matchesPic && matchesPeriod;
         });
-    }, [tickets, search, statusFilter, priorityFilter, categoryFilter, requesterFilter, picFilter, period]);
+    }, [tickets, search, statusFilter, priorityFilter, categoryFilter, slaFilter, requesterFilter, picFilter, period]);
 
     function resetFilters() {
         setSearch('');
@@ -98,6 +107,7 @@ export default function TicketManagementConsole({ tickets: initialTickets, stats
         setStatusFilter(ALL.status);
         setPriorityFilter(ALL.priority);
         setCategoryFilter(ALL.category);
+        setSlaFilter(null);
         setRequesterFilter(ALL.requester);
         setPicFilter(ALL.pic);
     }
@@ -182,6 +192,12 @@ export default function TicketManagementConsole({ tickets: initialTickets, stats
                     <FilterSelect value={categoryFilter} onChange={setCategoryFilter} allLabel={trans('admin.tickets.all_category')} allValue={ALL.category} options={filterOptions.issueCategories} />
                     <FilterSelect value={requesterFilter} onChange={setRequesterFilter} allLabel={trans('admin.tickets.all_requester')} allValue={ALL.requester} options={filterOptions.requesters} />
                     <FilterSelect value={picFilter} onChange={setPicFilter} allLabel={trans('admin.tickets.all_pic')} allValue={ALL.pic} options={[...filterOptions.pics, UNASSIGNED]} />
+                    {slaFilter && (
+                        <button onClick={() => setSlaFilter(null)} className="inline-flex items-center gap-1.5 rounded-full border border-[#f26b21] bg-orange-50/60 px-3 py-1.5 text-xs font-medium text-gray-800 dark:border-accent dark:bg-accent-soft dark:text-ink-1" aria-label={`Hapus filter ${SLA_FILTER_LABELS[slaFilter]}`}>
+                            {SLA_FILTER_LABELS[slaFilter]}
+                            <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
+                        </button>
+                    )}
                     <button onClick={resetFilters} className="text-sm font-medium text-blue-700 dark:text-accent-text hover:text-blue-800 dark:hover:text-blue-300">
                         {trans('admin.common.reset_filter')}
                     </button>

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import Modal, { ModalFooter, ModalHeader } from './Modal';
 import RowActionMenu from '../RowActionMenu';
+import ConfirmDialog from '../ConfirmDialog';
 import SelectMenu from '../SelectMenu';
 import { apiFetch } from '../../lib/api';
 import { t as trans } from '../../lib/i18n';
@@ -14,6 +15,7 @@ export default function RoleManagerModal({ roles, onClose, onAddRole, onRoleSave
     const [search, setSearch] = useState('');
     const [menu, setMenu] = useState(null); // { role, top, left }
     const [editingRole, setEditingRole] = useState(null);
+    const [confirmDelete, setConfirmDelete] = useState(null);
     const [error, setError] = useState('');
 
     const filtered = useMemo(
@@ -42,7 +44,6 @@ export default function RoleManagerModal({ roles, onClose, onAddRole, onRoleSave
 
     async function removeRole(role) {
         setMenu(null);
-        if (! confirm(trans('admin.roles.delete_confirm', { name: role.name }))) return;
         setError('');
         try {
             await apiFetch(`/admin/roles/${role.id}`, { method: 'DELETE' });
@@ -56,7 +57,7 @@ export default function RoleManagerModal({ roles, onClose, onAddRole, onRoleSave
         <Modal onClose={onClose} maxWidth="max-w-2xl">
             <ModalHeader title={trans('admin.roles.title')} subtitle={trans('admin.roles.subtitle')} onClose={onClose} />
 
-            <div className="overflow-y-auto px-6 py-4">
+            <div data-menu-bounds className="overflow-y-auto px-6 py-4">
                 <div className="mb-4 flex items-start gap-2 rounded-lg bg-blue-50 dark:bg-accent-soft p-3 text-xs text-blue-900 dark:text-accent-text">
                     <span className="mt-0.5 h-full w-1 shrink-0 rounded bg-blue-600 dark:bg-blue-500" />
                     <p>
@@ -125,14 +126,22 @@ export default function RoleManagerModal({ roles, onClose, onAddRole, onRoleSave
                         {
                             label: menu.role.status === 'Aktif' ? trans('admin.common.deactivate') : trans('admin.common.activate'),
                             icon: menu.role.status === 'Aktif' ? ICON_DEACTIVATE : ICON_ACTIVATE,
-                            tone: menu.role.status === 'Aktif' ? 'danger' : 'success',
-                            divider: true,
                             onClick: () => toggleStatus(menu.role),
                         },
                         ...(menu.role.deletable
-                            ? [{ label: trans('admin.roles.delete'), icon: ICON_DELETE, tone: 'danger', onClick: () => removeRole(menu.role) }]
+                            ? [{ label: trans('admin.roles.delete'), icon: ICON_DELETE, tone: 'danger', divider: true, onClick: () => setConfirmDelete(menu.role) }]
                             : []),
                     ]}
+                />
+            )}
+
+            {confirmDelete && (
+                <ConfirmDialog
+                    title={`Hapus role ${confirmDelete.name}?`}
+                    body="Role ini akan dihapus permanen. Role yang masih dipakai pengguna tidak bisa dihapus."
+                    confirmLabel="Hapus role"
+                    onCancel={() => setConfirmDelete(null)}
+                    onConfirm={() => { const r = confirmDelete; setConfirmDelete(null); removeRole(r); }}
                 />
             )}
 

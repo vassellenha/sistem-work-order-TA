@@ -1,11 +1,19 @@
 import { useMemo, useState } from 'react';
 import ServiceCatalogFormModal from './ServiceCatalogFormModal';
-import StatIcon from '../StatIcon';
+import StatCard from './StatCard';
 import ServiceCatalogDetailModal from './ServiceCatalogDetailModal';
 import { ALL, Select, SearchableSelect } from './CatalogFilterSelect';
-import AnchoredMenu from '../AnchoredMenu';
+import RowActionMenu from '../RowActionMenu';
+import ConfirmDialog from '../ConfirmDialog';
 import { apiFetch } from '../../lib/api';
 import { t as trans } from '../../lib/i18n';
+
+const ICON_VIEW = 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z';
+const ICON_EDIT = 'M12 20h9 M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z';
+const ICON_DUPLICATE = 'M9 9h11v11H9z M5 15H4V4h11v1';
+const ICON_DEACTIVATE = 'M12 2v10 M18.4 5.6a8 8 0 1 1-12.8 0';
+const ICON_ACTIVATE = 'M9 12l2 2 4-5 M21 12a9 9 0 1 1-9-9';
+const ICON_DELETE = 'M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6';
 
 export default function ServiceCatalogConsole({ subjects: initialSubjects, issueCategories, services: initialServices, subcategories: initialSubcategories, supportAgents }) {
     const [subjects, setSubjects] = useState(initialSubjects);
@@ -22,6 +30,7 @@ export default function ServiceCatalogConsole({ subjects: initialSubjects, issue
 
     const [modal, setModal] = useState(null); // 'add' | { type: 'edit'|'detail'|'duplicate', subject }
     const [menu, setMenu] = useState(null); // { subject, anchorEl }
+    const [confirmDelete, setConfirmDelete] = useState(null);
     const [error, setError] = useState('');
     const layananOptions = useMemo(() => Array.from(new Set(subjects.map((s) => s.layanan))).sort(), [subjects]);
     const subcategoryOptions = useMemo(() => Array.from(new Set(subjects.map((s) => s.subcategory))).sort(), [subjects]);
@@ -80,7 +89,6 @@ export default function ServiceCatalogConsole({ subjects: initialSubjects, issue
 
     async function remove(subject) {
         setMenu(null);
-        if (!confirm(`Hapus subject "${subject.subject}"?`)) return;
         setError('');
         try {
             await apiFetch(`/admin/service-catalog/subjects/${subject.id}`, { method: 'DELETE' });
@@ -110,10 +118,17 @@ export default function ServiceCatalogConsole({ subjects: initialSubjects, issue
             {error && <p className="mb-4 rounded-lg bg-red-50 dark:bg-bad-soft p-3 text-sm text-red-700 dark:text-bad-text">{error}</p>}
 
             <div className="mb-6 grid grid-cols-1 sm:grid-cols-2 gap-4 lg:grid-cols-4">
-                <Stat icon="list" label={trans('admin.catalog.stat_total_subject')} value={subjects.length} bg="bg-blue-50 dark:bg-accent-soft" color="text-blue-600 dark:text-accent-text" />
-                <Stat icon="check" label={trans('admin.catalog.stat_active')} value={activeCount} bg="bg-emerald-50 dark:bg-ok-soft" color="text-emerald-600 dark:text-ok-text" />
-                <Stat icon="shield" label={trans('admin.catalog.stat_needs_approval')} value={approvalCount} bg="bg-amber-50 dark:bg-warn-soft" color="text-amber-600 dark:text-warn-text" />
-                <Stat icon="layers" label={trans('admin.catalog.stat_total_service')} value={layananOptions.length} bg="bg-gray-100 dark:bg-panel-3" color="text-gray-600 dark:text-ink-2" />
+                <StatCard icon="list" label={trans('admin.catalog.stat_total_subject')} value={subjects.length} bg="bg-blue-50 dark:bg-accent-soft" color="text-blue-600 dark:text-accent-text"
+                    pressed={statusFilter === ALL && approvalFilter === ALL}
+                    onClick={() => { setStatusFilter(ALL); setApprovalFilter(ALL); }} />
+                <StatCard icon="check" label={trans('admin.catalog.stat_active')} value={activeCount} bg="bg-emerald-50 dark:bg-ok-soft" color="text-emerald-600 dark:text-ok-text"
+                    pressed={statusFilter === 'active'}
+                    onClick={() => setStatusFilter(statusFilter === 'active' ? ALL : 'active')} />
+                <StatCard icon="shield" label={trans('admin.catalog.stat_needs_approval')} value={approvalCount} bg="bg-amber-50 dark:bg-warn-soft" color="text-amber-600 dark:text-warn-text"
+                    pressed={approvalFilter === 'Yes'}
+                    onClick={() => setApprovalFilter(approvalFilter === 'Yes' ? ALL : 'Yes')} />
+                <StatCard icon="layers" label={trans('admin.catalog.stat_total_service')} value={layananOptions.length} bg="bg-gray-100 dark:bg-panel-3" color="text-gray-600 dark:text-ink-2"
+                    onClick={() => document.getElementById('catalog-layanan-filter')?.querySelector('button')?.click()} />
             </div>
 
             <div className="rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-sm">
@@ -125,7 +140,7 @@ export default function ServiceCatalogConsole({ subjects: initialSubjects, issue
                         className="w-full max-w-sm rounded-lg border border-gray-200 dark:border-edge-strong px-3 py-2 text-sm focus:border-blue-400 focus:outline-none"
                     />
                     <div className="flex flex-wrap items-center gap-2">
-                        <SearchableSelect value={layananFilter} onChange={setLayananFilter} label={trans('admin.catalog.all_service')} options={layananOptions} searchPlaceholder={trans('admin.catalog.search_service')} />
+                        <div id="catalog-layanan-filter"><SearchableSelect value={layananFilter} onChange={setLayananFilter} label={trans('admin.catalog.all_service')} options={layananOptions} searchPlaceholder={trans('admin.catalog.search_service')} /></div>
                         <SearchableSelect value={subcategoryFilter} onChange={setSubcategoryFilter} label={trans('admin.catalog.all_subcategory')} options={subcategoryOptions} searchPlaceholder={trans('admin.catalog.search_subcategory')} />
                         <SearchableSelect value={issueFilter} onChange={setIssueFilter} label={trans('admin.catalog.all_issue')} options={issueCategories} searchPlaceholder={trans('admin.catalog.search_issue')} />
                         <Select value={approvalFilter} onChange={setApprovalFilter} label={trans('admin.catalog.all_approval')} options={[['Yes', trans('admin.integration.yes')], ['No', trans('admin.integration.no')]]} />
@@ -158,7 +173,7 @@ export default function ServiceCatalogConsole({ subjects: initialSubjects, issue
                                     <td className="px-4 py-3 text-gray-700 dark:text-ink-2">{s.layanan}</td>
                                     <td className="px-4 py-3 text-gray-600 dark:text-ink-2">{s.subcategory}</td>
                                     <td className="px-4 py-3 font-medium text-gray-900 dark:text-ink-1">{s.subject}</td>
-                                    <td className="px-4 py-3 text-gray-700 dark:text-ink-2">
+                                    <td className="whitespace-nowrap px-4 py-3 text-gray-700 dark:text-ink-2">
                                         {s.it_name ?? '—'}
                                     </td>
                                     <td className="px-4 py-3 text-gray-600 dark:text-ink-2">{s.requires_approval ? trans('admin.integration.yes') : trans('admin.integration.no')}</td>
@@ -186,28 +201,31 @@ export default function ServiceCatalogConsole({ subjects: initialSubjects, issue
             </div>
 
             {menu && (
-                <AnchoredMenu
+                <RowActionMenu
                     anchorEl={menu.anchorEl}
                     onClose={() => setMenu(null)}
                     width={176}
-                    className="z-50 overflow-hidden rounded-lg border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 text-left shadow-md"
-                >
-                    <button onClick={() => { setModal({ type: 'detail', subject: menu.subject }); setMenu(null); }} className="flex w-full items-center gap-2 px-4 py-2.5 text-left text-sm text-gray-700 dark:text-ink-2 hover:bg-gray-50 dark:hover:bg-panel-hover dark:even:bg-white/[0.03]">
-                        <SearchIcon /> Lihat Detail
-                    </button>
-                    <button onClick={() => { setModal({ type: 'edit', subject: menu.subject }); setMenu(null); }} className="flex w-full items-center gap-2 px-4 py-2.5 text-left text-sm text-gray-700 dark:text-ink-2 hover:bg-gray-50 dark:hover:bg-panel-hover dark:even:bg-white/[0.03]">
-                        <EditIcon /> Edit
-                    </button>
-                    <button onClick={() => { setModal({ type: 'edit', subject: { ...menu.subject, id: undefined, __duplicate: true } }); setMenu(null); }} className="flex w-full items-center gap-2 px-4 py-2.5 text-left text-sm text-gray-700 dark:text-ink-2 hover:bg-gray-50 dark:hover:bg-panel-hover dark:even:bg-white/[0.03]">
-                        <DuplicateIcon /> Duplicate
-                    </button>
-                    <button onClick={() => toggleStatus(menu.subject)} className="flex w-full items-center gap-2 px-4 py-2.5 text-left text-sm text-amber-600 dark:text-warn-text hover:bg-amber-50 dark:hover:bg-warn-soft">
-                        <ToggleIcon /> {menu.subject.status === 'active' ? trans('admin.common.deactivate') : trans('admin.common.activate')}
-                    </button>
-                    <button onClick={() => remove(menu.subject)} className="flex w-full items-center gap-2 px-4 py-2.5 text-left text-sm text-red-600 dark:text-bad-text hover:bg-red-50 dark:hover:bg-bad-soft">
-                        <DeleteIcon /> Delete
-                    </button>
-                </AnchoredMenu>
+                    items={[
+                        { label: 'Lihat detail', icon: ICON_VIEW, onClick: () => setModal({ type: 'detail', subject: menu.subject }) },
+                        { label: 'Edit', icon: ICON_EDIT, onClick: () => setModal({ type: 'edit', subject: menu.subject }) },
+                        { label: 'Duplikat', icon: ICON_DUPLICATE, onClick: () => setModal({ type: 'edit', subject: { ...menu.subject, id: undefined, __duplicate: true } }) },
+                        {
+                            label: menu.subject.status === 'active' ? trans('admin.common.deactivate') : trans('admin.common.activate'),
+                            icon: menu.subject.status === 'active' ? ICON_DEACTIVATE : ICON_ACTIVATE,
+                            onClick: () => toggleStatus(menu.subject),
+                        },
+                        { label: 'Hapus', icon: ICON_DELETE, tone: 'danger', divider: true, onClick: () => setConfirmDelete(menu.subject) },
+                    ]}
+                />
+            )}
+            {confirmDelete && (
+                <ConfirmDialog
+                    title={`Hapus subject ${confirmDelete.subject}?`}
+                    body="Subject ini akan dihapus permanen dari katalog."
+                    confirmLabel="Hapus subject"
+                    onCancel={() => setConfirmDelete(null)}
+                    onConfirm={() => { const x = confirmDelete; setConfirmDelete(null); remove(x); }}
+                />
             )}
 
             {(modal === 'add' || modal?.type === 'edit') && (
@@ -227,58 +245,4 @@ export default function ServiceCatalogConsole({ subjects: initialSubjects, issue
     );
 }
 
-function Stat({ label, value, bg, color, icon }) {
-    return (
-        <div className="rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
-            <span className={`flex h-11 w-11 items-center justify-center rounded-xl ${bg} ${color}`}>
-                <StatIcon name={icon} />
-            </span>
-            <p className="mt-3 text-2xl font-semibold text-gray-900 dark:text-ink-1">{value}</p>
-            <p className="text-xs font-medium text-gray-400 dark:text-ink-3">{label}</p>
-        </div>
-    );
-}
 
-function SearchIcon() {
-    return (
-        <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4 text-gray-400 dark:text-ink-3">
-            <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="1.6" />
-            <path d="m20 20-3-3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-        </svg>
-    );
-}
-
-function EditIcon() {
-    return (
-        <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4 text-gray-400 dark:text-ink-3">
-            <path d="M12 20h9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-    );
-}
-
-function DuplicateIcon() {
-    return (
-        <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4 text-gray-400 dark:text-ink-3">
-            <rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" strokeWidth="1.6" />
-            <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-    );
-}
-
-function ToggleIcon() {
-    return (
-        <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4 text-amber-500">
-            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M16 17l5-5-5-5M21 12H9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-    );
-}
-
-function DeleteIcon() {
-    return (
-        <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4 text-red-500">
-            <path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-    );
-}

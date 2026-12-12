@@ -2,7 +2,25 @@ import { useEffect, useRef, useState } from 'react';
 
 export default function RoleSwitcher({ roles = [], current = null, portalUrl = '/' }) {
     const [open, setOpen] = useState(false);
+    // Tersembunyi saat halaman digulir ke bawah (konten sedang dibaca dan baris
+    // tabel lewat di bawahnya), muncul lagi saat digulir ke atas atau berhenti.
+    const [away, setAway] = useState(false);
     const ref = useRef(null);
+
+    useEffect(() => {
+        let lastY = window.scrollY;
+        let timer = null;
+        function onScroll() {
+            const y = window.scrollY;
+            if (y > lastY + 4 && y > 120) setAway(true);
+            else if (y < lastY - 4) setAway(false);
+            lastY = y;
+            clearTimeout(timer);
+            timer = setTimeout(() => setAway(false), 700);
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        return () => { window.removeEventListener('scroll', onScroll); clearTimeout(timer); };
+    }, []);
 
     useEffect(() => {
         function onClickOutside(e) {
@@ -20,7 +38,7 @@ export default function RoleSwitcher({ roles = [], current = null, portalUrl = '
         // memanjang ke kiri saat disentuh kursor. Sebelumnya ia selalu tampil
         // penuh dan menutupi apa pun yang kebetulan ada di pojok kanan bawah —
         // paling sering tombol "berikutnya" pada daftar berhalaman.
-        <div ref={ref} className="group fixed bottom-6 right-6 z-50 flex flex-col items-end">
+        <div ref={ref} className={`group fixed bottom-6 right-6 z-50 flex flex-col items-end transition-[opacity,transform] duration-200 ease-out ${away && !open ? 'pointer-events-none translate-y-2 opacity-0' : ''}`}>
             {open && (
                 /* Muncul dari pojok kanan bawah, tempat tombolnya berada: skala
                    0.96 ke 1 dan pudar masuk ~180ms (enter-pop). */

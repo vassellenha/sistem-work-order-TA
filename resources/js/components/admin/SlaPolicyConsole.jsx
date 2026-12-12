@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import SlaPolicyModal from './SlaPolicyModal';
-import StatIcon from '../StatIcon';
-import AnchoredMenu from '../AnchoredMenu';
+import StatCard from './StatCard';
+import RowActionMenu from '../RowActionMenu';
+import ConfirmDialog from '../ConfirmDialog';
 import { PriorityBadge } from '../StatusBadge';
 import { apiFetch } from '../../lib/api';
 import { t as trans } from '../../lib/i18n';
@@ -15,11 +16,20 @@ function formatMinutes(minutes) {
     return `${Number.isInteger(hours) ? hours : hours.toFixed(1)} Jam`;
 }
 
+const ICON_VIEW = 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z';
+const ICON_EDIT = 'M12 20h9 M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z';
+const ICON_DUPLICATE = 'M9 9h11v11H9z M5 15H4V4h11v1';
+const ICON_DEACTIVATE = 'M12 2v10 M18.4 5.6a8 8 0 1 1-12.8 0';
+const ICON_ACTIVATE = 'M9 12l2 2 4-5 M21 12a9 9 0 1 1-9-9';
+const ICON_DELETE = 'M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6';
+
 export default function SlaPolicyConsole({ policies: initialPolicies, ticketSlaBreakdown }) {
     const [policies, setPolicies] = useState(initialPolicies);
     const [modal, setModal] = useState(null); // 'add' | { type: 'edit', policy } | { type: 'detail', policy }
     const [menu, setMenu] = useState(null); // { policy, anchorEl }
+    const [confirmDelete, setConfirmDelete] = useState(null);
     const [error, setError] = useState('');
+    const [onlyActive, setOnlyActive] = useState(false);
 
     const activeCount = useMemo(() => policies.filter((p) => p.status === 'active').length, [policies]);
 
@@ -60,7 +70,6 @@ export default function SlaPolicyConsole({ policies: initialPolicies, ticketSlaB
      */
     async function removePolicy(policy) {
         setMenu(null);
-        if (! confirm(`Hapus SLA Policy "${policy.policy_name}"?`)) return;
         setError('');
         try {
             await apiFetch(`/admin/sla-policies/${policy.id}`, { method: 'DELETE' });
@@ -85,10 +94,11 @@ export default function SlaPolicyConsole({ policies: initialPolicies, ticketSlaB
             {error && <p className="mb-4 rounded-lg bg-red-50 dark:bg-bad-soft p-3 text-sm text-red-700 dark:text-bad-text">{error}</p>}
 
             <div className="mb-6 grid grid-cols-1 sm:grid-cols-2 gap-4 lg:grid-cols-4">
-                <Stat icon="clock" label={trans('admin.sla.stat_policy_active')} value={activeCount} bg="bg-blue-50 dark:bg-accent-soft" color="text-blue-600 dark:text-accent-text" />
-                <Stat icon="check" label={trans('admin.sla.stat_within')} value={`${ticketSlaBreakdown[0]?.percent ?? 0}%`} bg="bg-emerald-50 dark:bg-ok-soft" color="text-emerald-600 dark:text-ok-text" />
-                <Stat icon="alert" label={trans('admin.sla.stat_warning')} value={`${ticketSlaBreakdown[1]?.percent ?? 0}%`} bg="bg-amber-50 dark:bg-warn-soft" color="text-amber-600 dark:text-warn-text" />
-                <Stat icon="xcircle" label={trans('admin.sla.stat_breach')} value={`${ticketSlaBreakdown[2]?.percent ?? 0}%`} bg="bg-red-50 dark:bg-bad-soft" color="text-red-600 dark:text-bad-text" />
+                <StatCard icon="clock" label={trans('admin.sla.stat_policy_active')} value={activeCount} bg="bg-blue-50 dark:bg-accent-soft" color="text-blue-600 dark:text-accent-text"
+                    pressed={onlyActive} onClick={() => setOnlyActive((v) => !v)} />
+                <StatCard icon="check" label={trans('admin.sla.stat_within')} value={`${ticketSlaBreakdown[0]?.percent ?? 0}%`} bg="bg-emerald-50 dark:bg-ok-soft" color="text-emerald-600 dark:text-ok-text" href="/admin/ticket-management?sla=ontrack" />
+                <StatCard icon="alert" label={trans('admin.sla.stat_warning')} value={`${ticketSlaBreakdown[1]?.percent ?? 0}%`} bg="bg-amber-50 dark:bg-warn-soft" color="text-amber-600 dark:text-warn-text" href="/admin/ticket-management?sla=warning" />
+                <StatCard icon="xcircle" label={trans('admin.sla.stat_breach')} value={`${ticketSlaBreakdown[2]?.percent ?? 0}%`} bg="bg-red-50 dark:bg-bad-soft" color="text-red-600 dark:text-bad-text" href="/admin/ticket-management?sla=breach" />
             </div>
 
             <div className="overflow-hidden rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-sm">
@@ -106,7 +116,7 @@ export default function SlaPolicyConsole({ policies: initialPolicies, ticketSlaB
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-gray-50 dark:divide-transparent">
-                            {policies.map((p) => (
+                            {(onlyActive ? policies.filter((p) => p.status === 'active') : policies).map((p) => (
                                 <tr key={p.id} className="hover:bg-gray-50 dark:hover:bg-panel-hover dark:even:bg-white/[0.03]">
                                     <td className="px-5 py-3 font-semibold text-gray-900 dark:text-ink-1">{p.policy_name}</td>
                                     <td className="px-5 py-3">
@@ -134,25 +144,30 @@ export default function SlaPolicyConsole({ policies: initialPolicies, ticketSlaB
             </div>
 
             {menu && (
-                <AnchoredMenu
+                <RowActionMenu
                     anchorEl={menu.anchorEl}
                     onClose={() => setMenu(null)}
-                    width={160}
-                    className="z-50 overflow-hidden rounded-lg border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 text-left shadow-md"
-                >
-                    <button onClick={() => { setModal({ type: 'detail', policy: menu.policy }); setMenu(null); }} className="flex w-full items-center gap-2 px-4 py-2.5 text-left text-sm text-gray-700 dark:text-ink-2 hover:bg-gray-50 dark:hover:bg-panel-hover dark:even:bg-white/[0.03]">
-                        <SearchIcon /> Lihat Detail
-                    </button>
-                    <button onClick={() => { setModal({ type: 'edit', policy: menu.policy }); setMenu(null); }} className="flex w-full items-center gap-2 px-4 py-2.5 text-left text-sm text-gray-700 dark:text-ink-2 hover:bg-gray-50 dark:hover:bg-panel-hover dark:even:bg-white/[0.03]">
-                        <EditIcon /> Edit
-                    </button>
-                    <button onClick={() => toggleStatus(menu.policy)} className="flex w-full items-center gap-2 px-4 py-2.5 text-left text-sm text-red-600 dark:text-bad-text hover:bg-red-50 dark:hover:bg-bad-soft">
-                        <ToggleIcon /> {menu.policy.status === 'active' ? trans('admin.common.deactivate') : trans('admin.common.activate')}
-                    </button>
-                    <button onClick={() => removePolicy(menu.policy)} className="flex w-full items-center gap-2 px-4 py-2.5 text-left text-sm text-red-600 dark:text-bad-text hover:bg-red-50 dark:hover:bg-bad-soft">
-                        <DeleteIcon /> {trans('admin.sla.delete')}
-                    </button>
-                </AnchoredMenu>
+                    width={176}
+                    items={[
+                        { label: 'Lihat detail', icon: ICON_VIEW, onClick: () => setModal({ type: 'detail', policy: menu.policy }) },
+                        { label: 'Edit', icon: ICON_EDIT, onClick: () => setModal({ type: 'edit', policy: menu.policy }) },
+                        {
+                            label: menu.policy.status === 'active' ? trans('admin.common.deactivate') : trans('admin.common.activate'),
+                            icon: menu.policy.status === 'active' ? ICON_DEACTIVATE : ICON_ACTIVATE,
+                            onClick: () => toggleStatus(menu.policy),
+                        },
+                        { label: trans('admin.sla.delete'), icon: ICON_DELETE, tone: 'danger', divider: true, onClick: () => setConfirmDelete(menu.policy) },
+                    ]}
+                />
+            )}
+            {confirmDelete && (
+                <ConfirmDialog
+                    title={`Hapus SLA policy ${confirmDelete.policy_name}?`}
+                    body="Policy ini akan dihapus permanen."
+                    confirmLabel="Hapus policy"
+                    onCancel={() => setConfirmDelete(null)}
+                    onConfirm={() => { const p = confirmDelete; setConfirmDelete(null); removePolicy(p); }}
+                />
             )}
 
             <div className="mt-6 flex items-start gap-2 rounded-lg bg-blue-50 dark:bg-accent-soft p-4 text-sm text-blue-900 dark:text-accent-text">
@@ -178,52 +193,6 @@ export default function SlaPolicyConsole({ policies: initialPolicies, ticketSlaB
     );
 }
 
-function SearchIcon() {
-    return (
-        <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4 text-gray-400 dark:text-ink-3">
-            <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="1.6" />
-            <path d="m20 20-3-3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-        </svg>
-    );
-}
-
-function EditIcon() {
-    return (
-        <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4 text-gray-400 dark:text-ink-3">
-            <path d="M12 20h9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-    );
-}
-
-function ToggleIcon() {
-    return (
-        <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4 text-red-500">
-            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M16 17l5-5-5-5M21 12H9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-    );
-}
-
-function DeleteIcon() {
-    return (
-        <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4 text-red-500">
-            <path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-    );
-}
-
-function Stat({ label, value, bg, color, icon }) {
-    return (
-        <div className="rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
-            <span className={`flex h-11 w-11 items-center justify-center rounded-xl ${bg} ${color}`}>
-                <StatIcon name={icon} />
-            </span>
-            <p className="mt-3 text-2xl font-semibold text-gray-900 dark:text-ink-1">{value}</p>
-            <p className="text-xs font-medium text-gray-400 dark:text-ink-3">{label}</p>
-        </div>
-    );
-}
 
 
 function PolicyDetailModal({ policy, onClose }) {

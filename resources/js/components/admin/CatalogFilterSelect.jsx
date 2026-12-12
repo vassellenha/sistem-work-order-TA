@@ -57,7 +57,7 @@ export function SearchableSelect({ value, onChange, label, options, searchPlaceh
             <button
                 type="button"
                 onClick={() => setOpen((v) => !v)}
-                className="flex min-w-[160px] items-center justify-between gap-2 rounded-lg border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 px-3 py-2 text-left text-sm text-gray-700 dark:text-ink-2 hover:border-gray-300 dark:hover:border-ink-3 focus:border-blue-400 focus:outline-none"
+                className="flex min-w-[160px] items-center justify-between gap-2 rounded-md border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 px-3 py-2.5 text-left text-[13px] text-gray-700 dark:text-ink-2 hover:border-gray-300 dark:hover:border-ink-3 focus:border-blue-400 focus:outline-none"
             >
                 <span className="truncate">{value === ALL ? label : selectedText ?? label}</span>
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-gray-400 dark:text-ink-3"><path d="m6 9 6 6 6-6" /></svg>

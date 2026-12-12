@@ -182,14 +182,14 @@ return [
         'col_structure' => 'Struktur role',
         'structure_body' => 'Role Utama adalah level akses besar (System Role, tidak dapat dihapus). Role Support Spesifik diturunkan otomatis dari assignment Support di Service Catalog. Role Kustom dibuat administrator untuk kebutuhan khusus organisasi.',
         'col_users' => 'Jumlah Pengguna',
-        'edit' => 'Edit Role',
+        'edit' => 'Edit role',
         'status_failed' => 'Gagal memperbarui status role.',
         'save_failed' => 'Gagal menyimpan role.',
-        'delete' => 'Hapus Role',
+        'delete' => 'Hapus role',
         'delete_confirm' => 'Hapus role ":name"? Role yang masih dipakai pengguna tidak bisa dihapus.',
         'delete_failed' => 'Gagal menghapus role.',
 
-        'add_title' => 'Tambah Role',
+        'add_title' => 'Tambah role',
         'add_subtitle' => 'Definisikan informasi, cakupan layanan, dan hak akses role ini.',
         'step_info' => 'Informasi Role',
         'step_scope' => 'Unit Organisasi',
@@ -212,9 +212,9 @@ return [
     ],
 
     'catalog' => [
-        'title' => 'Service Catalog Management',
+        'title' => 'Manajemen katalog layanan',
         'subtitle' => 'Master data Issue Category → Layanan → Sub Category → Subject. Sumber tunggal untuk form Tiket Baru.',
-        'add_service' => '+ Tambah Layanan',
+        'add_service' => '+ Tambah layanan',
         'showing' => 'Menampilkan :shown dari :total subject',
         'search_service' => 'Cari layanan…',
         'search_subcategory' => 'Cari sub category…',
@@ -240,7 +240,7 @@ return [
         'delete_failed' => 'Gagal menghapus subject.',
 
         'detail_title' => 'Detail Service Catalog',
-        'add_title' => 'Tambah Layanan',
+        'add_title' => 'Tambah layanan',
         'edit_title' => 'Edit Layanan',
         'form_subtitle' => 'Definisikan Issue Category, Layanan, Sub Category, dan Subject.',
         'requires_approval' => 'Requires Approval',
@@ -257,7 +257,7 @@ return [
     'sla' => [
         'title' => 'Konfigurasi SLA',
         'subtitle' => 'Atur target waktu respons, waktu penyelesaian, dan ambang peringatan SLA per prioritas.',
-        'add_policy' => '+ Tambah SLA Policy',
+        'add_policy' => '+ Tambah SLA policy',
         'how_body' => 'Sistem menghitung SLA secara otomatis sejak tiket dibuat. Nilai SLA dibekukan saat tiket dikirim. Status berubah menjadi Warning saat waktu terpakai mencapai ambang peringatan, dan menjadi Breach saat batas waktu terlewati. Notifikasi keduanya tampil di portal.',
         'stat_policy_active' => 'SLA policy aktif',
         'stat_within' => 'Tiket dalam SLA',
@@ -275,7 +275,7 @@ return [
         'delete' => 'Hapus',
         'delete_failed' => 'Gagal menghapus SLA Policy.',
 
-        'add_title' => 'Tambah SLA Policy',
+        'add_title' => 'Tambah SLA policy',
         'edit_title' => 'Edit SLA Policy',
         'form_subtitle' => 'Tetapkan target waktu dan ambang peringatan.',
         'policy_name' => 'Nama Policy',

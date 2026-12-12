@@ -2,8 +2,8 @@ import AnchoredMenu from './AnchoredMenu';
 
 const TONE = {
     default: 'text-gray-700 dark:text-ink-2 hover:bg-gray-50 dark:hover:bg-panel-hover dark:even:bg-white/[0.03]',
-    danger: 'text-red-600 dark:text-bad-text hover:bg-red-50',
-    success: 'text-emerald-600 dark:text-ok-text hover:bg-emerald-50',
+    danger: 'text-red-600 dark:text-bad-text hover:bg-red-50 dark:hover:bg-bad-soft',
+    success: 'text-emerald-600 dark:text-ok-text hover:bg-emerald-50 dark:hover:bg-ok-soft',
 };
 
 /**

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import RoleManagerModal from './RoleManagerModal';
-import StatIcon from '../StatIcon';
+import StatCard from './StatCard';
 import AddRoleWizard from './AddRoleWizard';
 import AddUserModal from './AddUserModal';
 import ManageUserModal from './ManageUserModal';
@@ -362,15 +362,15 @@ export default function UserManagementConsole({ users: initialUsers, usersMeta, 
                 </div>
             )}
 
-            <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+            <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {/* Angka dari COUNT di database, bukan dari daftar di layar —
                     yang di layar cuma satu halaman berisi 25 baris. Kartu
                     pertama sampai ketiga bekerja sebagai filter status;
                     kartu role membuka Kelola role. */}
-                <Stat icon="users" label={trans('admin.users.stat_total_user')} value={stats.total} color="text-blue-600 dark:text-accent-text" bg="bg-blue-50 dark:bg-accent-soft" pressed={statusFilter === ALL_STATUS} onClick={() => { setStatusFilter(ALL_STATUS); setPage(1); }} />
-                <Stat icon="check" label={trans('admin.users.stat_active')} value={stats.active} color="text-emerald-600 dark:text-ok-text" bg="bg-emerald-50 dark:bg-ok-soft" pressed={statusFilter === 'Aktif'} onClick={() => { setStatusFilter(statusFilter === 'Aktif' ? ALL_STATUS : 'Aktif'); setPage(1); }} />
-                <Stat icon="userMinus" label={trans('admin.users.stat_inactive')} value={stats.inactive} color="text-gray-500 dark:text-ink-2" bg="bg-gray-100 dark:bg-panel-3" pressed={statusFilter === 'Nonaktif'} onClick={() => { setStatusFilter(statusFilter === 'Nonaktif' ? ALL_STATUS : 'Nonaktif'); setPage(1); }} />
-                <Stat icon="key" label={trans('admin.users.stat_total_role')} value={roles.length} color="text-amber-600 dark:text-warn-text" bg="bg-amber-50 dark:bg-warn-soft" chevron onClick={() => setModal('role')} />
+                <StatCard icon="users" label={trans('admin.users.stat_total_user')} value={stats.total} color="text-blue-600 dark:text-accent-text" bg="bg-blue-50 dark:bg-accent-soft" pressed={statusFilter === ALL_STATUS} onClick={() => { setStatusFilter(ALL_STATUS); setPage(1); }} />
+                <StatCard icon="check" label={trans('admin.users.stat_active')} value={stats.active} color="text-emerald-600 dark:text-ok-text" bg="bg-emerald-50 dark:bg-ok-soft" pressed={statusFilter === 'Aktif'} onClick={() => { setStatusFilter(statusFilter === 'Aktif' ? ALL_STATUS : 'Aktif'); setPage(1); }} />
+                <StatCard icon="userMinus" label={trans('admin.users.stat_inactive')} value={stats.inactive} color="text-gray-500 dark:text-ink-2" bg="bg-gray-100 dark:bg-panel-3" pressed={statusFilter === 'Nonaktif'} onClick={() => { setStatusFilter(statusFilter === 'Nonaktif' ? ALL_STATUS : 'Nonaktif'); setPage(1); }} />
+                <StatCard icon="key" label={trans('admin.users.stat_total_role')} value={roles.length} color="text-amber-600 dark:text-warn-text" bg="bg-amber-50 dark:bg-warn-soft" onClick={() => setModal('role')} />
             </div>
 
             <div className="rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-sm">
@@ -600,30 +600,3 @@ function PageButton({ disabled, onClick, label }) {
     );
 }
 
-function Stat({ label, value, color, bg, icon, onClick, pressed, chevron = false }) {
-    return (
-        <button
-            type="button"
-            onClick={onClick}
-            aria-pressed={chevron ? undefined : pressed}
-            className={`group relative flex items-center gap-3 rounded-xl border p-3 text-left shadow-sm transition-[transform,border-color,background-color] duration-150 ease-out active:scale-[0.98] ${
-                pressed
-                    ? 'border-[#f26b21] bg-orange-50/60 dark:border-accent dark:bg-accent-soft'
-                    : 'border-gray-200 bg-white hover:border-gray-300 dark:border-edge-strong dark:bg-panel-2 dark:hover:border-ink-3'
-            }`}
-        >
-            <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${bg} ${color}`}>
-                <StatIcon name={icon} className="h-5 w-5" />
-            </span>
-            <span className="min-w-0">
-                <span className="block text-xl font-semibold leading-tight text-gray-900 dark:text-ink-1">{value}</span>
-                <span className="block truncate text-xs text-gray-500 dark:text-ink-3">{label}</span>
-            </span>
-            {chevron && (
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="absolute right-3 h-4 w-4 text-gray-400 opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true">
-                    <path d="m9 6 6 6-6 6" />
-                </svg>
-            )}
-        </button>
-    );
-}

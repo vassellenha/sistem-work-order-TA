@@ -20,12 +20,17 @@ const TRIGGER_GAP = 4;
  * (3) Sisi kiri/kanan ikut dijepit, supaya panel tidak keluar lewat tepi
  *     samping pada layar sempit.
  */
-export function clampMenuPosition(triggerRect, { width, height }) {
+export function clampMenuPosition(triggerRect, { width, height }, bounds = null) {
     const maxLeft = Math.max(VIEWPORT_MARGIN, window.innerWidth - width - VIEWPORT_MARGIN);
     const left = Math.min(Math.max(VIEWPORT_MARGIN, triggerRect.right - width), maxLeft);
 
-    const spaceBelow = window.innerHeight - triggerRect.bottom - TRIGGER_GAP - VIEWPORT_MARGIN;
-    const spaceAbove = triggerRect.top - TRIGGER_GAP - VIEWPORT_MARGIN;
+    // `bounds` = kotak kontainer yang tidak boleh ditimpa menu (daftar di dalam
+    // modal: footer "Tutup" ada tepat di bawahnya). Tanpa itu, ruang kosong di
+    // bawah modal dihitung sebagai ruang menu dan menunya menutup footer.
+    const limitBottom = bounds ? Math.min(bounds.bottom, window.innerHeight) : window.innerHeight;
+    const limitTop = bounds ? Math.max(bounds.top, 0) : 0;
+    const spaceBelow = limitBottom - triggerRect.bottom - TRIGGER_GAP - VIEWPORT_MARGIN;
+    const spaceAbove = triggerRect.top - limitTop - TRIGGER_GAP - VIEWPORT_MARGIN;
 
     // Tetap di bawah selama muat. Kalau tidak, baru dibalik ke atas — dan
     // ketika dua-duanya tidak muat, menang yang ruangnya lebih besar.
@@ -74,10 +79,11 @@ export default function AnchoredMenu({ anchorEl, onClose, className = '', width 
             const panel = ref.current;
             if (! panel) return;
 
+            const boundsEl = anchorEl.closest('[data-menu-bounds]');
             setPosition(clampMenuPosition(anchorEl.getBoundingClientRect(), {
                 width: panel.offsetWidth || width,
                 height: panel.offsetHeight,
-            }));
+            }, boundsEl ? boundsEl.getBoundingClientRect() : null));
         }
 
         reposition();
