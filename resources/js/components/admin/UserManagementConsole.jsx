@@ -225,7 +225,7 @@ export default function UserManagementConsole({ users: initialUsers, usersMeta, 
         <div>
             <div className="mb-4 flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
                 <div>
-                    <h1 className="text-3xl font-semibold text-gray-900 dark:text-ink-1">{trans('admin.users.title')}</h1>
+                    <h1 className="text-3xl font-bold tracking-[-0.025em] text-gray-900 dark:text-ink-1">{trans('admin.users.title')}</h1>
                     <p className="mt-1 text-sm text-gray-500 dark:text-ink-2">{trans('admin.users.subtitle')}</p>
                 </div>
                 {/* Di bawah xl, toolbar turun jadi barisnya sendiri di bawah judul.

@@ -157,7 +157,7 @@ export default function TicketManagementConsole({ tickets: initialTickets, stats
         <div>
             <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div>
-                    <h1 className="text-3xl font-semibold text-gray-900 dark:text-ink-1">{trans('admin.tickets.title')}</h1>
+                    <h1 className="text-3xl font-bold tracking-[-0.025em] text-gray-900 dark:text-ink-1">{trans('admin.tickets.title')}</h1>
                     <p className="mt-1 text-sm text-gray-500 dark:text-ink-2">{trans('admin.tickets.subtitle')}</p>
                 </div>
                 <div className="flex shrink-0 items-center gap-2">

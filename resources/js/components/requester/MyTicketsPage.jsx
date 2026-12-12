@@ -279,7 +279,7 @@ export default function MyTicketsPage({ tickets: initialTickets = [], catalogUrl
         <div className="flex flex-col gap-7">
             <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-ink-1">{trans('requester.my_tickets')}</h1>
+                    <h1 className="text-[28px] font-bold leading-tight tracking-[-0.025em] text-gray-900 dark:text-ink-1">{trans('requester.my_tickets')}</h1>
                     <p className="mt-1 text-[13px] text-gray-400 dark:text-ink-3">{trans('requester.subtitle')}</p>
                 </div>
                 <NewTicketModal catalogUrl={catalogUrl} verificatorsUrl={verificatorsUrl} submitUrl={submitUrl} />

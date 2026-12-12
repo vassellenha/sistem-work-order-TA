@@ -145,7 +145,7 @@ export default function AuditTrailConsole({ logs: initialLogs, logsMeta, listUrl
     return (
         <div>
             <div className="mb-6">
-                <h1 className="text-3xl font-semibold text-gray-900 dark:text-ink-1">{trans('admin.audit.title')}</h1>
+                <h1 className="text-3xl font-bold tracking-[-0.025em] text-gray-900 dark:text-ink-1">{trans('admin.audit.title')}</h1>
                 <p className="mt-1 text-sm text-gray-500 dark:text-ink-2">{trans('admin.audit.subtitle')}</p>
             </div>
 

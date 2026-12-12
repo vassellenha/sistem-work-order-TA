@@ -149,7 +149,7 @@ export default function ApprovalInbox({ metrics, priorityDistribution = [], prio
     return (
         <div className="flex flex-col gap-7">
             <div>
-                <h1 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-ink-1">{st('inbox.title')}</h1>
+                <h1 className="text-[28px] font-bold leading-tight tracking-[-0.025em] text-gray-900 dark:text-ink-1">{st('inbox.title')}</h1>
             </div>
 
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">

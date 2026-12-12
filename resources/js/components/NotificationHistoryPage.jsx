@@ -58,7 +58,7 @@ export default function NotificationHistoryPage({
         <div className="flex flex-col gap-6">
             <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-ink-1">
+                    <h1 className="text-[28px] font-bold leading-tight tracking-[-0.025em] text-gray-900 dark:text-ink-1">
                         {trans('common.notifications.title')}
                     </h1>
                     <p className="mt-1 text-[13px] text-gray-400 dark:text-ink-3">
@@ -85,7 +85,7 @@ export default function NotificationHistoryPage({
                             key={n.id}
                             type="button"
                             onClick={() => open(n)}
-                            className={`flex w-full items-start gap-3 border-b border-gray-50 dark:border-transparent px-5 py-4 text-left last:border-0 hover:bg-blue-50/60 dark:hover:bg-panel-hover ${n.unread ? 'bg-blue-50/50 dark:bg-accent-soft' : ''}`}
+                            className={`relative flex w-full items-start gap-3 px-5 py-4 text-left transition-colors duration-150 ease-out before:absolute before:inset-x-0 before:top-0 before:ml-[68px] before:border-t before:border-gray-200/70 first:before:hidden dark:before:border-edge hover:bg-blue-50/60 dark:hover:bg-panel-hover ${n.unread ? 'bg-blue-50/50 dark:bg-accent-soft' : ''}`}
                         >
                             <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-md ${style.bg} ${style.color}`}>
                                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={n.icon} /></svg>

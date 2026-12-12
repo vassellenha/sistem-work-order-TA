@@ -31,7 +31,7 @@ export default function SlaDistributionDonut({ donut = { total: 0, onTrack: 0, w
                     emptyLabel={trans('requester.charts.sla_empty')}
                     center={
                         <>
-                            <span className="text-2xl font-semibold leading-none text-gray-900 dark:text-ink-1">{donut.total}</span>
+                            <span className="text-2xl font-semibold tabular-nums leading-none text-gray-900 dark:text-ink-1">{donut.total}</span>
                             <span className="text-[10px] text-gray-400 dark:text-ink-3">{trans('requester.charts.sla_active')}</span>
                         </>
                     }

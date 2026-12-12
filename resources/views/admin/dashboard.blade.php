@@ -20,7 +20,7 @@
 @endphp
 
 @section('content')
-<h1 class="text-3xl font-semibold text-gray-900 dark:text-ink-1">@lang('admin.dashboard.title')</h1>
+<h1 class="text-3xl font-bold tracking-[-0.025em] text-gray-900 dark:text-ink-1">@lang('admin.dashboard.title')</h1>
 
 {{-- Jumlah kolom mengikuti jumlah kartu (lima). Sebelumnya enam, jadi kolom
      terakhir selalu kosong dan barisnya berhenti sebelum tepi kanan.
@@ -31,7 +31,7 @@
             <span class="flex h-11 w-11 items-center justify-center rounded-xl {{ $s['bg'] }} {{ $s['color'] }}">
                 <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $statIcons[$s['icon']] }}" /></svg>
             </span>
-            <p class="mt-3 text-2xl font-semibold text-gray-900 dark:text-ink-1">{{ number_format($s['value'], 0, ',', '.') }}</p>
+            <p class="mt-3 text-2xl font-semibold tabular-nums text-gray-900 dark:text-ink-1">{{ number_format($s['value'], 0, ',', '.') }}</p>
             <p class="text-xs font-medium text-gray-400 dark:text-ink-3">{{ $s['label'] }}</p>
         </a>
     @endforeach

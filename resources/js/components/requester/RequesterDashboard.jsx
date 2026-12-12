@@ -80,7 +80,7 @@ export default function RequesterDashboard({ user = {}, stats, chart = [], perio
         <div className="flex flex-col gap-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                    <h1 className="text-xl font-semibold tracking-tight text-gray-900 dark:text-ink-1">{trans('requester.dashboard.greeting', { name: firstName })}</h1>
+                    <h1 className="text-[28px] font-bold leading-tight tracking-[-0.025em] text-gray-900 dark:text-ink-1">{trans('requester.dashboard.greeting', { name: firstName })}</h1>
                     <p className="mt-1 text-sm text-gray-500 dark:text-ink-3">{trans('requester.dashboard.subtitle', { date: today })}</p>
                 </div>
                 <NewTicketModal catalogUrl={catalogUrl} verificatorsUrl={verificatorsUrl} submitUrl={submitUrl} />

@@ -154,7 +154,7 @@ export default function ApprovalHistoryPage({ counts = {}, rows = [] }) {
     return (
         <div className="flex flex-col gap-7">
             <div>
-                <h1 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-ink-1">{st('history.title')}</h1>
+                <h1 className="text-[28px] font-bold leading-tight tracking-[-0.025em] text-gray-900 dark:text-ink-1">{st('history.title')}</h1>
                 <p className="mt-1 text-[13px] text-gray-400 dark:text-ink-3">{rows.length} tiket dipantau setahun terakhir. Status penanganan diperbarui otomatis dari Support IT.</p>
             </div>
 
