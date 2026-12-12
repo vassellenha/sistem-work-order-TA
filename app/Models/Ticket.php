@@ -495,15 +495,15 @@ class Ticket extends Model
             'responseTarget' => $this->response_target_label,
             'resolutionTarget' => $this->resolution_target_label,
             'priority' => $this->priority,
-            'startedAt' => optional($this->sla_started_at ?? $this->created_at)->format('d M Y · H:i'),
-            'endedAt' => optional($this->sla_ended_at)->format('d M Y · H:i'),
-            'dueAt' => optional($this->resolution_due_at)->format('d M Y · H:i'),
+            'startedAt' => ($this->sla_started_at ?? $this->created_at)?->locale('id')->translatedFormat('d M Y · H.i'),
+            'endedAt' => $this->sla_ended_at?->locale('id')->translatedFormat('d M Y · H.i'),
+            'dueAt' => $this->resolution_due_at?->locale('id')->translatedFormat('d M Y · H.i'),
             'response' => [
                 'label' => $this->response_label,
                 'kind' => $this->response_kind,
                 'pct' => $this->response_elapsed_percent,
-                'at' => optional($this->first_response_at)->format('d M Y · H:i'),
-                'dueAt' => optional($this->response_due_at)->format('d M Y · H:i'),
+                'at' => $this->first_response_at?->locale('id')->translatedFormat('d M Y · H.i'),
+                'dueAt' => $this->response_due_at?->locale('id')->translatedFormat('d M Y · H.i'),
             ],
         ];
     }

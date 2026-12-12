@@ -36,7 +36,7 @@
             ></div>
         </header>
 
-        <main class="mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-6 px-4 py-5 sm:px-8 sm:py-6">
+        <main class="mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-6 px-4 pb-24 pt-5 sm:px-8 sm:pb-24 sm:pt-6">
             @yield('content')
         </main>
     </div>

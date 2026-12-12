@@ -190,16 +190,16 @@ export default function AuditTrailConsole({ logs: initialLogs, logsMeta, listUrl
                         <tbody className="divide-y divide-gray-50 dark:divide-transparent">
                             {paginated.map((l) => (
                                 <tr key={l.id} className="hover:bg-gray-50 dark:hover:bg-panel-hover dark:even:bg-white/[0.03]">
-                                    <td className="px-4 py-3 text-gray-500 dark:text-ink-2">{l.waktu}</td>
+                                    <td className="whitespace-nowrap px-4 py-3 text-gray-500 dark:text-ink-2">{l.waktu}</td>
                                     <td className="px-4 py-3 font-medium text-gray-900 dark:text-ink-1">{l.administrator}</td>
                                     <td className="px-4 py-3">
-                                        <span className="rounded-full bg-gray-100 dark:bg-panel-3 px-2.5 py-1 text-xs font-medium text-gray-600 dark:text-ink-2">{l.module_label}</span>
+                                        <span className="whitespace-nowrap rounded-full bg-gray-100 dark:bg-panel-3 px-2.5 py-1 text-xs font-medium text-gray-600 dark:text-ink-2">{l.module_label}</span>
                                     </td>
                                     <td className="px-4 py-3 text-gray-700 dark:text-ink-2">{l.description}</td>
-                                    <td className="px-4 py-3 text-gray-600 dark:text-ink-2">{l.target_name}</td>
+                                    <td className="whitespace-nowrap px-4 py-3 text-gray-600 dark:text-ink-2">{l.target_name}</td>
                                     <td className="px-4 py-3 text-right">
-                                        <button onClick={() => setDetailLog(l)} className="rounded-lg border border-gray-200 dark:border-edge-strong px-3 py-1.5 text-xs font-medium text-blue-700 dark:text-accent-text hover:bg-blue-50 dark:hover:bg-panel-hover">
-                                            Lihat Detail
+                                        <button onClick={() => setDetailLog(l)} className="whitespace-nowrap rounded-lg border border-gray-200 dark:border-edge-strong px-3 py-1.5 text-xs font-medium text-blue-700 dark:text-accent-text hover:bg-blue-50 dark:hover:bg-panel-hover">
+                                            Lihat detail
                                         </button>
                                     </td>
                                 </tr>

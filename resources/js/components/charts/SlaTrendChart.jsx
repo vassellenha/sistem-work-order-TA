@@ -31,9 +31,9 @@ export default function SlaTrendChart({ data = [] }) {
                         <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
                         <XAxis dataKey="month" tick={{ fontSize: 12, fill: 'var(--chart-axis)' }} axisLine={false} tickLine={false} />
                         <YAxis tick={{ fontSize: 12, fill: 'var(--chart-axis)' }} axisLine={false} tickLine={false} />
-                        <Tooltip contentStyle={{ borderRadius: 8, borderColor: 'var(--chart-tooltip-border)', backgroundColor: 'var(--chart-tooltip-bg)', color: 'var(--chart-tooltip-text)', fontSize: 13 }} />
+                        <Tooltip itemSorter={(item) => SERIES.findIndex((s) => s.key === item.dataKey)} contentStyle={{ borderRadius: 8, borderColor: 'var(--chart-tooltip-border)', backgroundColor: 'var(--chart-tooltip-bg)', color: 'var(--chart-tooltip-text)', fontSize: 13 }} />
                         {SERIES.map((s) => (
-                            <Line key={s.key} type="monotone" dataKey={s.key} stroke={s.color} strokeWidth={2.5} dot={{ r: 3 }} />
+                            <Line key={s.key} type="linear" dataKey={s.key} stroke={s.color} strokeWidth={2.5} dot={{ r: 3 }} />
                         ))}
                     </LineChart>
                 </ResponsiveContainer>

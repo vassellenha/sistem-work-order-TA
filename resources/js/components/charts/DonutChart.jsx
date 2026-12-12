@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts';
 
 /**
@@ -35,13 +36,22 @@ export default function DonutChart({
     // sudah ditampilkan di luar cincin.
     activeKey = null,
     onActiveChange = null,
+    // Klik pada segmen (mengunci sorotan). Tidak dipakai donat lain.
+    onSliceClick = null,
     tooltip = true,
 }) {
     const total = data.reduce((sum, d) => sum + (d.value ?? 0), 0);
     const isEmpty = total <= 0;
-    const slices = isEmpty
-        ? [{ key: '__empty', label: emptyLabel, color: 'var(--chart-empty)', value: 1 }]
-        : data.filter((d) => (d.value ?? 0) > 0);
+    // Array irisan harus stabil antar render. Recharts memulai ulang animasi
+    // masuk setiap kali array `data` berganti identitas, dan sebelumnya
+    // `.filter()` di sini membuat array baru di setiap hover, jadi donat
+    // menggambar ulang dari nol saat kursor lewat: itulah "kadang ngebug".
+    const slices = useMemo(
+        () => (isEmpty
+            ? [{ key: '__empty', label: emptyLabel, color: 'var(--chart-empty)', value: 1 }]
+            : data.filter((d) => (d.value ?? 0) > 0)),
+        [data, isEmpty, emptyLabel],
+    );
 
     // Menyisakan ruang untuk pembesaran saat hover dan bayangannya — tanpa ini
     // segmen yang membesar terpotong tepi SVG.
@@ -60,7 +70,10 @@ export default function DonutChart({
                 app.css). Sebelumnya filter drop-shadow ada di div ini, dan karena
                 tooltip Recharts juga tinggal di dalamnya, tooltipnya ikut kena
                 bayangan tebal dua lapis. */}
-            <div className="donut-chart h-full w-full">
+            {/* Sorotan dilepas saat kursor keluar dari seluruh donat, bukan per
+                segmen: melewati celah 3 derajat antar segmen tidak lagi
+                memicu "keluar lalu masuk" yang membuat sorotan berkedip. */}
+            <div className="donut-chart h-full w-full" onMouseLeave={() => onActiveChange?.(null)}>
                 <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
                         {!isEmpty && tooltip && (
@@ -109,16 +122,17 @@ export default function DonutChart({
                             innerRadius={innerRadius}
                             outerRadius={outerRadius}
                             paddingAngle={slices.length > 1 ? 3 : 0}
+                            minAngle={slices.length > 1 ? 6 : 0}
                             cornerRadius={slices.length > 1 ? 5 : 0}
                             strokeWidth={0}
                             onMouseEnter={(_, i) => onActiveChange?.(slices[i]?.key ?? slices[i]?.label ?? null)}
-                            onMouseLeave={() => onActiveChange?.(null)}
+                            onClick={(_, i) => onSliceClick?.(slices[i]?.key ?? slices[i]?.label ?? null)}
                         >
                             {/* Warna datar: gradien per segmen dibuang supaya cincin
                                 tampil rapi dan korporat, bukan mengilap. */}
                             {slices.map((d) => {
                                 const k = d.key ?? d.label;
-                                return <Cell key={k} fill={d.color} fillOpacity={activeKey && activeKey !== k ? 0.35 : 1} />;
+                                return <Cell key={k} fill={d.color} fillOpacity={activeKey && activeKey !== k ? 0.5 : 1} className={activeKey === k ? 'is-active' : undefined} />;
                             })}
                         </Pie>
                     </PieChart>

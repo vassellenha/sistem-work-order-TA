@@ -58,7 +58,12 @@ export default function TicketManagementConsole({ tickets: initialTickets, stats
     const [period, setPeriod] = useState('all');
     const [statusFilter, setStatusFilter] = useState(ALL.status);
     const [priorityFilter, setPriorityFilter] = useState(ALL.priority);
-    const [categoryFilter, setCategoryFilter] = useState(ALL.category);
+    // Dibuka dari klik donat di dashboard (?category=Incident). Nilai yang tidak
+    // dikenal diabaikan supaya tautan lama tidak menghasilkan tabel kosong.
+    const [categoryFilter, setCategoryFilter] = useState(() => {
+        const wanted = new URLSearchParams(window.location.search).get('category');
+        return wanted && (filterOptions.issueCategories ?? []).includes(wanted) ? wanted : ALL.category;
+    });
     const [requesterFilter, setRequesterFilter] = useState(ALL.requester);
     const [picFilter, setPicFilter] = useState(ALL.pic);
     const [menu, setMenu] = useState(null); // { ticket, anchorEl }

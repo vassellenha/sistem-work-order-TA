@@ -178,7 +178,7 @@ class TicketManagementController extends Controller
             'ratingSpeed' => $t->rating_speed,
             'ratingQuality' => $t->rating_quality,
             'ratingActive' => (bool) $t->rating_active,
-            'createdAt' => $t->created_at->format('d M Y, H:i'),
+            'createdAt' => $t->created_at->locale('id')->translatedFormat('d M Y, H.i'),
             'createdAtIso' => $t->created_at->toIso8601String(),
             'description' => $t->description,
             // Attachments live in their own table; this used to read

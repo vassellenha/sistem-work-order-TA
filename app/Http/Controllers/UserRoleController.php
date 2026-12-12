@@ -744,7 +744,7 @@ class UserRoleController extends Controller
             // dinyalakan. Dibaca dari kolom, bukan ditebak dari bentuk NPP:
             // satu dari ribuan NPP asli ternyata murni angka seperti NIP seed.
             'from_directory' => $u->synced_at !== null,
-            'synced_at' => $u->synced_at?->format('d M Y, H:i'),
+            'synced_at' => $u->synced_at?->locale('id')->translatedFormat('d M Y, H.i'),
         ];
     }
 

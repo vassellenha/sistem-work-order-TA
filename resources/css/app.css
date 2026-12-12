@@ -212,18 +212,15 @@
         transform 160ms ease,
         opacity 160ms ease;
 }
-.donut-chart:hover .recharts-pie-sector {
-    opacity: 0.42;
+.donut-chart .recharts-pie-sector.is-active {
+    transform: scale(1.05);
 }
-.donut-chart .recharts-pie-sector:hover {
-    opacity: 1;
-    transform: scale(1.06);
-}
+.donut-chart .recharts-pie-sector { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
     .donut-chart .recharts-pie-sector {
         transition: none;
     }
-    .donut-chart .recharts-pie-sector:hover {
+    .donut-chart .recharts-pie-sector.is-active {
         transform: none;
     }
 }
@@ -607,13 +604,23 @@
  * `app-backdrop` pada <body> layout aplikasi (bukan halaman login).
  */
 .app-backdrop {
-    background-color: #f5f4f1;
+    background-color: #efece6;
     background-image:
-        radial-gradient(ellipse 70% 60% at 92% -8%, rgba(255, 170, 70, 0.34) 0%, rgba(255, 196, 120, 0.16) 34%, transparent 68%),
-        radial-gradient(ellipse 120% 50% at 85% -15%, rgba(255, 225, 170, 0.28) 0%, transparent 70%);
+        radial-gradient(ellipse 85% 70% at 92% -8%, rgba(255, 160, 60, 0.40) 0%, rgba(255, 190, 110, 0.22) 38%, transparent 72%),
+        radial-gradient(ellipse 140% 60% at 85% -15%, rgba(255, 220, 160, 0.34) 0%, transparent 72%),
+        linear-gradient(180deg, rgba(255, 236, 205, 0.22) 0%, transparent 38%);
     background-repeat: no-repeat;
     background-attachment: fixed;
 }
+
+/*
+ * Mode terang tidak lagi memakai putih murni: kartu putih di atas kanvas
+ * terang adalah sumber silau terbesar, terutama malam hari. Putihnya digeser
+ * sedikit ke hangat (#fcfaf6) sehingga masih terbaca bersih, bukan krem keruh,
+ * dan kanvas di belakangnya sedikit lebih dalam supaya kartu tetap terangkat.
+ */
+:root:not(.dark) .bg-white { background-color: #fcfaf6; }
+:root:not(.dark) .bg-gray-50 { background-color: #f6f3ed; }
 
 :root.dark .app-backdrop {
     background-color: var(--color-panel-0);
@@ -632,12 +639,12 @@
  * 65 persen pekat supaya kontras teks aman. Browser tanpa backdrop-filter
  * jatuh ke warna solid.
  */
-.app-header { background-color: #fff; }
+.app-header { background-color: #fcfaf6; }
 :root.dark .app-header { background-color: var(--color-panel-1); }
 
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
     .app-header {
-        background-color: rgba(255, 255, 255, 0.66);
+        background-color: rgba(255, 250, 241, 0.62);
         -webkit-backdrop-filter: blur(14px) saturate(1.4);
         backdrop-filter: blur(14px) saturate(1.4);
     }

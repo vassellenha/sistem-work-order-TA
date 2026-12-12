@@ -11,11 +11,11 @@
         'doc' => 'M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z',
     ];
     $stats = [
-        ['label' => 'TOTAL USER', 'value' => $totalUsers, 'icon' => 'users', 'bg' => 'bg-blue-50 dark:bg-accent-soft', 'color' => 'text-blue-600 dark:text-accent-text', 'href' => route('admin.users')],
-        ['label' => 'ROLE AKTIF', 'value' => $activeRoles, 'icon' => 'check', 'bg' => 'bg-emerald-50 dark:bg-ok-soft', 'color' => 'text-emerald-600 dark:text-ok-text', 'href' => route('admin.users')],
-        ['label' => 'SERVICE CATALOG', 'value' => $serviceCatalogCount, 'icon' => 'catalog', 'bg' => 'bg-amber-50 dark:bg-warn-soft', 'color' => 'text-amber-600 dark:text-warn-text', 'href' => route('admin.service-catalog')],
-        ['label' => 'SLA POLICY AKTIF', 'value' => $slaPolicyActiveCount, 'icon' => 'clock', 'bg' => 'bg-red-50 dark:bg-bad-soft', 'color' => 'text-red-600 dark:text-bad-text', 'href' => route('admin.sla')],
-        ['label' => 'AUDIT LOG HARI INI', 'value' => $auditLogToday, 'icon' => 'doc', 'bg' => 'bg-gray-100 dark:bg-panel-3', 'color' => 'text-gray-600 dark:text-ink-2', 'href' => route('admin.audit-trail')],
+        ['label' => 'Total user', 'value' => $totalUsers, 'icon' => 'users', 'bg' => 'bg-blue-50 dark:bg-accent-soft', 'color' => 'text-blue-600 dark:text-accent-text', 'href' => route('admin.users')],
+        ['label' => 'Role aktif', 'value' => $activeRoles, 'icon' => 'check', 'bg' => 'bg-emerald-50 dark:bg-ok-soft', 'color' => 'text-emerald-600 dark:text-ok-text', 'href' => route('admin.users')],
+        ['label' => 'Service catalog', 'value' => $serviceCatalogCount, 'icon' => 'catalog', 'bg' => 'bg-amber-50 dark:bg-warn-soft', 'color' => 'text-amber-600 dark:text-warn-text', 'href' => route('admin.service-catalog')],
+        ['label' => 'SLA policy aktif', 'value' => $slaPolicyActiveCount, 'icon' => 'clock', 'bg' => 'bg-red-50 dark:bg-bad-soft', 'color' => 'text-red-600 dark:text-bad-text', 'href' => route('admin.sla')],
+        ['label' => 'Audit log hari ini', 'value' => $auditLogToday, 'icon' => 'doc', 'bg' => 'bg-gray-100 dark:bg-panel-3', 'color' => 'text-gray-600 dark:text-ink-2', 'href' => route('admin.audit-trail')],
     ];
 @endphp
 
@@ -73,7 +73,7 @@
     <div class="space-y-6">
         <div class="rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
             <h2 class="text-base font-semibold text-gray-900 dark:text-ink-1">@lang('admin.dashboard.category_distribution')</h2>
-            <div class="mt-4" data-react="TicketCategoryDonut" data-props="{{ json_encode(['data' => $categoryDistribution, 'total' => $totalTicketCount]) }}"></div>
+            <div class="mt-4" data-react="TicketCategoryDonut" data-props="{{ json_encode(['data' => $categoryDistribution, 'total' => $totalTicketCount, 'ticketsUrl' => route('admin.ticket-management')]) }}"></div>
         </div>
 
         <div class="rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">

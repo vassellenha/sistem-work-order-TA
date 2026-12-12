@@ -105,7 +105,7 @@ class AuditTrailController extends Controller
     {
         return [
             'id' => $log->id,
-            'waktu' => $log->created_at->format('d M Y, H:i'),
+            'waktu' => $log->created_at->locale('id')->translatedFormat('d M Y, H.i'),
             'timestamp' => $log->created_at->timestamp,
             'administrator' => $log->actor?->name,
             'ip_address' => $log->ip_address,

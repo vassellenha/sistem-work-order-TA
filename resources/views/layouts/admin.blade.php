@@ -39,7 +39,7 @@
         @include('partials.admin-nav', ['navClass' => 'flex items-center gap-0.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border-t border-gray-200 dark:border-edge px-3 py-1.5 sm:px-4 xl:hidden'])
     </header>
 
-    <main class="px-4 py-5 sm:px-6 sm:py-8">
+    <main class="px-4 pb-24 pt-5 sm:px-6 sm:pb-24 sm:pt-8">
         @yield('content')
     </main>
 

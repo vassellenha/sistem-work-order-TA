@@ -108,7 +108,7 @@ export default function SlaPolicyModal({ policy, onClose, onSaved, existingPrior
             <ModalFooter>
                 <button onClick={onClose} className="rounded-lg border border-gray-200 dark:border-edge-strong px-5 py-2 text-sm font-medium text-blue-700 dark:text-accent-text hover:bg-white dark:hover:bg-panel-hover">{trans('admin.common.cancel')}</button>
                 <button onClick={save} disabled={saving} className="rounded-lg bg-blue-700 dark:bg-blue-500 px-5 py-2 text-sm font-medium text-white hover:bg-blue-800 dark:hover:bg-blue-400 disabled:opacity-50">
-                    {saving ? trans('admin.common.saving') : trans('admin.common.save_changes')}
+                    {saving ? trans('admin.common.saving') : (isEdit ? trans('admin.common.save_changes') : trans('admin.common.save'))}
                 </button>
             </ModalFooter>
         </Modal>

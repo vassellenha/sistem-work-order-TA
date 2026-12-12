@@ -68,7 +68,7 @@ class TicketFlow
                 // Tiket Returned kembali ke meja requester, jadi tahap ini aktif lagi.
                 'state' => $draft || $returned ? 'current' : 'done',
                 'by' => $ticket->requester?->name,
-                'at' => $draft ? null : optional($ticket->created_at)->format('d M Y · H:i'),
+                'at' => $draft ? null : $ticket->created_at?->locale('id')->translatedFormat('d M Y · H.i'),
             ],
             ...$approvalStages,
             [
@@ -83,7 +83,7 @@ class TicketFlow
                 },
                 // PIC baru ditampilkan setelah Support IT benar-benar memegang tiket.
                 'by' => $pastApproval ? ($ticket->assignedAgent?->name ?? __('flow.no_pic')) : null,
-                'at' => optional($ticket->first_response_at)->format('d M Y · H:i'),
+                'at' => $ticket->first_response_at?->locale('id')->translatedFormat('d M Y · H.i'),
             ],
             [
                 'key' => 'done',
@@ -96,8 +96,8 @@ class TicketFlow
                 },
                 'by' => null,
                 'at' => match (true) {
-                    $closed => optional($ticket->updated_at)->format('d M Y · H:i'),
-                    $resolved => optional($ticket->resolved_at)->format('d M Y · H:i'),
+                    $closed => $ticket->updated_at?->locale('id')->translatedFormat('d M Y · H.i'),
+                    $resolved => $ticket->resolved_at?->locale('id')->translatedFormat('d M Y · H.i'),
                     default => null,
                 },
             ],
@@ -170,7 +170,7 @@ class TicketFlow
             'sub' => __($isVerification ? 'flow.sub.verification' : 'flow.sub.approval'),
             'state' => $state,
             'by' => $person?->name,
-            'at' => in_array($state, ['current', 'pending'], true) ? null : optional($decision?->created_at)->format('d M Y · H:i'),
+            'at' => in_array($state, ['current', 'pending'], true) ? null : $decision?->created_at?->locale('id')->translatedFormat('d M Y · H.i'),
         ];
     }
 

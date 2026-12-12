@@ -34,7 +34,7 @@ class ProfilePresenter
             'departemen' => $user->unit ?: '-',
             'divisi' => $user->nama_divisi ?: '-',
             'proyek' => $user->nama_proyek ?: '-',
-            'lastLogin' => $user->last_login_at?->format('d M Y, H:i') ?? '-',
+            'lastLogin' => $user->last_login_at?->locale('id')->translatedFormat('d M Y, H.i') ?? '-',
             'roles' => $user->roles->pluck('name')->all(),
         ];
     }

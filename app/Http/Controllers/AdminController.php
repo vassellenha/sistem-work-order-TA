@@ -24,7 +24,7 @@ class AdminController extends Controller
             'role' => 'admin',
             'auditTrail' => AuditTrail::with('actor')->latest('created_at')->take(4)->get()
                 ->map(fn ($a) => [
-                    'waktu' => $a->created_at->format('d M Y, H:i'),
+                    'waktu' => $a->created_at->locale('id')->translatedFormat('d M Y, H.i'),
                     'pengguna' => $a->actor->name,
                     'aktivitas' => $a->description,
                     'modul' => match ($a->module) {
@@ -70,9 +70,21 @@ class AdminController extends Controller
         $colors = ['Incident' => '#f26b21', 'Service Request' => '#5b7c99', 'Access Request' => '#e0c7a8'];
         $total = max($tickets->count(), 1);
 
+        $counts = collect($colors)->map(fn ($color, $label) => $tickets->where('issue_category', $label)->count());
+
+        // Persen dibulatkan dengan metode sisa terbesar supaya jumlahnya tepat
+        // 100 (pembulatan biasa bisa menghasilkan 63 + 16 + 22 = 101), dan
+        // kategori kecil tetap punya angka walau di bawah 1 persen dari ribuan tiket.
+        $raw = $counts->map(fn ($c) => $c / $total * 100);
+        $floor = $raw->map(fn ($r) => (int) floor($r));
+        $left = $counts->sum() > 0 ? 100 - $floor->sum() : 0;
+        $order = $raw->map(fn ($r, $label) => $r - $floor[$label])->sortDesc()->keys()->take($left);
+        $percent = $floor->map(fn ($f, $label) => $f + ($order->contains($label) ? 1 : 0));
+
         return collect($colors)->map(fn ($color, $label) => [
             'label' => $label,
-            'value' => (int) round($tickets->where('issue_category', $label)->count() / $total * 100),
+            'value' => $percent[$label],
+            'count' => $counts[$label],
             'color' => $color,
         ])->values()->all();
     }
