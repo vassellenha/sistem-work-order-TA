@@ -196,7 +196,13 @@ class AdminController extends Controller
             ->countBy('subject_name')
             ->sortDesc()
             ->take(5)
-            ->map(fn (int $total, string $label) => ['label' => $truncate ? Str::limit($label, 18) : $label, 'total' => $total])
+            ->map(fn (int $total, string $label) => [
+                // Dipotong di tampilan (CSS), bukan di server: nama utuh tetap ada untuk title.
+                'label' => $truncate ? Str::limit($label, 60) : $label,
+                'total' => $total,
+                // "Lainnya" = subjek yang belum ada di katalog, bukan layanan katalog.
+                'fallback' => Str::startsWith($label, 'Lainnya'),
+            ])
             ->values()
             ->all();
     }

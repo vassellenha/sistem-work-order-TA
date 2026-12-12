@@ -180,6 +180,8 @@ class TicketManagementController extends Controller
             'ratingActive' => (bool) $t->rating_active,
             'createdAt' => $t->created_at->locale('id')->translatedFormat('d M Y, H.i'),
             'createdAtIso' => $t->created_at->toIso8601String(),
+            // Dihitung di server dengan definisi yang sama dengan kartu "Resolved today".
+            'resolvedToday' => $t->status === 'Resolved' && $t->resolved_at && $t->resolved_at->isSameDay(Carbon::today()),
             'description' => $t->description,
             // Attachments live in their own table; this used to read
             // $t->attachment_name / $t->attachment_path, columns that do not

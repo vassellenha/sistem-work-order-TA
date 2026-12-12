@@ -26,7 +26,7 @@ export default function StatCard({ label, value, bg, color, icon, onClick, press
     const body = (
         <>
             <span className={`flex h-11 w-11 items-center justify-center rounded-xl ${bg} ${color}`}>
-                <StatIcon name={icon} />
+                {typeof icon === 'string' ? <StatIcon name={icon} /> : icon}
             </span>
             <span className="mt-3 block text-2xl font-semibold text-gray-900 dark:text-ink-1">{value}</span>
             <span className="block text-xs font-medium text-gray-400 dark:text-ink-3">{label}</span>

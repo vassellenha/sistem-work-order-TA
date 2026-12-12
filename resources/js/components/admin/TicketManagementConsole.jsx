@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import useLockBodyScroll from '../../lib/useLockBodyScroll';
 import SelectMenu from '../SelectMenu';
+import StatCard from './StatCard';
 import AnchoredMenu from '../AnchoredMenu';
 import { PriorityBadge } from '../StatusBadge';
 import { apiFetch } from '../../lib/api';
@@ -72,6 +73,7 @@ export default function TicketManagementConsole({ tickets: initialTickets, stats
         const wanted = new URLSearchParams(window.location.search).get('sla');
         return SLA_FILTER_LABELS[wanted] ? wanted : null;
     });
+    const [resolvedTodayOnly, setResolvedTodayOnly] = useState(false);
     const [requesterFilter, setRequesterFilter] = useState(ALL.requester);
     const [picFilter, setPicFilter] = useState(ALL.pic);
     const [menu, setMenu] = useState(null); // { ticket, anchorEl }
@@ -91,15 +93,16 @@ export default function TicketManagementConsole({ tickets: initialTickets, stats
             const matchesPriority = priorityFilter === ALL.priority || t.priority === priorityFilter;
             const matchesCategory = categoryFilter === ALL.category || t.issueCategory === categoryFilter;
             const matchesSla = !slaFilter || t.sla.kind === slaFilter;
+            const matchesResolvedToday = !resolvedTodayOnly || t.resolvedToday;
             const matchesRequester = requesterFilter === ALL.requester || t.requesterName === requesterFilter;
             const matchesPic =
                 picFilter === ALL.pic || (picFilter === UNASSIGNED ? !t.pic : (t.picNames ?? []).includes(picFilter));
 
             const matchesPeriod = period === 'Semua' || withinPeriod(new Date(t.createdAtIso), now, period);
 
-            return matchesSearch && matchesStatus && matchesPriority && matchesCategory && matchesSla && matchesRequester && matchesPic && matchesPeriod;
+            return matchesSearch && matchesStatus && matchesPriority && matchesCategory && matchesSla && matchesResolvedToday && matchesRequester && matchesPic && matchesPeriod;
         });
-    }, [tickets, search, statusFilter, priorityFilter, categoryFilter, slaFilter, requesterFilter, picFilter, period]);
+    }, [tickets, search, statusFilter, priorityFilter, categoryFilter, slaFilter, resolvedTodayOnly, requesterFilter, picFilter, period]);
 
     function resetFilters() {
         setSearch('');
@@ -108,9 +111,20 @@ export default function TicketManagementConsole({ tickets: initialTickets, stats
         setPriorityFilter(ALL.priority);
         setCategoryFilter(ALL.category);
         setSlaFilter(null);
+        setResolvedTodayOnly(false);
         setRequesterFilter(ALL.requester);
         setPicFilter(ALL.pic);
     }
+
+    // Kartu statistik = pintasan filter. Satu kartu aktif pada satu waktu, jadi
+    // memilih kartu menghapus filter kartu lain (dropdown kategori dst. tetap).
+    function pickCard(next) {
+        setStatusFilter(next.status ?? ALL.status);
+        setSlaFilter(next.sla ?? null);
+        setResolvedTodayOnly(Boolean(next.resolvedToday));
+    }
+    const cardIdle = statusFilter === ALL.status && !slaFilter && !resolvedTodayOnly;
+    const statusCard = (value) => statusFilter === value && !slaFilter && !resolvedTodayOnly;
 
     function openMenu(e, ticket) {
         if (menu?.ticket.ticketNo === ticket.ticketNo) {
@@ -157,12 +171,18 @@ export default function TicketManagementConsole({ tickets: initialTickets, stats
             </div>
 
             <div className="mb-6 grid grid-cols-1 sm:grid-cols-2 gap-4 lg:grid-cols-6">
-                <Stat icon={<TicketIcon />} value={stats.total} label={trans('admin.tickets.stat_total')} bg="bg-blue-50 dark:bg-accent-soft" color="text-blue-600 dark:text-accent-text" />
-                <Stat icon={<ArchiveIcon />} value={stats.open} label={trans('admin.tickets.stat_open')} bg="bg-gray-100 dark:bg-panel-3" color="text-gray-600 dark:text-ink-2" />
-                <Stat icon={<DotIcon />} value={stats.waitingApproval} label={trans('admin.tickets.stat_waiting_approval')} bg="bg-amber-50 dark:bg-warn-soft" color="text-amber-600 dark:text-warn-text" />
-                <Stat icon={<GearIcon />} value={stats.inProgress} label={trans('admin.tickets.stat_in_progress')} bg="bg-blue-50 dark:bg-accent-soft" color="text-blue-600 dark:text-accent-text" />
-                <Stat icon={<CheckIcon />} value={stats.resolvedToday} label={trans('admin.tickets.stat_resolved_today')} bg="bg-emerald-50 dark:bg-ok-soft" color="text-emerald-600 dark:text-ok-text" />
-                <Stat icon={<WarningIcon />} value={stats.overSla} label={trans('admin.tickets.stat_over_sla')} bg="bg-red-50 dark:bg-bad-soft" color="text-red-600 dark:text-bad-text" />
+                <StatCard icon={<TicketIcon />} value={stats.total} label={trans('admin.tickets.stat_total')} bg="bg-blue-50 dark:bg-accent-soft" color="text-blue-600 dark:text-accent-text"
+                    pressed={cardIdle} onClick={() => pickCard({})} />
+                <StatCard icon={<ArchiveIcon />} value={stats.open} label={trans('admin.tickets.stat_open')} bg="bg-gray-100 dark:bg-panel-3" color="text-gray-600 dark:text-ink-2"
+                    pressed={statusCard('Open')} onClick={() => pickCard(statusCard('Open') ? {} : { status: 'Open' })} />
+                <StatCard icon={<DotIcon />} value={stats.waitingApproval} label={trans('admin.tickets.stat_waiting_approval')} bg="bg-amber-50 dark:bg-warn-soft" color="text-amber-600 dark:text-warn-text"
+                    pressed={statusCard('Waiting for Approval')} onClick={() => pickCard(statusCard('Waiting for Approval') ? {} : { status: 'Waiting for Approval' })} />
+                <StatCard icon={<GearIcon />} value={stats.inProgress} label={trans('admin.tickets.stat_in_progress')} bg="bg-blue-50 dark:bg-accent-soft" color="text-blue-600 dark:text-accent-text"
+                    pressed={statusCard('In Progress')} onClick={() => pickCard(statusCard('In Progress') ? {} : { status: 'In Progress' })} />
+                <StatCard icon={<CheckIcon />} value={stats.resolvedToday} label={trans('admin.tickets.stat_resolved_today')} bg="bg-emerald-50 dark:bg-ok-soft" color="text-emerald-600 dark:text-ok-text"
+                    pressed={resolvedTodayOnly} onClick={() => pickCard(resolvedTodayOnly ? {} : { resolvedToday: true })} />
+                <StatCard icon={<WarningIcon />} value={stats.overSla} label={trans('admin.tickets.stat_over_sla')} bg="bg-red-50 dark:bg-bad-soft" color="text-red-600 dark:text-bad-text"
+                    pressed={slaFilter === 'breach'} onClick={() => pickCard(slaFilter === 'breach' ? {} : { sla: 'breach' })} />
             </div>
 
             <div className="rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-sm">
@@ -347,15 +367,6 @@ function RatingCell({ ticket, busy, onToggle }) {
     );
 }
 
-function Stat({ icon, value, label, bg, color }) {
-    return (
-        <div className="rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
-            <span className={`flex h-9 w-9 items-center justify-center rounded-lg ${bg} ${color}`}>{icon}</span>
-            <p className="mt-3 text-2xl font-semibold text-gray-900 dark:text-ink-1">{value}</p>
-            <p className="text-xs font-medium text-gray-400 dark:text-ink-3">{label}</p>
-        </div>
-    );
-}
 
 function TicketDetailModal({ ticket: t, onClose, busy, onToggle }) {
     useLockBodyScroll();
