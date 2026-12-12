@@ -24,7 +24,7 @@ function MetricCard({ label, value, icon, iconBg, iconColor, href }) {
     return (
         <Tag
             {...(href ? { href } : {})}
-            className={`flex flex-col gap-2.5 rounded-lg border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-4 shadow-sm ${href ? 'transition-shadow hover:shadow-md hover:border-blue-200 dark:hover:border-accent-text' : ''}`}
+            className={`flex flex-col gap-2.5 rounded-2xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-4 shadow-sm ${href ? 'transition-shadow hover:shadow-md hover:border-blue-200 dark:hover:border-accent-text' : ''}`}
         >
             <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold text-gray-400 dark:text-ink-3">{label}</span>
@@ -193,15 +193,15 @@ export default function ApprovalInbox({ metrics, priorityDistribution = [], prio
             </div>
 
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-                <div className="rounded-lg border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
+                <div className="rounded-2xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
                     <PriorityDistribution rows={current.priorityDistribution} total={current.priorityTotal} highlight={current.priorityHighlight} period={period} />
                 </div>
-                <div className="rounded-lg border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
+                <div className="rounded-2xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
                     <DecisionTrendChart data={current.decisionTrend} period={period} />
                 </div>
             </div>
 
-            <div className="rounded-lg border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-sm">
+            <div className="rounded-2xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-sm">
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 dark:border-edge p-5">
                     <h2 className="text-[15px] font-semibold text-gray-900 dark:text-ink-1">{st('inbox.pending')}</h2>
                     <div className="flex flex-wrap items-end gap-3">

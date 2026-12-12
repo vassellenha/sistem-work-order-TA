@@ -101,7 +101,7 @@ export default function SlaPolicyConsole({ policies: initialPolicies, ticketSlaB
                 <StatCard icon="xcircle" label={trans('admin.sla.stat_breach')} value={`${ticketSlaBreakdown[2]?.percent ?? 0}%`} bg="bg-red-50 dark:bg-bad-soft" color="text-red-600 dark:text-bad-text" href="/admin/ticket-management?sla=breach" />
             </div>
 
-            <div className="overflow-hidden rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-sm">
+            <div className="overflow-hidden rounded-2xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-sm">
                 <div className="overflow-x-auto">
                     <table className="min-w-full divide-y divide-gray-100 dark:divide-transparent text-sm">
                         <thead>

@@ -20,14 +20,14 @@ const PERIOD_KEYS = ['week', 'month', 'year'];
 
 export default function PeriodTabs({ value, onChange, labelPath }) {
     return (
-        <div className="flex gap-0.5 rounded-md border border-gray-200 bg-gray-50 p-0.5 dark:border-edge-strong dark:bg-panel-1">
+        <div className="flex gap-0.5 rounded-full border border-gray-200 bg-gray-50 p-0.5 dark:border-edge-strong dark:bg-panel-1">
             {PERIOD_KEYS.map((p) => (
                 <button
                     key={p}
                     type="button"
                     onClick={() => onChange(p)}
                     aria-pressed={value === p}
-                    className={`rounded px-3 py-1 text-[13px] font-medium ${value === p
+                    className={`rounded-full px-3.5 py-1 text-[13px] font-medium ${value === p
                         ? 'bg-white text-gray-900 shadow-sm dark:bg-panel-hover dark:text-ink-1'
                         : 'text-gray-500 hover:text-gray-900 dark:text-ink-2 dark:hover:text-ink-1'}`}
                 >

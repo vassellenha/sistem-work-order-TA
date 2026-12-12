@@ -131,7 +131,7 @@ export default function ServiceCatalogConsole({ subjects: initialSubjects, issue
                     onClick={() => document.getElementById('catalog-layanan-filter')?.querySelector('button')?.click()} />
             </div>
 
-            <div className="rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-sm">
+            <div className="rounded-2xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-sm">
                 <div className="flex flex-col gap-3 border-b border-gray-100 dark:border-edge p-4 lg:flex-row lg:items-center lg:justify-between">
                     <input
                         value={search}

@@ -30,7 +30,7 @@ export default function ConfirmDialog({ title, body, confirmLabel = 'Hapus', can
                 role="alertdialog"
                 aria-modal="true"
                 aria-labelledby="confirm-title"
-                className="enter-pop w-full max-w-sm rounded-xl border border-gray-200 bg-white p-5 shadow-lg dark:border-edge-strong dark:bg-panel-2"
+                className="enter-pop w-full max-w-sm rounded-2xl border border-gray-200 bg-white p-5 shadow-lg dark:border-edge-strong dark:bg-panel-2"
                 onMouseDown={(e) => e.stopPropagation()}
             >
                 <h2 id="confirm-title" className="text-base font-semibold text-gray-900 dark:text-ink-1">{title}</h2>

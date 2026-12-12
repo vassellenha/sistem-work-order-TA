@@ -14,7 +14,7 @@ export default function StatCard({ label, value, bg, color, icon, onClick, press
     const interactive = Boolean(onClick || href);
     const isFilter = pressed !== undefined;
 
-    const base = 'group relative block w-full rounded-xl border p-5 text-left shadow-sm';
+    const base = 'group relative block w-full rounded-2xl border p-5 text-left shadow-sm';
     const motion = 'transition-[transform,border-color,background-color] duration-150 ease-out';
     const tone = pressed
         ? 'border-[#f26b21] bg-orange-50/60 dark:border-accent dark:bg-accent-soft'

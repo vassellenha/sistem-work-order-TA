@@ -21,7 +21,7 @@ export default function Modal({ children, onClose, maxWidth = 'max-w-lg', varian
     return (
         <div className="enter-fade fixed inset-0 z-50 flex items-center justify-center bg-gray-900/45 p-4" onClick={onClose}>
             <div
-                className={`enter-pop ${glassClass} flex max-h-[90vh] w-full ${maxWidth} flex-col overflow-hidden rounded-lg shadow-md`}
+                className={`enter-pop ${glassClass} flex max-h-[90vh] w-full ${maxWidth} flex-col overflow-hidden rounded-2xl shadow-md`}
                 onClick={(e) => e.stopPropagation()}
             >
                 {children}

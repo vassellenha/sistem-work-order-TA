@@ -27,7 +27,7 @@
      Kalau kartunya bertambah/berkurang, angka di sini ikut disesuaikan. --}}
 <div class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
     @foreach ($stats as $s)
-        <a href="{{ $s['href'] }}" class="rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm transition-shadow hover:shadow-md hover:border-blue-200 dark:hover:border-accent-text">
+        <a href="{{ $s['href'] }}" class="rounded-2xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm transition-shadow hover:shadow-md hover:border-blue-200 dark:hover:border-accent-text">
             <span class="flex h-11 w-11 items-center justify-center rounded-xl {{ $s['bg'] }} {{ $s['color'] }}">
                 <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $statIcons[$s['icon']] }}" /></svg>
             </span>
@@ -38,7 +38,7 @@
 </div>
 
 <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
-    <div class="rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-sm lg:col-span-2">
+    <div class="rounded-2xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-sm lg:col-span-2">
         <div class="border-b border-gray-100 dark:border-edge p-5">
             <h2 class="text-base font-semibold text-gray-900 dark:text-ink-1">@lang('admin.dashboard.recent_audit')</h2>
             <p class="text-sm text-gray-400 dark:text-ink-3">@lang('admin.dashboard.recent_audit_hint')</p>
@@ -71,12 +71,12 @@
     </div>
 
     <div class="space-y-6">
-        <div class="rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
+        <div class="rounded-2xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
             <h2 class="text-base font-semibold text-gray-900 dark:text-ink-1">@lang('admin.dashboard.category_distribution')</h2>
             <div class="mt-4" data-react="TicketCategoryDonut" data-props="{{ json_encode(['data' => $categoryDistribution, 'total' => $totalTicketCount, 'ticketsUrl' => route('admin.ticket-management')]) }}"></div>
         </div>
 
-        <div class="rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
+        <div class="rounded-2xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
             <h2 class="text-base font-semibold text-gray-900 dark:text-ink-1">@lang('admin.dashboard.sla_status')</h2>
             <div class="mt-4 flex h-3 overflow-hidden rounded-full bg-gray-100 dark:bg-panel-3">
                 @foreach ($slaStatus as $s)
@@ -99,7 +99,7 @@
 </div>
 
 <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
-    <div class="rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
+    <div class="rounded-2xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
         <h2 class="text-base font-semibold text-gray-900 dark:text-ink-1">@lang('admin.dashboard.sla_trend')</h2>
         <p class="mb-3 text-sm text-gray-400 dark:text-ink-3">Analisis pelanggaran SLA berdasarkan prioritas tiket dalam 6 bulan terakhir.</p>
         <div data-react="SlaTrendChart" data-props="{{ json_encode(['data' => $slaTrend]) }}"></div>
@@ -108,7 +108,7 @@
         </p>
     </div>
 
-    <div class="rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
+    <div class="rounded-2xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
         <h2 class="text-base font-semibold text-gray-900 dark:text-ink-1">@lang('admin.dashboard.avg_resolution')</h2>
         <p class="mb-3 text-sm text-gray-400 dark:text-ink-3">Membandingkan rata-rata waktu penyelesaian untuk melihat kategori layanan yang paling lambat ditangani.</p>
         <div data-react="AvgResolutionBar" data-props="{{ json_encode(['data' => $avgResolution]) }}"></div>
@@ -116,7 +116,7 @@
 </div>
 
 <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
-    <div class="rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
+    <div class="rounded-2xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
         <h2 class="text-base font-semibold text-gray-900 dark:text-ink-1">@lang('admin.dashboard.ticket_trend')</h2>
         <p class="mb-3 text-sm text-gray-400 dark:text-ink-3">Perbandingan jumlah tiket Incident, Service Request, dan Access Request dalam 6 bulan terakhir.</p>
         <div data-react="TicketTrendChart" data-props="{{ json_encode(['data' => $ticketTrend]) }}"></div>
@@ -125,7 +125,7 @@
         </p>
     </div>
 
-    <div class="rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
+    <div class="rounded-2xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm">
         <h2 class="text-base font-semibold text-gray-900 dark:text-ink-1">@lang('admin.dashboard.top_catalog')</h2>
         <p class="mb-3 text-sm text-gray-400 dark:text-ink-3">Analisis layanan yang paling sering diajukan pengguna pada bulan berjalan.</p>
         <div data-react="TopServiceBarChart" data-props="{{ json_encode(['data' => $topServiceCatalog]) }}"></div>

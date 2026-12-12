@@ -173,6 +173,8 @@
     --chart-tooltip-bg: #ffffff;
     --chart-tooltip-border: #e3e6eb;
     --chart-tooltip-text: #14171c;
+    --chart-created: #f26b21;
+    --chart-resolved: #e0c7a8;
     --chart-blue: #5d6b78;
     --chart-green: #2a8f62;
     --chart-amber: #d98a0b;
@@ -186,6 +188,8 @@
     --chart-tooltip-bg: #1c2128;
     --chart-tooltip-border: rgb(148 163 184 / 0.2);
     --chart-tooltip-text: #e6e9ee;
+    --chart-created: #f26b21;
+    --chart-resolved: #e0c7a8;
     --chart-blue: #9fb0be;
     --chart-green: #3fbf8a;
     --chart-amber: #e5a23a;

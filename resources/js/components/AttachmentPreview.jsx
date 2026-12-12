@@ -165,7 +165,7 @@ export function useAttachmentPreview() {
         <>
             {memuat && (
                 <div className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/60 p-4">
-                    <div className="rounded-xl bg-white/90 dark:bg-panel-2 px-5 py-4 text-[13px] font-semibold text-gray-700 dark:text-ink-1">
+                    <div className="rounded-2xl bg-white/90 dark:bg-panel-2 px-5 py-4 text-[13px] font-semibold text-gray-700 dark:text-ink-1">
                         Membuka lampiran…
                     </div>
                 </div>

@@ -42,7 +42,7 @@ export default function RoleSwitcher({ roles = [], current = null, portalUrl = '
             {open && (
                 /* Muncul dari pojok kanan bawah, tempat tombolnya berada: skala
                    0.96 ke 1 dan pudar masuk ~180ms (enter-pop). */
-                <div className="enter-pop mb-2 w-72 origin-bottom-right overflow-hidden rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-lg">
+                <div className="enter-pop mb-2 w-72 origin-bottom-right overflow-hidden rounded-2xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-lg">
                     <p className="px-4 pb-1.5 pt-3 text-[11px] font-medium text-gray-400 dark:text-ink-3">Pilih role</p>
                     <ul className="max-h-80 overflow-y-auto pb-1.5">
                         {roles.map((role) => {

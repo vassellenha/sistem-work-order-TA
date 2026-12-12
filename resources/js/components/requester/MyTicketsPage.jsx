@@ -310,7 +310,7 @@ export default function MyTicketsPage({ tickets: initialTickets = [], catalogUrl
                 </div>
             )}
 
-            <div className="flex items-center gap-2 rounded-md border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 px-4 py-3 shadow-sm">
+            <div className="flex items-center gap-2 rounded-full border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 px-5 py-3 shadow-sm">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="text-gray-400 dark:text-ink-3"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
                 <input
                     value={search}
@@ -322,14 +322,14 @@ export default function MyTicketsPage({ tickets: initialTickets = [], catalogUrl
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-wrap gap-1.5 rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-1.5 shadow-sm">
+                <div className="flex flex-wrap gap-1.5 rounded-3xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-1.5 shadow-sm">
                     {STATUS_PILLS.map((p) => {
                         const active = !incomingFilter && tab === p;
                         return (
                             <button
                                 key={p}
                                 onClick={() => selectTab(p)}
-                                className={`rounded-lg px-3.5 py-2 text-[13px] font-semibold ${active ? 'bg-blue-600 dark:bg-blue-500 text-white' : 'text-gray-600 dark:text-ink-2 hover:bg-gray-50 dark:hover:bg-panel-hover dark:even:bg-white/[0.03]'}`}
+                                className={`rounded-full px-3.5 py-2 text-[13px] font-semibold ${active ? 'bg-blue-600 dark:bg-blue-500 text-white' : 'text-gray-600 dark:text-ink-2 hover:bg-gray-50 dark:hover:bg-panel-hover dark:even:bg-white/[0.03]'}`}
                             >
                                 {p}
                             </button>
@@ -384,7 +384,7 @@ export default function MyTicketsPage({ tickets: initialTickets = [], catalogUrl
                 />
             )}
 
-            <div className="overflow-hidden rounded-lg border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-sm">
+            <div className="overflow-hidden rounded-2xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-sm">
                 <div className="overflow-x-auto">
                     <table className="min-w-[860px] w-full text-sm">
                         <thead>

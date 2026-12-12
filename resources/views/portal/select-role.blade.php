@@ -39,7 +39,7 @@
 
     <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         @foreach ($roles as $role)
-            <a href="{{ route($role['links'][0]['route']) }}" class="group relative flex flex-col rounded-xl border border-gray-100 dark:border-edge bg-white dark:bg-panel-2 p-6 shadow-sm transition-[border-color,box-shadow,transform] duration-150 ease-out hover:border-gray-300 dark:hover:border-edge-strong hover:shadow-md active:scale-[0.98]">
+            <a href="{{ route($role['links'][0]['route']) }}" class="group relative flex flex-col rounded-2xl border border-gray-100 dark:border-edge bg-white dark:bg-panel-2 p-6 shadow-sm transition-[border-color,box-shadow,transform] duration-150 ease-out hover:border-gray-300 dark:hover:border-edge-strong hover:shadow-md active:scale-[0.98]">
                 <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 dark:bg-accent-soft text-sm font-semibold text-blue-700 dark:text-accent-text">
                     {{ $role['initials'] }}
                 </span>

@@ -373,13 +373,13 @@ export default function UserManagementConsole({ users: initialUsers, usersMeta, 
                 <StatCard icon="key" label={trans('admin.users.stat_total_role')} value={roles.length} color="text-amber-600 dark:text-warn-text" bg="bg-amber-50 dark:bg-warn-soft" onClick={() => setModal('role')} />
             </div>
 
-            <div className="rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-sm">
+            <div className="rounded-2xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-sm">
                 <div className="flex flex-col gap-3 border-b border-gray-100 dark:border-edge p-4 lg:flex-row lg:items-center lg:justify-between">
                     <input
                         value={search}
                         onChange={(e) => { setSearch(e.target.value); setPage(1); }}
                         placeholder={trans('admin.users.search')}
-                        className="w-full max-w-sm rounded-lg border border-gray-200 dark:border-edge-strong px-3 py-2 text-sm focus:border-blue-400 focus:outline-none"
+                        className="w-full max-w-sm rounded-full border border-gray-200 dark:border-edge-strong px-4 py-2 text-sm focus:border-blue-400 focus:outline-none"
                     />
                     <div className="flex flex-wrap items-center gap-2">
                         <SelectMenu value={statusFilter} onChange={changeFilter(setStatusFilter)} options={statusOptions} />

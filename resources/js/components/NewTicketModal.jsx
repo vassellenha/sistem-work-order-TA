@@ -618,7 +618,7 @@ export default function NewTicketModal({
         <>
             <button
                 onClick={() => setOpen(true)}
-                className="flex items-center gap-2 rounded-xl bg-blue-600 dark:bg-blue-500 px-4 py-2.5 text-[13px] font-semibold text-white shadow-sm hover:bg-blue-700 dark:hover:bg-blue-400"
+                className="flex items-center gap-2 rounded-full bg-blue-600 dark:bg-blue-500 px-5 py-2.5 text-[13px] font-semibold text-white shadow-sm hover:bg-blue-700 dark:hover:bg-blue-400"
             >
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
                     {isEdit ? (

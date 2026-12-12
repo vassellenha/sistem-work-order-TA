@@ -47,14 +47,14 @@ export default function SlaLimitTable({ rows = [], ticketsUrl = '/' }) {
     }, [rows, search, sortKey, dir]);
 
     return (
-        <div className="overflow-hidden rounded-lg border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-sm">
+        <div className="overflow-hidden rounded-2xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-3 px-5 pb-3.5 pt-4">
                 <div>
                     <h2 className="text-[15px] font-semibold text-gray-900 dark:text-ink-1">{trans('requester.sla_table.title')}</h2>
                     <p className="text-xs text-gray-400 dark:text-ink-3">{trans('requester.sla_table.subtitle')}</p>
                 </div>
                 <div className="flex items-center gap-3">
-                    <div className="flex items-center gap-2 rounded-lg border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 px-3 py-2">
+                    <div className="flex items-center gap-2 rounded-full border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 px-4 py-2">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="text-gray-400 dark:text-ink-3"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
                         <input
                             value={search}

@@ -185,20 +185,20 @@ export default function TicketManagementConsole({ tickets: initialTickets, stats
                     pressed={slaFilter === 'breach'} onClick={() => pickCard(slaFilter === 'breach' ? {} : { sla: 'breach' })} />
             </div>
 
-            <div className="rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-sm">
+            <div className="rounded-2xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-sm">
                 <div className="flex flex-col gap-3 border-b border-gray-100 dark:border-edge p-4 lg:flex-row lg:items-center lg:justify-between">
                     <input
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                         placeholder={trans('admin.tickets.search')}
-                        className="w-full max-w-md rounded-lg border border-gray-200 dark:border-edge-strong px-3 py-2 text-sm focus:border-blue-400 focus:outline-none"
+                        className="w-full max-w-md rounded-full border border-gray-200 dark:border-edge-strong px-4 py-2 text-sm focus:border-blue-400 focus:outline-none"
                     />
-                    <div className="flex items-center rounded-lg border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-1 text-sm">
+                    <div className="flex items-center rounded-3xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-1 text-sm">
                         {PERIODS.map((p) => (
                             <button
                                 key={p}
                                 onClick={() => setPeriod(p)}
-                                className={`rounded-lg px-3.5 py-2 text-[13px] font-semibold ${period === p ? 'bg-blue-600 dark:bg-blue-500 text-white' : 'text-gray-600 dark:text-ink-2 hover:bg-gray-50 dark:hover:bg-panel-hover dark:even:bg-white/[0.03]'}`}
+                                className={`rounded-full px-3.5 py-2 text-[13px] font-semibold ${period === p ? 'bg-blue-600 dark:bg-blue-500 text-white' : 'text-gray-600 dark:text-ink-2 hover:bg-gray-50 dark:hover:bg-panel-hover dark:even:bg-white/[0.03]'}`}
                             >
                                 {trans(PERIOD_LABEL[p])}
                             </button>

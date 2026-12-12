@@ -35,7 +35,7 @@ function ReopenNoteBanner({ reopenNote }) {
 
 function Card({ title, children, className = '' }) {
     return (
-        <div className={`rounded-lg border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm ${className}`}>
+        <div className={`rounded-2xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-5 shadow-sm ${className}`}>
             {title && <h2 className="mb-3.5 text-[14px] font-semibold text-gray-900 dark:text-ink-1">{title}</h2>}
             {children}
         </div>

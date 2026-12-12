@@ -77,7 +77,7 @@ export default function NotificationHistoryPage({
                 )}
             </div>
 
-            <div className="overflow-hidden rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-sm">
+            <div className="overflow-hidden rounded-2xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-sm">
                 {rows.map((n) => {
                     const style = iconStyle(n.type);
                     return (

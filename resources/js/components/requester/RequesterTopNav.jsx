@@ -145,7 +145,7 @@ export default function RequesterTopNav({ notifications = [], unreadCount: unrea
                 </button>
 
                 {profileOpen && (
-                    <div className="enter-pop absolute right-0 top-[54px] z-50 w-[290px] origin-top-right overflow-hidden rounded-lg border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-1.5 shadow-md">
+                    <div className="enter-pop absolute right-0 top-[54px] z-50 w-[290px] origin-top-right overflow-hidden rounded-2xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-1.5 shadow-md">
                         <div className="mb-1.5 flex items-center gap-2.5 border-b border-gray-50 dark:border-edge px-3 py-2.5">
                             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-100 dark:bg-accent-soft text-sm font-semibold text-blue-700 dark:text-accent-text">
                                 {user.initials ?? 'U'}

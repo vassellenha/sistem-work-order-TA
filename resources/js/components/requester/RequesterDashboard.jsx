@@ -30,6 +30,8 @@ export default function RequesterDashboard({ user = {}, stats, chart = [], perio
     const items = [
         {
             key: 'active',
+            icon: 'list',
+            color: 'blue',
             label: trans('requester.dashboard.active_tickets'),
             value: stats.active.count,
             hint: stats.active.breakdown || trans('requester.dashboard.hint_in_progress'),
@@ -37,6 +39,8 @@ export default function RequesterDashboard({ user = {}, stats, chart = [], perio
         },
         {
             key: 'awaiting',
+            icon: 'clock',
+            color: 'amber',
             label: trans('requester.dashboard.awaiting_approval'),
             value: stats.awaitingApproval.count,
             hint: stats.awaitingApproval.breakdown,
@@ -44,6 +48,8 @@ export default function RequesterDashboard({ user = {}, stats, chart = [], perio
         },
         {
             key: 'needs',
+            icon: 'chat',
+            color: 'violet',
             label: trans('requester.dashboard.needs_response'),
             value: stats.needsResponse.count,
             hint: stats.needsResponse.count > 0 ? trans('requester.dashboard.hint_waiting_response') : trans('requester.dashboard.hint_all_caught_up'),
@@ -52,6 +58,8 @@ export default function RequesterDashboard({ user = {}, stats, chart = [], perio
         },
         {
             key: 'resolved',
+            icon: 'check',
+            color: 'green',
             label: trans('requester.dashboard.resolved'),
             value: stats.resolved.count,
             hint: trans('requester.dashboard.hint_awaiting_confirmation'),
@@ -59,6 +67,8 @@ export default function RequesterDashboard({ user = {}, stats, chart = [], perio
         },
         {
             key: 'closed',
+            icon: 'archive',
+            color: 'gray',
             label: trans('requester.dashboard.closed'),
             value: stats.closed.count,
             hint: trans('requester.dashboard.hint_last_6_months'),
@@ -67,7 +77,7 @@ export default function RequesterDashboard({ user = {}, stats, chart = [], perio
     ];
 
     return (
-        <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
                     <h1 className="text-xl font-semibold tracking-tight text-gray-900 dark:text-ink-1">{trans('requester.dashboard.greeting', { name: firstName })}</h1>
@@ -83,7 +93,7 @@ export default function RequesterDashboard({ user = {}, stats, chart = [], perio
                 tetap tiket aktif hari ini; menyembunyikannya karena tab
                 "Minggu" sedang dipilih akan membuat angka di layar berbeda
                 dengan kenyataan antrean. Periode hanya menyaring ringkasan. */}
-            <section className="rounded-lg border border-gray-200 bg-white dark:border-edge-strong dark:bg-panel-2">
+            <section className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-edge-strong dark:bg-panel-2">
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-200 px-5 py-3 dark:border-edge-strong">
                     <h2 className="text-sm font-semibold text-gray-900 dark:text-ink-1">
                         {trans('requester.dashboard.summary', { period: trans(`requester.dashboard.periods.${period}`) })}

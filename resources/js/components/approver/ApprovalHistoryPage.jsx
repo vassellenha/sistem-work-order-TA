@@ -163,7 +163,7 @@ export default function ApprovalHistoryPage({ counts = {}, rows = [] }) {
                     <button
                         key={c.key}
                         onClick={() => selectStatus(c.key)}
-                        className={`flex flex-col gap-2.5 rounded-lg border bg-white dark:bg-panel-2 p-4 text-left shadow-sm transition ${!incomingFilter?.decision && activeStatus === c.key ? 'border-blue-500 ring-2 ring-blue-100' : 'border-gray-200 dark:border-edge-strong hover:border-gray-300'}`}
+                        className={`flex flex-col gap-2.5 rounded-2xl border bg-white dark:bg-panel-2 p-4 text-left shadow-sm transition ${!incomingFilter?.decision && activeStatus === c.key ? 'border-blue-500 ring-2 ring-blue-100' : 'border-gray-200 dark:border-edge-strong hover:border-gray-300'}`}
                     >
                         <div className="flex items-center justify-between">
                             <span className="text-xs font-semibold text-gray-400 dark:text-ink-3">{st(c.labelKey.replace('approver.', ''))}</span>
@@ -199,7 +199,7 @@ export default function ApprovalHistoryPage({ counts = {}, rows = [] }) {
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-wrap gap-1.5 rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-1.5 shadow-sm">
+                <div className="flex flex-wrap gap-1.5 rounded-3xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 p-1.5 shadow-sm">
                     {STATUS_PILLS.map((p) => {
                         const key = p === 'Semua' ? 'Total' : p;
                         const active = !incomingFilter?.decision && activeStatus === key;
@@ -207,7 +207,7 @@ export default function ApprovalHistoryPage({ counts = {}, rows = [] }) {
                             <button
                                 key={p}
                                 onClick={() => selectStatus(key)}
-                                className={`rounded-lg px-3.5 py-2 text-[13px] font-semibold ${active ? 'bg-blue-600 dark:bg-blue-500 text-white' : 'text-gray-600 dark:text-ink-2 hover:bg-gray-50 dark:hover:bg-panel-hover dark:even:bg-white/[0.03]'}`}
+                                className={`rounded-full px-3.5 py-2 text-[13px] font-semibold ${active ? 'bg-blue-600 dark:bg-blue-500 text-white' : 'text-gray-600 dark:text-ink-2 hover:bg-gray-50 dark:hover:bg-panel-hover dark:even:bg-white/[0.03]'}`}
                             >
                                 {p}
                             </button>
@@ -228,7 +228,7 @@ export default function ApprovalHistoryPage({ counts = {}, rows = [] }) {
                 </div>
             </div>
 
-            <div className="rounded-lg border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-sm">
+            <div className="rounded-2xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-sm">
                 <div className="overflow-x-auto">
                     <table className="min-w-[920px] w-full text-sm">
                         <thead>

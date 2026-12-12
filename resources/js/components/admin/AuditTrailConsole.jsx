@@ -149,7 +149,7 @@ export default function AuditTrailConsole({ logs: initialLogs, logsMeta, listUrl
                 <p className="mt-1 text-sm text-gray-500 dark:text-ink-2">{trans('admin.audit.subtitle')}</p>
             </div>
 
-            <div className="rounded-xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-sm">
+            <div className="rounded-2xl border border-gray-200 dark:border-edge-strong bg-white dark:bg-panel-2 shadow-sm">
                 <div className="flex flex-col gap-3 border-b border-gray-100 dark:border-edge p-4 lg:flex-row lg:items-center lg:justify-between">
                     <input
                         value={search}
@@ -253,7 +253,7 @@ function DetailModal({ log, onClose }) {
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4" onClick={onClose}>
-            <div className="liquid-glass-dense flex max-h-[88vh] w-full max-w-lg flex-col overflow-hidden rounded-lg shadow-md" onClick={(e) => e.stopPropagation()}>
+            <div className="liquid-glass-dense flex max-h-[88vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl shadow-md" onClick={(e) => e.stopPropagation()}>
                 <div className="flex items-start justify-between gap-3 border-b border-gray-100 dark:border-edge px-6 py-4">
                     <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
