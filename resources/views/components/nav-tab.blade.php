@@ -2,7 +2,7 @@
     Satu tab navigasi atas: ikon garis + label, dipakai semua role (Admin,
     Requester, Verificator, Approver, Support) supaya bentuknya sama persis.
 
-    Tab aktif: latar lembut, label tebal, ikon oranye (oranye hanya di sini,
+    Tab aktif: fill translusen (alpha, jadi ikut warna latar), label tebal, ikon oranye (oranye hanya di sini,
     jadi mata langsung menemukan posisi sekarang). Tab lain: ikon dan label
     redup, naik ke warna penuh saat di-hover.
 
@@ -17,7 +17,7 @@
     href="{{ $href }}"
     aria-label="{{ $label }}"
     @if ($active) aria-current="page" @endif
-    class="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-2.5 py-2 text-sm transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.98] sm:px-3 {{ $active ? 'bg-gray-100 dark:bg-panel-2 font-medium text-gray-900 dark:text-ink-1' : 'text-gray-500 dark:text-ink-2 hover:bg-gray-100/70 dark:hover:bg-panel-hover hover:text-gray-900 dark:hover:text-ink-1' }}"
+    class="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-2.5 py-2 text-sm transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.98] sm:px-3 {{ $active ? 'bg-[rgba(80,55,20,0.09)] dark:bg-white/[0.12] font-medium text-gray-900 dark:text-ink-1' : 'text-gray-500 dark:text-ink-2 hover:bg-[rgba(80,55,20,0.05)] dark:hover:bg-white/[0.06] hover:text-gray-900 dark:hover:text-ink-1' }}"
 >
     <svg class="h-4 w-4 shrink-0 {{ $active ? 'text-[#f26b21] dark:text-accent' : '' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         @switch($icon)
